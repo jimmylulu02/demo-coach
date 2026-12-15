@@ -1,0 +1,194 @@
+{
+ "contract": "2.1",
+ "language": "zh-CN",
+ "summary": "三场 13 比 4、6 比 13、13 比 2。反复出现的是技能交得太早、人进得太晚，倒下的人也很少在 3 秒内被补回；M2 回防常常一个一个进点。防守开局每个点都有人、进点很少空手上，这两点做得好。",
+ "issues": [
+  {
+   "principle": "exec_chain_tight",
+   "title": "技能交完马上进点",
+   "observed": "三场有队友技能配合的 10 次进点里，7 次最后一个技能比进点早了 3 秒以上。\nM1 第 7 回合我方幽影的烟交出 10.1 秒后，黑梦 1:22 才进点。\nM1 第 9 回合捷风的烟早了 9.9 秒，幽影 1:28 进点。\nM2 第 17 回合我方猎枭的侦察早了 9.8 秒，暮蝶 1:27 才进点。",
+   "why": "技能刚落地就进，才能趁它还管用的时候打。隔太久再进，技能就很难帮上忙。",
+   "steps": [
+    "控场或先锋交技能前先喊一声，让第一个人准备好",
+    "最后一个技能落地后 3 秒内进点",
+    "技能交早了就在点外停下重配，不要慢慢摸进去"
+   ],
+   "fix_you": "M1 你（幽影）给进点的人交了 5 次技能，自己第一个进点 2 次都和技能隔得太久。交完烟就喊人进，别让技能空等。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 7,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 9,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M2",
+     "round": 17,
+     "fact": "entry.support_last_s"
+    }
+   ],
+   "replay": {
+    "match": "M2",
+    "round": 17,
+    "fact": "entry.support_last_s"
+   },
+   "confidence": "low"
+  },
+  {
+   "principle": "entry_trade_spacing",
+   "title": "跟紧一点，倒下就补",
+   "observed": "三场进攻倒下 83 次，只有 18 次在 3 秒内被补回。\nM1 第 3 回合我方黑梦 1:11 第一个进点，3.0 秒后倒下，没人补回。\nM2 第 13、14 回合我方都是 5 人倒下，一个都没补回。\nM3 第 13 回合手枪局 5 人倒下，同样没有一个被补回。",
+   "why": "倒下的人没被补回，就是白白少一个人。第二个人跟得近，第一个倒下时能马上把对面换掉。",
+   "steps": [
+    "进点两人一组，第二个人贴着第一个人走",
+    "第一个人倒下，马上打同一个位置",
+    "离队友太远就先停在点外等人"
+   ],
+   "fix_you": "M2 你（猎枭）进攻倒下 6 次，一次都没被补回。交完侦察就跟在第一个进点的人身后。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 3,
+     "fact": "entry.traded_3s"
+    },
+    {
+     "match": "M2",
+     "round": 13,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M2",
+     "round": 14,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M3",
+     "round": 13,
+     "fact": "round.deaths_traded"
+    }
+   ],
+   "replay": {
+    "match": "M2",
+    "round": 14,
+    "fact": "round.deaths_traded"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "retake_together",
+   "title": "回防先集合再进",
+   "observed": "三场有人回防的 11 次里，9 次第一个人到点前没有我方技能，或者第一个到的人一个人倒下；M2 对面下包 10 次，我方只拆掉 2 次。\nM2 第 1 回合我方猎枭 +3.0 秒先到，第二个人到之前就倒下。\nM2 第 4 回合盖可 +7.0 秒先到，同样一个人倒下。\nM2 第 10 回合我方 5 人都活着，奇乐、不死鸟、盖可分别在 +7.1、+8.1、+16.1 秒进点，之前没有技能。\nM1 第 16 回合捷风 +0.7 秒先到，第二个人到之前倒下。",
+   "why": "包下了有 45 秒，全拆只要 7 秒，时间够等队友。一个一个进点，对面每次只用对付一个人。",
+   "steps": [
+    "下包后活着的人先到同一侧点外集合",
+    "控场或先锋先往点里交技能",
+    "第一个技能落地后一起进点"
+   ],
+   "fix_you": "M2 你（猎枭）回防 2 次都是第一个到，其中 1 次一个人倒下。先在点外等队友，交了侦察再一起进。",
+   "evidence": [
+    {
+     "match": "M2",
+     "round": 1,
+     "fact": "retake.first_alone"
+    },
+    {
+     "match": "M2",
+     "round": 4,
+     "fact": "retake.first_alone"
+    },
+    {
+     "match": "M2",
+     "round": 10,
+     "fact": "retake.util_before"
+    },
+    {
+     "match": "M1",
+     "round": 16,
+     "fact": "retake.first_alone"
+    }
+   ],
+   "replay": {
+    "match": "M2",
+    "round": 10,
+    "fact": "retake.util_before"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [
+  {
+   "principle": "def_setup_cover",
+   "title": "开局每个点都有人",
+   "observed": "三场防守 29 回合里，27 回合开局检查时每个点都有人守，M1、M2 一次都没空过。例如 M2 第 1 回合 A、B 各 2 人，M3 第 5 回合 A、B 各 1 人。",
+   "why": "开局每个点都有人，对面往哪边来，守点的人就能早点报出来，给队友留出转点的时间。",
+   "keep": [
+    "对面露面或交技能之前，别离开自己的点",
+    "下一步：对面下了包，先集合再回防"
+   ],
+   "you": "M2 你（猎枭）在被打的点交技能，12 次里有 8 次。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M2",
+     "round": 1,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M3",
+     "round": 5,
+     "fact": "def.empty15"
+    }
+   ]
+  },
+  {
+   "principle": "entry_not_dry",
+   "title": "进点很少空手上",
+   "observed": "三场有进点的 19 个回合里，15 次不是空手进点，要么进点前有队友技能，要么进点的人自己交了技能。M1 第 2 回合我方幽影的烟交出 2.6 秒后捷风进 C；M2 第 18 回合不死鸟、猎枭两人先交了技能（闪光、侦察），暮蝶 1:30 才进 A。",
+   "why": "引用的这几次进点，队友的技能都先交了出去，第一个进点的人不是空手硬冲。",
+   "keep": [
+    "进点前先让队友把技能交出去",
+    "下一步：技能一落地就进点，不要等"
+   ],
+   "you": "M1 你（幽影）给第一个进点的人交了 5 次技能。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 2,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 10,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M2",
+     "round": 18,
+     "fact": "entry.dry"
+    }
+   ]
+  }
+ ],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "技能落地 3 秒内就进点"
+  },
+  {
+   "issue": 1,
+   "text": "第二个人贴着进点的人，倒下马上补"
+  },
+  {
+   "issue": 2,
+   "text": "回防先集合，技能落地再一起进"
+  }
+ ]
+}

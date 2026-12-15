@@ -1,0 +1,177 @@
+{
+ "contract": "2.1",
+ "language": "en",
+ "summary": "In this 4 to 13 loss on Fracture, the main problems were on attack: no controller, so no smoke on any hit, and almost no trades when someone died first. Keeping utility after the plant and holding both sites early went well.",
+ "issues": [
+  {
+   "principle": "entry_trade_spacing",
+   "title": "Stay close enough to trade",
+   "observed": "Only 3 of 47 attack deaths were traded within 3 seconds, and neither first entrant who died was traded.\nR1: our Sage entered B at 1:25 and died 4.6 seconds later at B Link, nearest teammate 22 m away.\nR5: our Killjoy entered A at 1:34 and died 1.6 seconds later at A Door.\nR2: enemy Clove killed our KAY/O, Killjoy and Neon between 1:09 and 1:07 at A Drop and A site.\nR3: all 5 of us died at B Tree with no trade.",
+   "why": "An untraded death hands the defenders a free player. A second player close behind can swing the same angle right away and win it back.",
+   "steps": [
+    "Send Neon first with one player right behind",
+    "Swing the same angle at once when the first player drops",
+    "Hold outside site if nobody is close enough to follow"
+   ],
+   "fix_you": "You died 9 times on attack and none were traded. After your utility, move right behind the first player so either of you can trade.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "entry.traded_3s"
+    },
+    {
+     "match": "M1",
+     "round": 5,
+     "fact": "entry.traded_3s"
+    },
+    {
+     "match": "M1",
+     "round": 2,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 3,
+     "fact": "round.deaths_traded"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 1,
+    "fact": "entry.traded_3s"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "exec_smoke_and_flash",
+   "title": "Hit with a smoke and a flash",
+   "observed": "None of our 10 site hits had both a smoke and a flash or stun. All 10 had no smoke, and 5 also had no flash or stun.\nR1: the B hit at 1:24 had no utility at all.\nR2: the A hit had a molly, recon and a wall, but no smoke and no flash.\nR3: the B hit had only a molly.",
+   "why": "One smoke and one flash or stun is the minimum for a hit. Without them the first player meets every defender angle alone.",
+   "steps": [
+    "Agree who flashes for the first player before each hit",
+    "Add Neon's stun or a second flash on the same lane",
+    "Go in only after the flash or stun goes off"
+   ],
+   "fix_you": "You threw utility before a teammate's entry 6 times. Make one of them a flash timed with the entry on every hit.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "exec.kinds"
+    },
+    {
+     "match": "M1",
+     "round": 2,
+     "fact": "exec.kinds"
+    },
+    {
+     "match": "M1",
+     "round": 3,
+     "fact": "exec.kinds"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 2,
+    "fact": "exec.kinds"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "comp_has_controller",
+   "title": "Bring a controller",
+   "observed": "Our lineup had 0 controllers: 3 sentinels (Killjoy, Sage, Vyse), 1 duelist and 1 initiator. The enemy played 2 controllers.",
+   "why": "At the latest Champions, Omen alone had a 77% pick rate. Without a controller there is no smoke for any hit or retake.",
+   "steps": [
+    "Check in agent select whether anyone has locked a controller",
+    "Ask in chat or lock a controller yourself if nobody has"
+   ],
+   "fix_you": "When the controller slot is still open in agent select, you can fill it instead of playing initiator.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": null,
+     "fact": "comp.us"
+    },
+    {
+     "match": "M1",
+     "round": null,
+     "fact": "comp.them"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": null,
+    "fact": "comp.us"
+   },
+   "confidence": "low"
+  }
+ ],
+ "strengths": [
+  {
+   "principle": "postplant_keep_util",
+   "title": "Utility kept for after the plant",
+   "observed": "We used utility after the plant in all 5 planted rounds, for example R7 after planting A at 1:05 and R9 after planting B at 1:14.",
+   "why": "After the plant the fight is over the defuse, and utility kept for that moment is worth more than the same utility thrown early.",
+   "keep": [
+    "Agree before the plant who keeps one ability for after it",
+    "Next, stay close enough on the hit to trade each other"
+   ],
+   "you": "You used utility after 1 of 4 plants you were alive for.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 7,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M1",
+     "round": 9,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M1",
+     "round": 11,
+     "fact": "plant.post_util"
+    }
+   ]
+  },
+  {
+   "principle": "def_setup_cover",
+   "title": "Both sites held early",
+   "observed": "In all 5 defense rounds both sites had a defender at the early check, for example R13 (A 3, B 2) and R14 (A 1, B 2).",
+   "why": "With someone on each site early, that player can call where the attack is coming and give teammates time to rotate.",
+   "keep": [
+    "Keep one player on each site until the hit shows itself"
+   ],
+   "you": "You used utility on the hit site in 0 of 5 hits; throw one when the hit comes.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 14,
+     "fact": "def.empty15"
+    }
+   ]
+  }
+ ],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "Stay close enough behind the entry to trade at once"
+  },
+  {
+   "issue": 1,
+   "text": "Flash or stun for the first player on every hit"
+  },
+  {
+   "issue": 2,
+   "text": "Check for a controller in agent select and fill it if open"
+  }
+ ]
+}

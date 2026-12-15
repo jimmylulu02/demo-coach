@@ -1,0 +1,291 @@
+/* Demo Coach for Valorant — design tokens (P3-0, 2026-11-01; palette changed 2026-11-13, DESIGN.md section 1).
+ * Imported as is by the app (vrf-coach/app, P3-1) and by design/mockup.html.
+ * Dark is the default. The app sets <html data-theme="dark|light"> from the setting
+ * "Theme: system / dark / light"; with "system" it sets nothing and prefers-color-scheme decides.
+ * Every color used by a component comes from a --dc-* token below; never write a literal color in a component.
+ */
+
+/* Display face: Chakra Petch (SIL OFL 1.1). The app bundles the woff2 files locally
+ * (app/src/assets/fonts/, weights 500, 600 and 700, latin subset) because the app works offline. Exports embed 500
+ * and 600 only. Direction B (2026-12-12) puts it on titles, tabs, segments and buttons; en buttons and tabs are uppercase.
+ * Chinese has no display face: CJK glyphs fall through to the system UI font in the same stack. */
+
+:root {
+  /* ---- color: dark (default) ---- */
+  --dc-bg: #0f1923;            /* window background */
+  --dc-bg-sunken: #0b131b;     /* sidebar, table headers */
+  --dc-surface: #16212d;       /* cards, panels */
+  --dc-surface-2: #1c2937;     /* hover, raised rows, inputs */
+  --dc-surface-3: #263545;     /* pressed, selected rows */
+  --dc-line: #283848;          /* hairlines, card borders */
+  --dc-line-strong: #3d4f61;   /* input borders, dividers that must read */
+  --dc-text: #ece8e1;          /* primary text */
+  --dc-text-2: #a7adb3;        /* secondary text, labels */
+  --dc-text-3: #959fa9;        /* hints, disabled, axis text. UI-R2: was #7b8691 (4.4 on cards); now >= 4.6 on cards, hover and selected rows */
+
+  --dc-accent: #ece8e1;        /* interactive and selected: links (underlined), focus ring, selected border, "me" star. Cream on dark, navy on light */
+  --dc-accent-strong: #ff4655; /* brand red: primary button fill, brand mark, active report tab */
+  --dc-on-accent: #0f1923;     /* text on accent-strong */
+  --dc-accent-soft: rgba(236, 232, 225, 0.1); /* selected row, active nav item */
+
+  /* semantic: severity of a finding. Problem shares its red with the enemy team on purpose (red = against you). */
+  --dc-problem: #ff4655;       /* kind = problem (明显问题) */
+  --dc-problem-soft: rgba(255, 70, 85, 0.14);
+  --dc-on-problem: #0f1923;     /* text on a solid problem fill (rank tag) */
+  --dc-weak: #edcb50;          /* kind = weak (相对弱项) */
+  --dc-weak-soft: rgba(237, 203, 80, 0.13);
+  --dc-strength: #45d19a;      /* kind = strength (强项), round won */
+  --dc-strength-soft: rgba(69, 209, 154, 0.13);
+  --dc-danger: #ff4655;        /* errors (file failed) — same hue as problem on purpose */
+  --dc-warning: #edcb50;       /* match warnings (kill_outlier, afk_penalty) */
+
+  /* teams, always relative: ally (我方) = the team of the player marked as me, enemy (对方) = the other team.
+   * Same colors on every screen (scoreboard, round review, minimap). Never used for severity. The game's Red/Blue is never shown. */
+  --dc-enemy: #ff4655;
+  --dc-enemy-soft: rgba(255, 70, 85, 0.13);
+  --dc-ally: #5ea6f7;
+  --dc-ally-soft: rgba(94, 166, 247, 0.12);
+  --dc-map-bg: #0a121a;        /* minimap panel */
+  --dc-map-floor: #22303f;     /* walkable area */
+  --dc-map-label: #8b97a3;     /* callout names on the map */
+  --dc-peer: #8b97a6;          /* "same lobby" bar in you-vs-lobby comparison bars (DESIGN 5.14) */
+
+  --dc-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.45); /* menus, tooltips, toasts only */
+  /* ---- direction B "broadcast" (UI-R2, user picked 2026-12-12; DESIGN.md 1, 2, 5.1). Screen only: exports keep
+   *      their fixed look. Contrast measured on the rendered app (UI-R2 hand-back). ---- */
+  --dc-panel-top: #1b2938;      /* card gradient start (ends in --dc-surface) */
+  --dc-panel-glow: rgba(236, 232, 225, 0.05); /* card top highlight */
+  --dc-shadow-panel: 0 2px 0 rgba(0, 0, 0, 0.35), 0 10px 24px -12px rgba(0, 0, 0, 0.6); /* card depth */
+  --dc-outline: #ece8e1;        /* secondary button / segment stroke (13:1 on the window) */
+  --dc-sel-bg: #ece8e1;         /* selected segment fill */
+  --dc-on-sel: #0f1923;         /* text on the selected segment */
+  --dc-on-ally: #0f1923;        /* text on a solid ally round cell (7.0:1) */
+  --dc-on-enemy: #0f1923;       /* text on a solid enemy round cell (5.3:1) */
+  --dc-slash: #ff4655;          /* red accent strokes: section slash, active nav bar, link underline. Never a fill */
+  --dc-accent-top: #ff5f6c;     /* primary button gradient top */
+  --dc-problem-text: #ff6b76;   /* red text that must read (>= 4.6 on cards and red tints): problem pill, Delete, failed */
+  --dc-ally-text: #5ea6f7;      /* team text on a tint (win / loss marks, round results) */
+  --dc-enemy-text: #ff6b76;
+  --dc-focus-inset: inset 0 0 0 2px #0f1923, inset 0 0 0 4px #ece8e1; /* focus ring drawn inside chamfered shapes */
+  --dc-bar: linear-gradient(180deg, #0d161f, #0b131b); /* sidebar and transport bars */
+  color-scheme: dark;
+
+  /* ---- type ---- */
+  --dc-font-display: "Chakra Petch", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  --dc-font-body: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  --dc-font-mono: "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace; /* file paths only */
+
+  /* scale (px). Same sizes for zh and en; zh gets a taller line height (see :lang rules below). */
+  --dc-text-xs: 11px;   /* uppercase labels (en), table group headers, chart axis */
+  --dc-text-sm: 12px;   /* captions, chips, evidence rows, table cells in the round review */
+  --dc-text-md: 13px;   /* tables, form help */
+  --dc-text-base: 14px; /* body, card text */
+  --dc-text-lg: 16px;   /* card titles */
+  --dc-text-xl: 20px;   /* page titles */
+  --dc-text-2xl: 28px;  /* match score, big numbers (display face) */
+  --dc-text-3xl: 40px;  /* drop zone headline (display face) */
+  --dc-text-page: 30px; /* page titles on screen (display face, direction B) */
+  --dc-text-report: 36px; /* match report title on screen (display face, direction B) */
+  --dc-text-hero: 44px; /* drop zone headline on screen (direction B) */
+  --dc-leading-latin: 1.5;
+  --dc-leading-cjk: 1.7;
+  --dc-leading-tight: 1.2; /* display numbers, titles */
+  --dc-weight-regular: 400;
+  --dc-weight-medium: 500;
+  --dc-weight-bold: 600;
+  --dc-tracking-label-en: 0.08em; /* uppercase labels in en */
+  --dc-tracking-label-zh: 0.04em; /* labels in zh (no case change) */
+
+  /* ---- spacing (4 px grid) ---- */
+  --dc-space-1: 4px;
+  --dc-space-2: 8px;
+  --dc-space-3: 12px;
+  --dc-space-4: 16px;
+  --dc-space-5: 20px;
+  --dc-space-6: 24px;
+  --dc-space-8: 32px;
+  --dc-space-10: 40px;
+  --dc-space-14: 56px;
+
+  /* ---- shape ---- */
+  --dc-radius-xs: 2px;  /* chips, pills, gauge segments */
+  --dc-radius-sm: 4px;  /* inputs, buttons, cards */
+  --dc-radius-md: 6px;  /* panels, drop zone */
+  --dc-chamfer: 8px;    /* cut top-right corner: primary button, brand mark, problem rank tag */
+  --dc-border: 1px solid var(--dc-line);
+
+  /* ---- layout ---- */
+  --dc-sidebar-w: 248px;
+  --dc-content-max: 1180px;
+  --dc-report-side-w: 300px; /* right column of the per-match overview */
+  --dc-row-h: 40px;          /* scoreboard / file list rows */
+  --dc-window-min-w: 1024px; /* Tauri minWidth */
+  --dc-window-min-h: 680px;  /* Tauri minHeight */
+
+  /* ---- motion ---- */
+  --dc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dc-dur-fast: 120ms;
+  --dc-dur: 200ms;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --dc-bg: #ece8e1;
+    --dc-bg-sunken: #e2ddd4;
+    --dc-surface: #fbf9f5;
+    --dc-surface-2: #f4f1eb;
+    --dc-surface-3: #e8e3da;
+    --dc-line: #dad4c9;
+    --dc-line-strong: #bdb6a9;
+    --dc-text: #0f1923;
+    --dc-text-2: #4a5561;
+    --dc-text-3: #5a636c;        /* UI-R2: was #68717a (3.7 on the sunken sidebar) */
+    --dc-accent: #0f1923;
+    --dc-accent-strong: #ff4655;
+    --dc-on-accent: #0f1923;
+    --dc-accent-soft: rgba(15, 25, 35, 0.07);
+    --dc-problem: #d2333f;
+    --dc-problem-soft: rgba(210, 51, 63, 0.09);
+    --dc-on-problem: #ffffff;
+    --dc-weak: #8f5e00;
+    --dc-weak-soft: rgba(143, 94, 0, 0.11);
+    --dc-strength: #0f7f54;
+    --dc-strength-soft: rgba(15, 127, 84, 0.1);
+    --dc-danger: #d2333f;
+    --dc-warning: #8f5e00;
+    --dc-enemy: #d2333f;
+    --dc-enemy-soft: rgba(210, 51, 63, 0.08);
+    --dc-ally: #2767c4;
+    --dc-ally-soft: rgba(39, 103, 196, 0.08);
+    --dc-map-bg: #dfdad1;
+    --dc-map-floor: #fbf9f5;
+    --dc-map-label: #6b7480;
+    --dc-peer: #8f99a8;          /* "same lobby" bar in you-vs-lobby comparison bars (DESIGN 5.14) */
+    --dc-shadow-overlay: 0 12px 32px rgba(15, 25, 35, 0.16);
+    --dc-panel-top: #ffffff;
+    --dc-panel-glow: rgba(255, 255, 255, 0.8);
+    --dc-shadow-panel: 0 1px 0 rgba(15, 25, 35, 0.12), 0 10px 22px -14px rgba(15, 25, 35, 0.35);
+    --dc-outline: #0f1923;
+    --dc-sel-bg: #0f1923;
+    --dc-on-sel: #fbf9f5;
+    --dc-on-ally: #ffffff;        /* white on #2767c4: 5.4:1 */
+    --dc-on-enemy: #ffffff;       /* white on #d2333f: 4.9:1 */
+    --dc-slash: #d2333f;
+    --dc-accent-top: #ff4655;     /* flat red: a lighter top would drop the fill further below 3:1 on cream */
+    --dc-problem-text: #b8232e;
+    --dc-ally-text: #2059b0;
+    --dc-enemy-text: #a81d28;
+    --dc-focus-inset: inset 0 0 0 2px #fbf9f5, inset 0 0 0 4px #0f1923;
+    --dc-bar: linear-gradient(180deg, #ffffff, #f4f1eb);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --dc-bg: #ece8e1;
+  --dc-bg-sunken: #e2ddd4;
+  --dc-surface: #fbf9f5;
+  --dc-surface-2: #f4f1eb;
+  --dc-surface-3: #e8e3da;
+  --dc-line: #dad4c9;
+  --dc-line-strong: #bdb6a9;
+  --dc-text: #0f1923;
+  --dc-text-2: #4a5561;
+  --dc-text-3: #5a636c;
+  --dc-accent: #0f1923;
+  --dc-accent-strong: #ff4655;
+  --dc-on-accent: #0f1923;
+  --dc-accent-soft: rgba(15, 25, 35, 0.07);
+  --dc-problem: #d2333f;
+  --dc-problem-soft: rgba(210, 51, 63, 0.09);
+  --dc-on-problem: #ffffff;
+  --dc-weak: #8f5e00;
+  --dc-weak-soft: rgba(143, 94, 0, 0.11);
+  --dc-strength: #0f7f54;
+  --dc-strength-soft: rgba(15, 127, 84, 0.1);
+  --dc-danger: #d2333f;
+  --dc-warning: #8f5e00;
+  --dc-enemy: #d2333f;
+  --dc-enemy-soft: rgba(210, 51, 63, 0.08);
+  --dc-ally: #2767c4;
+  --dc-ally-soft: rgba(39, 103, 196, 0.08);
+  --dc-map-bg: #dfdad1;
+  --dc-map-floor: #fbf9f5;
+  --dc-map-label: #6b7480;
+  --dc-peer: #8f99a8;          /* "same lobby" bar in you-vs-lobby comparison bars (DESIGN 5.14) */
+  --dc-shadow-overlay: 0 12px 32px rgba(15, 25, 35, 0.16);
+  --dc-panel-top: #ffffff;
+  --dc-panel-glow: rgba(255, 255, 255, 0.8);
+  --dc-shadow-panel: 0 1px 0 rgba(15, 25, 35, 0.12), 0 10px 22px -14px rgba(15, 25, 35, 0.35);
+  --dc-outline: #0f1923;
+  --dc-sel-bg: #0f1923;
+  --dc-on-sel: #fbf9f5;
+  --dc-on-ally: #ffffff;        /* white on #2767c4: 5.4:1 */
+  --dc-on-enemy: #ffffff;       /* white on #d2333f: 4.9:1 */
+  --dc-slash: #d2333f;
+  --dc-accent-top: #ff4655;     /* flat red: a lighter top would drop the fill further below 3:1 on cream */
+  --dc-problem-text: #b8232e;
+  --dc-ally-text: #2059b0;
+  --dc-enemy-text: #a81d28;
+  --dc-focus-inset: inset 0 0 0 2px #fbf9f5, inset 0 0 0 4px #0f1923;
+  --dc-bar: linear-gradient(180deg, #ffffff, #f4f1eb);
+  color-scheme: light;
+}
+
+/* dark values again so an explicit dark choice wins over a light OS setting */
+:root[data-theme="dark"] {
+  --dc-bg: #0f1923;
+  --dc-bg-sunken: #0b131b;
+  --dc-surface: #16212d;
+  --dc-surface-2: #1c2937;
+  --dc-surface-3: #263545;
+  --dc-line: #283848;
+  --dc-line-strong: #3d4f61;
+  --dc-text: #ece8e1;
+  --dc-text-2: #a7adb3;
+  --dc-text-3: #959fa9;
+  --dc-accent: #ece8e1;
+  --dc-accent-strong: #ff4655;
+  --dc-on-accent: #0f1923;
+  --dc-accent-soft: rgba(236, 232, 225, 0.1);
+  --dc-problem: #ff4655;
+  --dc-problem-soft: rgba(255, 70, 85, 0.14);
+  --dc-on-problem: #0f1923;
+  --dc-weak: #edcb50;
+  --dc-weak-soft: rgba(237, 203, 80, 0.13);
+  --dc-strength: #45d19a;
+  --dc-strength-soft: rgba(69, 209, 154, 0.13);
+  --dc-danger: #ff4655;
+  --dc-warning: #edcb50;
+  --dc-enemy: #ff4655;
+  --dc-enemy-soft: rgba(255, 70, 85, 0.13);
+  --dc-ally: #5ea6f7;
+  --dc-ally-soft: rgba(94, 166, 247, 0.12);
+  --dc-map-bg: #0a121a;        /* minimap panel */
+  --dc-map-floor: #22303f;     /* walkable area */
+  --dc-map-label: #8b97a3;     /* callout names on the map */
+  --dc-peer: #8b97a6;          /* "same lobby" bar in you-vs-lobby comparison bars (DESIGN 5.14) */
+  --dc-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --dc-panel-top: #1b2938;
+  --dc-panel-glow: rgba(236, 232, 225, 0.05);
+  --dc-shadow-panel: 0 2px 0 rgba(0, 0, 0, 0.35), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+  --dc-outline: #ece8e1;
+  --dc-sel-bg: #ece8e1;
+  --dc-on-sel: #0f1923;
+  --dc-on-ally: #0f1923;
+  --dc-on-enemy: #0f1923;
+  --dc-slash: #ff4655;
+  --dc-accent-top: #ff5f6c;
+  --dc-problem-text: #ff6b76;
+  --dc-ally-text: #5ea6f7;
+  --dc-enemy-text: #ff6b76;
+  --dc-focus-inset: inset 0 0 0 2px #0f1923, inset 0 0 0 4px #ece8e1;
+  --dc-bar: linear-gradient(180deg, #0d161f, #0b131b);
+  color-scheme: dark;
+}
+
+/* language-dependent text rhythm: the app sets <html lang="zh-CN|en"> from the UI language */
+:lang(zh) { line-height: var(--dc-leading-cjk); }
+:lang(en) { line-height: var(--dc-leading-latin); }

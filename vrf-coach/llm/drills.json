@@ -1,0 +1,493 @@
+{
+  "catalog_version": "2026-11-14",
+  "drills": [
+    {
+      "drill_id": "stop_then_tap",
+      "tool": "range",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "movement",
+        "first_shot"
+      ],
+      "minutes": 8,
+      "cost": "free",
+      "source": "i18n/problems.*.json movement.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "range_burst_discipline",
+      "tool": "range",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "spray"
+      ],
+      "minutes": 8,
+      "cost": "free",
+      "source": "i18n/problems.*.json spray.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "range_head_height",
+      "tool": "range",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "crosshair",
+        "headshot"
+      ],
+      "minutes": 6,
+      "cost": "free",
+      "source": "i18n/problems.*.json crosshair.fix and headshot.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_first_bullet",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "first_shot"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json first_shot.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_head_level",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "crosshair"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json crosshair.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_heads_only",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "headshot"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json headshot.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_miss_correct",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "recovery"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json recovery.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_stop_before_fire",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "movement",
+        "gunfight"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json gunfight.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_shoulder_peek",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "gunfight"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json gunfight.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_long_range_bursts",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "spray"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json spray.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_preaimed_only",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "opening"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json opening.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "dm_dying_review",
+      "tool": "deathmatch",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "awareness"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "https://support.riotgames.com/en-us/valorant/gameplay/valorant-game-mode-ffa-deathmatch (mode name); i18n/problems.*.json awareness.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_lone_deaths",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "position"
+      ],
+      "minutes": 12,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*); i18n/problems.*.json position.fix",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_before_death",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "awareness"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*); i18n/problems.*.json awareness.fix",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_untraded_deaths",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "support",
+        "teamwork"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*); i18n/problems.*.json support.fix",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_opening_duels",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "opening"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*); i18n/problems.*.json opening.fix",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_economy_rounds",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "economy"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*); i18n/problems.*.json economy.fix",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_utility_timing",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "utility"
+      ],
+      "minutes": 12,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_rotation",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "rotation"
+      ],
+      "minutes": 12,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "replay_role_check",
+      "tool": "replay_review",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "role"
+      ],
+      "minutes": 10,
+      "cost": "free",
+      "source": "this app's 2D round replay (i18n/ui.*.json replay.*, rounds.*)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "custom_follow_in",
+      "tool": "custom_game",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "position",
+        "support",
+        "teamwork"
+      ],
+      "minutes": 15,
+      "cost": "free",
+      "source": "i18n/problems.*.json position.fix and support.fix (accepted in P2-5b)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "custom_utility_call",
+      "tool": "custom_game",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "utility"
+      ],
+      "minutes": 15,
+      "cost": "free",
+      "source": "design: LLM_DESIGN 6.1 (topic drills are replay_review / custom_game)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "custom_rotation_call",
+      "tool": "custom_game",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "rotation"
+      ],
+      "minutes": 15,
+      "cost": "free",
+      "source": "design: LLM_DESIGN 6.1 (topic drills are replay_review / custom_game)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "custom_role_round",
+      "tool": "custom_game",
+      "kind": "drill",
+      "name": null,
+      "families": [
+        "role"
+      ],
+      "minutes": 15,
+      "cost": "free",
+      "source": "design: LLM_DESIGN 6.1 (topic drills are replay_review / custom_game)",
+      "verified": "2026-11-14",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_aim_basics",
+      "tool": "aim_lab",
+      "kind": "playlist",
+      "name": "VALORANT Aim Basics",
+      "families": [
+        "crosshair",
+        "first_shot",
+        "headshot",
+        "recovery"
+      ],
+      "minutes": 24,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_micro_2_sphere",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Micro 2 Sphere VALORANT",
+      "families": [
+        "recovery"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_microshot",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Microshot VALORANT",
+      "families": [
+        "recovery"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_adjustshot",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Adjustshot VALORANT",
+      "families": [
+        "recovery",
+        "first_shot"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/; https://aimlabs.com/articles/aimlabs/why-youre-still-losing-valorant-aim-duels-you-should-be-winning/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_headshot_valorant",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Headshot VALORANT",
+      "families": [
+        "headshot",
+        "first_shot"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_angle_track",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Angle Track VALORANT",
+      "families": [
+        "crosshair"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_deepflick_pokeball",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Deepflick Pokeball",
+      "families": [
+        "crosshair"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/why-youre-still-losing-valorant-aim-duels-you-should-be-winning/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_strafe_track",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Strafe Track VALORANT",
+      "families": [
+        "gunfight"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_strafeshot",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Strafeshot VALORANT",
+      "families": [
+        "gunfight"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    },
+    {
+      "drill_id": "aimlabs_peekshot",
+      "tool": "aim_lab",
+      "kind": "task",
+      "name": "Peekshot VALORANT",
+      "families": [
+        "gunfight",
+        "first_shot"
+      ],
+      "minutes": 5,
+      "cost": "free",
+      "source": "https://aimlabs.com/articles/aimlabs/the-valorant-aim-basics-routine-your-new-favorite-playlist/",
+      "verified": "2026-11-13",
+      "in_app_checked": null
+    }
+  ]
+}

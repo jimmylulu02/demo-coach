@@ -1,0 +1,193 @@
+{
+ "contract": "2.1",
+ "language": "en",
+ "summary": "This 6 to 13 loss on Bind showed three team problems: mixed buys, utility thrown long before the entry, and retakes that came in one player at a time with no utility. We defused 0 of 8 plants. Avoiding dry entries and holding both sites early went well.",
+ "issues": [
+  {
+   "principle": "econ_buy_together",
+   "title": "Buy together or save together",
+   "observed": "4 of 19 rounds were not a team buy.\nR8, R10 and R16 were split buys: some of us bought, some saved.\nIn R2, an eco round, one player still bought on their own.\nIn R10 one player also bought or saved alone on top of the split.",
+   "why": "A split buy sends a half-armed team into the round, and the next round's money is out of step as well.",
+   "steps": [
+    "Check the team's money in the buy phase before you buy",
+    "Call a team save if two or more can't afford rifles",
+    "Type buy or save in chat so the whole team follows"
+   ],
+   "fix_you": "You bought alone once in 17 rounds. Before buying, look at the team's money and match the call in chat.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 2,
+     "fact": "economy.desync"
+    },
+    {
+     "match": "M1",
+     "round": 8,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M1",
+     "round": 10,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M1",
+     "round": 16,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M1",
+     "round": 10,
+     "fact": "economy.desync"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 10,
+    "fact": "buy.label"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "exec_chain_tight",
+   "title": "Enter right after the utility",
+   "observed": "In 4 of 5 entries with teammate utility, the last utility came more than 3 seconds before the entry, with a median of 6.8.\nR13: KAY/O's recon came 8.2 seconds before our Omen entered B at 1:27.\nR14: KAY/O's flash came 10.3 seconds before Omen went into B at 1:29.\nR18: Omen and Reyna threw a smoke and a flash, and the last one came 3.7 seconds before our Sage entered A at 1:33.",
+   "why": "Entering soon after the utility lands lets the first entrant use it while it still helps. The longer the gap, the less it can do.",
+   "steps": [
+    "Call your utility before you throw it so the entry is ready",
+    "Enter within 3 seconds of the last utility landing",
+    "Reset outside site and re-throw if the utility went out early"
+   ],
+   "fix_you": "Your one first entry, R18, came 3.7 seconds after the last utility. As Sage, let a duelist go first and enter right behind them.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 14,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 18,
+     "fact": "entry.support_last_s"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 14,
+    "fact": "entry.support_last_s"
+   },
+   "confidence": "low"
+  },
+  {
+   "principle": "retake_together",
+   "title": "Group and use utility before retaking",
+   "observed": "The enemy planted 8 times on our defense and we defused 0. In all 4 retakes nobody had utility in before the first player arrived.\nR5: our Sage reached B alone at +13.8 and died before anyone joined.\nR6: Sage arrived first again at +16.5 and died alone.\nR10: Jett and Sage arrived together at +12.1, still with no utility in first.",
+   "why": "The spike gives 45 seconds and a full defuse takes 7, so there is time to group. Coming in one at a time lets the attackers fight one player at a time.",
+   "steps": [
+    "Group outside the same side of site after the plant",
+    "Have Omen smoke and KAY/O throw utility in first",
+    "Enter together once the first utility lands"
+   ],
+   "fix_you": "You arrived in 3 retakes and were first in 2, dying alone both times. Wait outside for a teammate and the utility, then step in.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 5,
+     "fact": "retake.first_alone"
+    },
+    {
+     "match": "M1",
+     "round": 6,
+     "fact": "retake.first_alone"
+    },
+    {
+     "match": "M1",
+     "round": 10,
+     "fact": "retake.util_before"
+    },
+    {
+     "match": "M1",
+     "round": 10,
+     "fact": "retake.arrivals"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 5,
+    "fact": "retake.first_alone"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [
+  {
+   "principle": "entry_not_dry",
+   "title": "No dry entries",
+   "observed": "None of our 7 entries was dry; in 2 of them it was only the entrant's own utility. R13: KAY/O's recon came before our Omen entered B at 1:27. R17: KAY/O's flash came before Omen went into B at 1:24.",
+   "why": "Nobody walked onto site empty-handed, so the first fight always had some help.",
+   "keep": [
+    "Keep a teammate's utility going out before the first player steps in",
+    "Next, enter right after that utility lands"
+   ],
+   "you": "Your first entry in R18 also had utility out ahead of you.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 17,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 18,
+     "fact": "entry.dry"
+    }
+   ]
+  },
+  {
+   "principle": "def_setup_cover",
+   "title": "Both sites held early",
+   "observed": "In 11 of 12 defense rounds both sites still had a defender at the early check, for example R7 (A 2, B 3) and R9 (A 1, B 2).",
+   "why": "With someone on each site early, that player can call where the attack is coming and give teammates time to rotate.",
+   "keep": [
+    "Keep one player on each site until the hit shows itself"
+   ],
+   "you": "You used utility on the hit site in 4 of 10 hits.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 7,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 9,
+     "fact": "def.empty15"
+    }
+   ]
+  }
+ ],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "Match the team buy; if two can't buy, everyone saves"
+  },
+  {
+   "issue": 1,
+   "text": "Enter right after the last utility lands"
+  },
+  {
+   "issue": 2,
+   "text": "On retakes, group outside and go in behind utility"
+  }
+ ]
+}

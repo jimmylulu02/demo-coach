@@ -1,0 +1,2658 @@
+{
+  "scope": "match",
+  "players": {
+    "Blue Brimstone": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "crosshair",
+          "severity": 0.93,
+          "s": 1.17,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 6.89,
+          "peer": 4.29,
+          "n_total": 36,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.crosshair_pitch_abs",
+              "value": 1.74,
+              "peer": 1.12,
+              "s": 0.62
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -1.35
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 33.33
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 2,
+          "family": "gunfight",
+          "severity": 0.69,
+          "s": 1.15,
+          "primary_metric": "duels.mutual_win_pct",
+          "value": 21.43,
+          "peer": 50.0,
+          "n_total": 14,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.gunfight"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 3,
+          "family": "headshot",
+          "severity": 0.39,
+          "s": 0.66,
+          "primary_metric": "aim.hs_pct",
+          "value": 5.41,
+          "peer": 15.56,
+          "n_total": 37,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.headshot"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "recovery",
+          "severity": 0.32,
+          "s": -0.54,
+          "primary_metric": "aim.recovery_ms",
+          "value": 156.5,
+          "peer": 257.0,
+          "n_total": 10,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.recovery_pct",
+              "value": 37.04,
+              "peer": 31.58,
+              "s": -0.32
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.recovery"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 18,
+          "time_ms": 1745443,
+          "event_type": "crosshair_far_miss",
+          "value": 82.72,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 9,
+          "time_ms": 933278,
+          "event_type": "crosshair_far_miss",
+          "value": 49.06,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1568720,
+          "event_type": "crosshair_far_miss",
+          "value": 20.75,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 635931,
+          "event_type": "crosshair_far_miss",
+          "value": 20.56,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 20,
+          "time_ms": 1966537,
+          "event_type": "crosshair_far_miss",
+          "value": 18.57,
+          "other_player": "Red Sage"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Blue Clove": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "first_shot",
+          "severity": 0.67,
+          "s": 1.12,
+          "primary_metric": "aim.flick_hit_pct",
+          "value": 8.33,
+          "peer": 33.33,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "aim.accuracy.rifle",
+              "value": 26.47
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.first_shot"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 2,
+          "family": "crosshair",
+          "severity": 0.51,
+          "s": 0.64,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 5.69,
+          "peer": 4.29,
+          "n_total": 39,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -0.38
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 30.77
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 3,
+          "family": "position",
+          "severity": 0.51,
+          "s": 0.51,
+          "primary_metric": "positioning.early_death_pct.attack",
+          "value": 22.22,
+          "peer": 11.11,
+          "n_total": 9,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 11.24
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "support",
+          "severity": 1.1,
+          "s": -1.37,
+          "primary_metric": "duels.untraded_death_pct",
+          "value": 66.67,
+          "peer": 86.67,
+          "n_total": 21,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "duels.trade_kills",
+              "value": 1.0
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.support"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1847897,
+          "event_type": "crosshair_far_miss",
+          "value": 19.36,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 12,
+          "time_ms": 1170460,
+          "event_type": "crosshair_far_miss",
+          "value": 17.5,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1863150,
+          "event_type": "crosshair_far_miss",
+          "value": 15.18,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 3,
+          "time_ms": 364873,
+          "event_type": "crosshair_far_miss",
+          "value": 14.37,
+          "other_player": "Red Iso"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 624099,
+          "event_type": "crosshair_far_miss",
+          "value": 12.57,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1847897,
+          "event_type": "crosshair_far_miss",
+          "value": 19.36,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 12,
+          "time_ms": 1170460,
+          "event_type": "crosshair_far_miss",
+          "value": 17.5,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1863150,
+          "event_type": "crosshair_far_miss",
+          "value": 15.18,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 3,
+          "time_ms": 364873,
+          "event_type": "crosshair_far_miss",
+          "value": 14.37,
+          "other_player": "Red Iso"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 624099,
+          "event_type": "crosshair_far_miss",
+          "value": 12.57,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 8,
+          "time_ms": 845387,
+          "event_type": "isolated_death",
+          "value": 43.34,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 624395,
+          "event_type": "isolated_death",
+          "value": 42.66,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1544206,
+          "event_type": "isolated_death",
+          "value": 37.85,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 11,
+          "time_ms": 1077619,
+          "event_type": "isolated_death",
+          "value": 36.79,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 0,
+          "time_ms": 57727,
+          "event_type": "isolated_death",
+          "value": 35.31,
+          "other_player": "Red Reyna"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Blue Jett": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "position",
+          "severity": 0.51,
+          "s": 0.51,
+          "primary_metric": "positioning.early_death_pct.attack",
+          "value": 22.22,
+          "peer": 11.11,
+          "n_total": 9,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 12.27
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 2,
+          "family": "awareness",
+          "severity": 0.37,
+          "s": 0.37,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 46.67,
+          "peer": 36.36,
+          "n_total": 15,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 3,
+          "family": "first_shot",
+          "severity": 0.3,
+          "s": 0.38,
+          "primary_metric": "aim.first_bullet_pct.rifle",
+          "value": 23.29,
+          "peer": 28.85,
+          "n_total": 73,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.precise_hit_pct",
+              "value": 21.62,
+              "peer": 22.22,
+              "s": 0.04
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.accuracy.rifle",
+              "value": 21.71
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.first_shot"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "crosshair",
+          "severity": 0.51,
+          "s": -0.63,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 3.64,
+          "peer": 4.97,
+          "n_total": 44,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.crosshair_pitch_abs",
+              "value": 0.71,
+              "peer": 1.2,
+              "s": -0.52
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -0.4
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 15.91
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 2,
+          "family": "spray",
+          "severity": 0.46,
+          "s": -0.77,
+          "primary_metric": "trigger.excess_bullet_pct",
+          "value": 5.19,
+          "peer": 29.11,
+          "n_total": 154,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "trigger.long_spray_pct",
+              "value": 8.45,
+              "peer": 24.45,
+              "s": -0.66
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.spray"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 0,
+          "time_ms": 56382,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 8,
+          "time_ms": 852956,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 9,
+          "time_ms": 925879,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 10,
+          "time_ms": 1004663,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 14,
+          "time_ms": 1332755,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 17,
+          "time_ms": 1667894,
+          "event_type": "crosshair_far_miss",
+          "value": 21.79,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1579319,
+          "event_type": "crosshair_far_miss",
+          "value": 15.55,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 15,
+          "time_ms": 1467241,
+          "event_type": "crosshair_far_miss",
+          "value": 14.64,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1514625,
+          "event_type": "crosshair_far_miss",
+          "value": 10.48,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1844669,
+          "event_type": "isolated_death",
+          "value": 61.98,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 3,
+          "time_ms": 365144,
+          "event_type": "isolated_death",
+          "value": 42.71,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 11,
+          "time_ms": 1104740,
+          "event_type": "isolated_death",
+          "value": 41.6,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 12,
+          "time_ms": 1202862,
+          "event_type": "isolated_death",
+          "value": 28.92,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1844669,
+          "event_type": "early_death_attack",
+          "value": 18.45,
+          "other_player": "Red Clove"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Blue KAY/O": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 1,
+          "family": "support",
+          "severity": 0.34,
+          "s": 0.43,
+          "primary_metric": "duels.untraded_death_pct",
+          "value": 92.86,
+          "peer": 85.71,
+          "n_total": 14,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "duels.trade_kills",
+              "value": 4.0
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.support"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 2,
+          "family": "crosshair",
+          "severity": 0.3,
+          "s": 0.37,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 5.04,
+          "peer": 4.29,
+          "n_total": 55,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.crosshair_pitch_abs",
+              "value": 1.2,
+              "peer": 1.12,
+              "s": 0.09
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -0.87
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 23.64
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 3,
+          "family": "spray",
+          "severity": 0.24,
+          "s": 0.4,
+          "primary_metric": "trigger.excess_bullet_pct",
+          "value": 29.11,
+          "peer": 16.67,
+          "n_total": 158,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.spray"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "position",
+          "severity": 0.77,
+          "s": -0.77,
+          "primary_metric": "positioning.early_death_pct.attack",
+          "value": 0.0,
+          "peer": 16.67,
+          "n_total": 9,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "positioning.isolated_death_pct",
+              "value": 14.29,
+              "peer": 33.33,
+              "s": -0.71
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 9.43
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 2,
+          "family": "movement",
+          "severity": 0.72,
+          "s": -0.9,
+          "primary_metric": "trigger.moving_first_shot_pct.rifle",
+          "value": 6.67,
+          "peer": 25.0,
+          "n_total": 45,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "trigger.decel_first_shot_pct.rifle",
+              "value": 2.22,
+              "peer": 10.71,
+              "s": -0.86
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "trigger.moving_hit_pct.rifle",
+              "value": 0.0
+            },
+            {
+              "metric_id": "trigger.settle_ms",
+              "value": 152.5
+            },
+            {
+              "metric_id": "trigger.still_hit_pct.rifle",
+              "value": 35.71
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.movement"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 3,
+          "family": "awareness",
+          "severity": 0.65,
+          "s": -0.65,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 29.41,
+          "peer": 46.67,
+          "n_total": 17,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 649634,
+          "event_type": "crosshair_far_miss",
+          "value": 15.59,
+          "other_player": "Red Iso"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1516086,
+          "event_type": "crosshair_far_miss",
+          "value": 12.34,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1563062,
+          "event_type": "crosshair_far_miss",
+          "value": 12.1,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 0,
+          "time_ms": 92646,
+          "event_type": "crosshair_far_miss",
+          "value": 12.09,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1835934,
+          "event_type": "long_spray",
+          "value": 24.0,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 1,
+          "time_ms": 198061,
+          "event_type": "long_spray",
+          "value": 11.0,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 651283,
+          "event_type": "long_spray",
+          "value": 10.0,
+          "other_player": "Red Iso"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 15,
+          "time_ms": 1469193,
+          "event_type": "long_spray",
+          "value": 8.0,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1871687,
+          "event_type": "long_spray",
+          "value": 8.0,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "support",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 1,
+          "time_ms": 198827,
+          "event_type": "untraded_death",
+          "value": null,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "support",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 2,
+          "time_ms": 279121,
+          "event_type": "untraded_death",
+          "value": null,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "support",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 3,
+          "time_ms": 374682,
+          "event_type": "untraded_death",
+          "value": null,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "support",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 557773,
+          "event_type": "untraded_death",
+          "value": null,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "support",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 7,
+          "time_ms": 723062,
+          "event_type": "untraded_death",
+          "value": null,
+          "other_player": "Red Clove"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Blue Veto": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "headshot",
+          "severity": 0.53,
+          "s": 0.88,
+          "primary_metric": "aim.hs_pct.rifle",
+          "value": 9.26,
+          "peer": 19.44,
+          "n_total": 54,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.hs_pct",
+              "value": 10.77,
+              "peer": 15.56,
+              "s": 0.38
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.headshot"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 2,
+          "family": "position",
+          "severity": 0.51,
+          "s": 0.51,
+          "primary_metric": "positioning.early_death_pct.attack",
+          "value": 22.22,
+          "peer": 11.11,
+          "n_total": 9,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 13.94
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 3,
+          "family": "first_shot",
+          "severity": 0.48,
+          "s": 0.6,
+          "primary_metric": "aim.first_bullet_pct.rifle",
+          "value": 19.67,
+          "peer": 28.85,
+          "n_total": 61,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.precise_hit_pct",
+              "value": 19.23,
+              "peer": 22.22,
+              "s": 0.24
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.accuracy.rifle",
+              "value": 20.15
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.first_shot"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "awareness",
+          "severity": 0.8,
+          "s": -0.8,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 25.0,
+          "peer": 46.67,
+          "n_total": 16,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 2,
+          "family": "crosshair",
+          "severity": 0.71,
+          "s": -0.89,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 3.26,
+          "peer": 4.97,
+          "n_total": 66,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.crosshair_pitch_abs",
+              "value": 1.12,
+              "peer": 1.2,
+              "s": -0.09
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -1.12
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 21.21
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 3,
+          "family": "recovery",
+          "severity": 0.39,
+          "s": -0.66,
+          "primary_metric": "aim.recovery_ms",
+          "value": 157.0,
+          "peer": 257.0,
+          "n_total": 17,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.recovery_pct",
+              "value": 33.33,
+              "peer": 31.58,
+              "s": -0.12
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.recovery"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 636267,
+          "event_type": "crosshair_far_miss",
+          "value": 29.99,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 2,
+          "time_ms": 269731,
+          "event_type": "crosshair_far_miss",
+          "value": 23.12,
+          "other_player": "Red Iso"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 12,
+          "time_ms": 1207620,
+          "event_type": "crosshair_far_miss",
+          "value": 17.39,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 8,
+          "time_ms": 832324,
+          "event_type": "crosshair_far_miss",
+          "value": 14.19,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1549549,
+          "event_type": "crosshair_far_miss",
+          "value": 13.77,
+          "other_player": "Red Harbor"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 9,
+          "time_ms": 906680,
+          "event_type": "isolated_death",
+          "value": 26.56,
+          "other_player": "Red Reyna"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 17,
+          "time_ms": 1629132,
+          "event_type": "isolated_death",
+          "value": 20.92,
+          "other_player": "Red Sage"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 13,
+          "time_ms": 1278795,
+          "event_type": "early_death_attack",
+          "value": 19.88,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 17,
+          "time_ms": 1629132,
+          "event_type": "early_death_attack",
+          "value": 10.93,
+          "other_player": "Red Sage"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Clove": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "economy",
+          "severity": 1.02,
+          "s": 2.55,
+          "primary_metric": "economy.desync_pct",
+          "value": 15.79,
+          "peer": 0.0,
+          "n_total": 19,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 1.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 2.0
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 2,
+          "family": "position",
+          "severity": 0.72,
+          "s": 0.72,
+          "primary_metric": "positioning.isolated_death_pct",
+          "value": 54.55,
+          "peer": 33.33,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 21.83
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 3,
+          "family": "recovery",
+          "severity": 0.67,
+          "s": 1.11,
+          "primary_metric": "aim.recovery_ms",
+          "value": 461.0,
+          "peer": 243.0,
+          "n_total": 9,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.recovery_pct",
+              "value": 21.95,
+              "peer": 33.33,
+              "s": 0.74
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.recovery"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "support",
+          "severity": 0.61,
+          "s": -0.76,
+          "primary_metric": "duels.untraded_death_pct",
+          "value": 72.73,
+          "peer": 86.67,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "duels.trade_kills",
+              "value": 1.0
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.support"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 2,
+          "family": "headshot",
+          "severity": 0.58,
+          "s": -0.97,
+          "primary_metric": "aim.hs_pct",
+          "value": 30.56,
+          "peer": 15.38,
+          "n_total": 36,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.hs_pct.rifle",
+              "value": 33.33,
+              "peer": 18.42,
+              "s": -0.9
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.headshot"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 3,
+          "family": "crosshair",
+          "severity": 0.52,
+          "s": -0.65,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 3.66,
+          "peer": 4.97,
+          "n_total": 54,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.crosshair_pitch_abs",
+              "value": 0.9,
+              "peer": 1.2,
+              "s": -0.34
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -0.09
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 18.52
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1826218,
+          "event_type": "solo_save",
+          "value": 6100.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 7,
+          "time_ms": 694439,
+          "event_type": "solo_save",
+          "value": 4250.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 1,
+          "time_ms": 150077,
+          "event_type": "solo_buy",
+          "value": 3700.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 545796,
+          "event_type": "isolated_death",
+          "value": 42.21,
+          "other_player": "Blue Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1859975,
+          "event_type": "isolated_death",
+          "value": 42.19,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 8,
+          "time_ms": 824986,
+          "event_type": "isolated_death",
+          "value": 31.58,
+          "other_player": "Blue Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1554840,
+          "event_type": "isolated_death",
+          "value": 28.55,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 4,
+          "time_ms": 456671,
+          "event_type": "isolated_death",
+          "value": 24.04,
+          "other_player": "Blue KAY/O"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Harbor": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "spray",
+          "severity": 0.45,
+          "s": 0.74,
+          "primary_metric": "trigger.excess_bullet_pct",
+          "value": 38.32,
+          "peer": 16.67,
+          "n_total": 214,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "trigger.long_spray_pct",
+              "value": 40.0,
+              "peer": 21.07,
+              "s": 0.73
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.spray"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 2,
+          "family": "economy",
+          "severity": 0.34,
+          "s": 0.85,
+          "primary_metric": "economy.desync_pct",
+          "value": 5.26,
+          "peer": 0.0,
+          "n_total": 19,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 1.0
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 3,
+          "family": "first_shot",
+          "severity": 0.4,
+          "s": 0.5,
+          "primary_metric": "aim.precise_hit_pct",
+          "value": 16.07,
+          "peer": 22.22,
+          "n_total": 56,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.flick_hit_pct",
+              "value": 18.18,
+              "peer": 33.33,
+              "s": 0.65
+            },
+            {
+              "metric_id": "aim.first_bullet_pct.rifle",
+              "value": 22.58,
+              "peer": 28.85,
+              "s": 0.41
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.accuracy.rifle",
+              "value": 15.65
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.first_shot"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "position",
+          "severity": 0.87,
+          "s": -0.87,
+          "primary_metric": "positioning.early_death_pct.attack",
+          "value": 0.0,
+          "peer": 16.67,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 11.42
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 510503,
+          "event_type": "solo_save",
+          "value": 5150.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 4,
+          "time_ms": 464219,
+          "event_type": "crosshair_far_miss",
+          "value": 41.7,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 7,
+          "time_ms": 728519,
+          "event_type": "crosshair_far_miss",
+          "value": 22.76,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 7,
+          "time_ms": 723226,
+          "event_type": "crosshair_far_miss",
+          "value": 20.41,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 0,
+          "time_ms": 109939,
+          "event_type": "crosshair_far_miss",
+          "value": 16.52,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1850203,
+          "event_type": "crosshair_far_miss",
+          "value": 13.22,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1849289,
+          "event_type": "long_spray",
+          "value": 20.0,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 9,
+          "time_ms": 903038,
+          "event_type": "long_spray",
+          "value": 17.0,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 7,
+          "time_ms": 728519,
+          "event_type": "long_spray",
+          "value": 11.0,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 539946,
+          "event_type": "long_spray",
+          "value": 10.0,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 7,
+          "time_ms": 740694,
+          "event_type": "long_spray",
+          "value": 9.0,
+          "other_player": "Blue Clove"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Iso": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "movement",
+          "severity": 0.84,
+          "s": 1.05,
+          "primary_metric": "trigger.moving_first_shot_pct.rifle",
+          "value": 50.0,
+          "peer": 24.59,
+          "n_total": 28,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "trigger.decel_first_shot_pct.rifle",
+              "value": 10.71,
+              "peer": 9.62,
+              "s": 0.09
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "trigger.moving_hit_pct.rifle",
+              "value": 7.14
+            },
+            {
+              "metric_id": "trigger.settle_ms",
+              "value": 102.0
+            },
+            {
+              "metric_id": "trigger.still_hit_pct.rifle",
+              "value": 42.86
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.movement"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 2,
+          "family": "headshot",
+          "severity": 0.51,
+          "s": 0.85,
+          "primary_metric": "aim.hs_pct.rifle",
+          "value": 7.14,
+          "peer": 19.44,
+          "n_total": 28,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.hs_pct",
+              "value": 7.84,
+              "peer": 15.56,
+              "s": 0.57
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.headshot"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 3,
+          "family": "gunfight",
+          "severity": 0.35,
+          "s": 0.58,
+          "primary_metric": "duels.mutual_win_pct",
+          "value": 36.84,
+          "peer": 50.0,
+          "n_total": 19,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "duels.ttk_ms",
+              "value": 331.5,
+              "peer": 296.5,
+              "s": 0.13
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.gunfight"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "awareness",
+          "severity": 0.65,
+          "s": -0.65,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 29.41,
+          "peer": 46.67,
+          "n_total": 17,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "movement",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 519390,
+          "event_type": "moving_shot",
+          "value": 540.06,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "movement",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 616196,
+          "event_type": "moving_shot",
+          "value": 540.05,
+          "other_player": "Blue Jett"
+        },
+        {
+          "scope": "match",
+          "family": "movement",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 519054,
+          "event_type": "moving_shot",
+          "value": 540.04,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "movement",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 651424,
+          "event_type": "moving_shot",
+          "value": 540.0,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "movement",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 544662,
+          "event_type": "moving_shot",
+          "value": 540.0,
+          "other_player": "Blue Brimstone"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Reyna": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "awareness",
+          "severity": 0.61,
+          "s": 0.61,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 53.33,
+          "peer": 36.36,
+          "n_total": 15,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 2,
+          "family": "position",
+          "severity": 0.29,
+          "s": 0.29,
+          "primary_metric": "positioning.early_death_pct.attack",
+          "value": 16.67,
+          "peer": 11.11,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "positioning.isolated_death_pct",
+              "value": 40.0,
+              "peer": 33.33,
+              "s": 0.25
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 19.19
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 3,
+          "family": "spray",
+          "severity": 0.28,
+          "s": 0.47,
+          "primary_metric": "trigger.excess_bullet_pct",
+          "value": 30.53,
+          "peer": 16.67,
+          "n_total": 190,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "trigger.long_spray_pct",
+              "value": 27.27,
+              "peer": 21.07,
+              "s": 0.25
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.spray"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "first_shot",
+          "severity": 1.46,
+          "s": -1.83,
+          "primary_metric": "aim.precise_hit_pct",
+          "value": 44.44,
+          "peer": 21.62,
+          "n_total": 54,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.first_bullet_pct.rifle",
+              "value": 36.07,
+              "peer": 23.29,
+              "s": -0.84
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.accuracy.rifle",
+              "value": 24.79
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.first_shot"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 2,
+          "family": "crosshair",
+          "severity": 0.76,
+          "s": -0.95,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 3.13,
+          "peer": 4.97,
+          "n_total": 63,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.crosshair_pitch_abs",
+              "value": 0.91,
+              "peer": 1.2,
+              "s": -0.34
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -0.02
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 14.29
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 3,
+          "family": "movement",
+          "severity": 0.65,
+          "s": -0.81,
+          "primary_metric": "trigger.moving_first_shot_pct.rifle",
+          "value": 9.84,
+          "peer": 25.0,
+          "n_total": 61,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "trigger.decel_first_shot_pct.rifle",
+              "value": 6.56,
+              "peer": 10.71,
+              "s": -0.46
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "trigger.moving_hit_pct.rifle",
+              "value": 16.67
+            },
+            {
+              "metric_id": "trigger.settle_ms",
+              "value": 180.0
+            },
+            {
+              "metric_id": "trigger.still_hit_pct.rifle",
+              "value": 38.18
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.movement"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 4,
+          "time_ms": 444117,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 526030,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 12,
+          "time_ms": 1171672,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 13,
+          "time_ms": 1271648,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 14,
+          "time_ms": 1333005,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 18,
+          "time_ms": 1745835,
+          "event_type": "isolated_death",
+          "value": 42.14,
+          "other_player": "Blue Brimstone"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 1,
+          "time_ms": 188041,
+          "event_type": "isolated_death",
+          "value": 40.26,
+          "other_player": "Blue Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 14,
+          "time_ms": 1333005,
+          "event_type": "isolated_death",
+          "value": 38.82,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 643213,
+          "event_type": "isolated_death",
+          "value": 28.59,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 15,
+          "time_ms": 1460226,
+          "event_type": "isolated_death",
+          "value": 24.55,
+          "other_player": "Blue Jett"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 17,
+          "time_ms": 1666626,
+          "event_type": "long_spray",
+          "value": 16.0,
+          "other_player": "Blue Jett"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 15,
+          "time_ms": 1454191,
+          "event_type": "long_spray",
+          "value": 13.0,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 16,
+          "time_ms": 1562422,
+          "event_type": "long_spray",
+          "value": 13.0,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 8,
+          "time_ms": 844856,
+          "event_type": "long_spray",
+          "value": 11.0,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "match",
+          "family": "spray",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 15,
+          "time_ms": 1442488,
+          "event_type": "long_spray",
+          "value": 10.0,
+          "other_player": "Blue KAY/O"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Sage": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "first_shot",
+          "severity": 0.96,
+          "s": 1.6,
+          "primary_metric": "aim.flick_hit_pct",
+          "value": 0.0,
+          "peer": 33.33,
+          "n_total": 14,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.precise_hit_pct",
+              "value": 20.0,
+              "peer": 22.22,
+              "s": 0.17
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.accuracy.rifle",
+              "value": 20.0
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.first_shot"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 2,
+          "family": "crosshair",
+          "severity": 0.81,
+          "s": 1.01,
+          "primary_metric": "aim.crosshair_angle",
+          "value": 6.33,
+          "peer": 4.29,
+          "n_total": 54,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [
+            {
+              "metric_id": "aim.crosshair_pitch_abs",
+              "value": 1.98,
+              "peer": 1.12,
+              "s": 0.94
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.crosshair_pitch_bias",
+              "value": -1.95
+            },
+            {
+              "metric_id": "aim.flick_share",
+              "value": 25.93
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.crosshair"
+        },
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 3,
+          "family": "awareness",
+          "severity": 0.73,
+          "s": 0.73,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 58.33,
+          "peer": 36.36,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "position",
+          "severity": 1.17,
+          "s": -1.17,
+          "primary_metric": "positioning.isolated_death_pct",
+          "value": 0.0,
+          "peer": 33.33,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "positioning.early_death_pct.attack",
+              "value": 0.0,
+              "peer": 16.67,
+              "s": -0.87
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 12.19
+            }
+          ],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 2,
+          "family": "recovery",
+          "severity": 0.65,
+          "s": -1.08,
+          "primary_metric": "aim.recovery_pct",
+          "value": 47.83,
+          "peer": 31.58,
+          "n_total": 46,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.recovery_ms",
+              "value": 218.5,
+              "peer": 257.0,
+              "s": -0.27
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.recovery"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 1,
+          "time_ms": 184799,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 5,
+          "time_ms": 561280,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Brimstone"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 6,
+          "time_ms": 641480,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 7,
+          "time_ms": 753692,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 14,
+          "time_ms": 1327609,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1851086,
+          "event_type": "crosshair_far_miss",
+          "value": 18.28,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 8,
+          "time_ms": 832082,
+          "event_type": "crosshair_far_miss",
+          "value": 17.76,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 15,
+          "time_ms": 1468654,
+          "event_type": "crosshair_far_miss",
+          "value": 17.48,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1871304,
+          "event_type": "crosshair_far_miss",
+          "value": 17.48,
+          "other_player": "Blue Brimstone"
+        },
+        {
+          "scope": "match",
+          "family": "crosshair",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 20,
+          "time_ms": 1958405,
+          "event_type": "crosshair_far_miss",
+          "value": 15.57,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1851086,
+          "event_type": "crosshair_far_miss",
+          "value": 18.28,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 8,
+          "time_ms": 832082,
+          "event_type": "crosshair_far_miss",
+          "value": 17.76,
+          "other_player": "Blue Veto"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 15,
+          "time_ms": 1468654,
+          "event_type": "crosshair_far_miss",
+          "value": 17.48,
+          "other_player": "Blue KAY/O"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 19,
+          "time_ms": 1871304,
+          "event_type": "crosshair_far_miss",
+          "value": 17.48,
+          "other_player": "Blue Brimstone"
+        },
+        {
+          "scope": "match",
+          "family": "first_shot",
+          "match_id": "f951cd7b-c0d5-4662-bec3-0ab81e7080f5",
+          "round_number": 20,
+          "time_ms": 1958405,
+          "event_type": "crosshair_far_miss",
+          "value": 15.57,
+          "other_player": "Blue Veto"
+        }
+      ],
+      "excluded_match_ids": []
+    }
+  }
+}

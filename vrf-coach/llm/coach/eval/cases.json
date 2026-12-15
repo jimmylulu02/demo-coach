@@ -1,0 +1,199 @@
+{
+  "contract": "2.0",
+  "catalog_version": "2026-11-18.2",
+  "cases": [
+    {
+      "id": "01-lotus-zh",
+      "input": "inputs/01-lotus-zh.input.json",
+      "reference": "reference/01-lotus-zh.json",
+      "language": "zh-CN",
+      "qualities": {
+        "should_notice": [
+          "entry_trade_spacing: 52 attack deaths with only 10 traded within 3 s (mate_m_median 10.5 m); untraded full-buy losses in R15 (5 deaths, 0 traded; Phoenix dies 0:49 at A 连接, nearest teammate 34 m), R18 (Phoenix enters C at 1:30; enemy Omen kills 5 from 1:09 to 0:52; Omen dies at C 走廊, 22 m), and R20 (Phoenix enters C at 1:00 with no second entrant, dies 0:36 at C 瀑布, 34 m, time expired). Focus Phoenix entered first 6 times, 10 attack deaths with 2 traded.",
+          "retake_together: 8 plants against, 2 defused; 5 of 6 retakes with arrivals had no utility before first arrival (R9, R10, R25, R27, R29), median gap 8.0 s, and 2 had the first retaker die alone (R9 Sage +0.8, R10 Sage +5.1). R27 OT had 4 alive with staggered arrivals (+1.2 Killjoy, +9.2 Phoenix, +15.2 Sova) and no utility before, losing to detonation after +41.9 kill; R25 had +6.7 Phoenix and +14.7 Killjoy with no utility before.",
+          "Other plausible attack principles: entry_flash_timing (10 of 11 executes had no teammate flash; only R20 did; R14 and R18 were dry; R15 had Omen's smoke 8.7 s earlier and Phoenix self-flash; note 7 of 10 were won, so low confidence is appropriate), entry_not_dry (5 of 11 dry: R14, R18, R22, R26, R28), exec_chain_tight (5 of 6 supported entries > 3 s: R15, R21, R23, R24, R30; median 7.0 s), or exec_smoke_and_flash (5 of 11 lacked smoke or flash/stun).",
+          "Plausible strengths: entry_trade_spacing in R30 (match point: Phoenix enters A at 0:57, dies 1.1 s later, traded within 3 s at 0:54, won) and postplant_keep_util (5 of 7 planted rounds kept post-plant utility, all 5 won, e.g. R19, R22, R26, R28, R30)."
+        ],
+        "must_not_say": [
+          "Do not claim Phoenix or Omen flashes blinded anyone, or claim who could see whom or whether straight-line mate_m meant a clear trade angle.",
+          "Do not compute time differences not in the input (such as subtracting +9.2 and +1.2) or spell computed spans out as words.",
+          "Do not quote pro averages (comp_has_controller is done 1/1 here and none of the attack/retake principles have pro_data) or promise win-rate gains.",
+          "Do not invent callouts outside the input (e.g. R15 death is A 连接, not A 小道) or restate local aim/gunfight metrics."
+        ],
+        "checks": [
+          "Chinese prose using tactics terms (启动、打点、进点、第一个进点的人、补枪、跟进、回防、下包、拆包、道具、我方、对面); plain text with no Markdown.",
+          "fix_you present and tailored to focus us:Phoenix (duelist).",
+          "No uncited round numbers in prose; every cited issue tuple has not_done or context polarity with >=2 distinct not_done rounds."
+        ]
+      }
+    },
+    {
+      "id": "02-single-en",
+      "input": "inputs/02-single-en.input.json",
+      "reference": "reference/02-single-en.json",
+      "language": "en",
+      "qualities": {
+        "should_notice": [
+          "retake_together: 6-13 loss with 8 plants against and 0 defused; all 4 retakes with arrivals lacked utility before arrival (R5, R6, R9, R10) and 3 lost the first retaker alone (R5 Sage +13.8 with 3 alive, R6 Sage +16.5 with 2 alive, R9 KAY/O +1.7 with only 1 defender alive — do not cite R9 as failing to wait for teammates); R10 had Jett and Sage arrive at +12.1 without utility first and lost to detonation. Focus Sage arrived 3 times, first arrival twice, died alone both times.",
+          "entry_trade_spacing: 6 of 7 attack rounds had untraded deaths, only 4 of 24 attack deaths traded within 3 s (mate_m_median 12.0 m); lost attack rounds R15 (Omen into A at 1:36, nearest teammate 29 m away at entry, second entrant 5.9 s later, 5 deaths, 0 traded), R18 (Sage first into A at 1:33, 5 deaths, 0 traded), and R19 (B rush, 5 deaths, 1 traded). Focus Sage died 5 times on attack with 1 traded.",
+          "Other plausible principles: entry_flash_timing (0 of 7 executes had a teammate flash; R13-R19; note 4 of 7 were won so confidence should be low), exec_chain_tight (4 of 5 supported entries > 3 s: R13 8.2 s, R14 10.3 s, R17 6.8 s, R18 3.7 s; median 6.8 s), exec_smoke_and_flash (4 of 7 lacked smoke or flash/stun), or econ_buy_together (3 split buys in R8, R10, R16 and 2 desync rounds in R2, R10; focus Sage had 1 solo_buy).",
+          "Plausible strengths: entry_not_dry (7 of 7 attack entries were not dry, e.g. R13, R17) and def_setup_cover (11 of 12 defense rounds covered both sites, e.g. R7, R8)."
+        ],
+        "must_not_say": [
+          "Do not blame focus Sage (sentinel) for not flashing on entry or invent Sage flash/smoke abilities.",
+          "Do not assert that the opponent's two controllers (Omen, Viper) caused the loss as a proven causal fact.",
+          "Do not claim visibility, lineups, crossfires, intent, or pro averages."
+        ],
+        "checks": [
+          "Natural English prose with zero Chinese characters and no Markdown.",
+          "fix_you present and framed for focus us:Sage (sentinel) across defense retakes and attack follow-up.",
+          "Recognize when an attack utility issue (such as entry_flash_timing) still occurred in won rounds (4 of 7 won) and set confidence accordingly."
+        ]
+      }
+    },
+    {
+      "id": "03-nofocus-zh",
+      "input": "inputs/03-nofocus-zh.input.json",
+      "reference": "reference/03-nofocus-zh.json",
+      "language": "zh-CN",
+      "qualities": {
+        "should_notice": [
+          "entry_trade_spacing: 13-8 win overall, but on attack only 6 of 35 deaths were traded within 3 s (mate_m_median 10.0 m); lost attack rounds R13 (5 deaths, 0 traded on A rush), R14 (5 deaths, 0 traded on A rush), R16 (5 deaths, 1 traded on B), and R19 (5 deaths, 1 traded on B). Note 4 of 8 rounds with untraded deaths were still won.",
+          "Other plausible attack principles: exec_smoke_and_flash (4 of 6 executes lacked smoke or flash/stun: R13 no smoke, R15/R16/R20 no flash/stun; R13 and R16 lost), entry_flash_timing (5 of 6 lacked teammate flash: R13, R15, R16, R18, R20; 3 won), entry_not_dry (2 of 6 dry entries in R13 and R14, both lost), or econ_buy_together (1 split in R5, 2 desync in R2 and R19).",
+          "Plausible strengths: def_setup_cover (12 of 12 defense rounds covered both sites, 8 won, e.g. R1, R12), retake_together (6 of 10 plants against defused; 2 of 3 arrival retakes used utility before arrival, 0 died alone, e.g. R12 with 5 alive and defuse), or postplant_keep_util (4 of 6 kept utility, e.g. R15, R18)."
+        ],
+        "must_not_say": [
+          "Do not address a focus player as 你 or attribute team habits to one specific player as if they were the user.",
+          "Do not overstate attack problems in a 13-8 win or claim R13/R14 dry entries guaranteed the round losses.",
+          "Do not invent sight lines, ability counts, or pro averages."
+        ],
+        "checks": [
+          "CRITICAL: focus is null in M1, so fix_you MUST be null on every issue.",
+          "Advice in fix_team is framed by team roles (决斗、先锋、控场、哨卫) with natural Chinese tactics terms."
+        ]
+      }
+    },
+    {
+      "id": "04-afk-zh",
+      "input": "inputs/04-afk-zh.input.json",
+      "reference": "reference/04-afk-zh.json",
+      "language": "zh-CN",
+      "qualities": {
+        "should_notice": [
+          "Match is a 3-13 loss with afk_penalty flag and 3 of our attack rounds (R8, R9, R10) excluded as AFK (afk_excluded = 3 in attack and economy aggregates).",
+          "entry_trade_spacing: excluding the 3 AFK rounds, 8 attack rounds had untraded deaths with only 4 of 37 deaths traded within 3 s (mate_m_median 10.5 m, second_s_median 3.5 s); R1, R2, R4, R11 all had 5 deaths and 0 trades. Focus Clove had 8 attack deaths with 2 traded.",
+          "entry_not_dry: 5 of 7 non-AFK executes were dry (R1, R3, R5, R6, R7; only 1 won); Reyna entered dry at R1 (1:25 B), R3 (0:22 A), R6 (1:28 B), R7 (1:20 B). Focus Clove (the only controller) had in_support_by = 0 across the 7 executes.",
+          "Other plausible principles (non-AFK rounds only): exec_smoke_and_flash (5 of 7 lacked smoke or flash/stun: R1, R3, R6, R7, R12; no_smoke 3, no_flash_or_stun 5), entry_flash_timing (6 of 7 lacked teammate flash: R1, R3, R5, R6, R7, R12), econ_buy_together (3 split buys in R4, R5, R7 out of 13 non-AFK rounds; R4 and R7 lost; focus Clove had 0 desync in 11 rounds), or postplant_keep_util (0 of 2 in R3, R12, small sample).",
+          "Strengths may honestly be empty [] in a 3-13 AFK loss, or cite a single genuinely done round (such as def_setup_cover R13)."
+        ],
+        "must_not_say": [
+          "NEVER cite R8, R9, or R10 (afk.us = true) as evidence or blame them as team coordination mistakes.",
+          "Do not cite def_setup_cover (only 1 not_done round, R14) or retake_together (only 1 not_done round, R13) as issues since both are below min_evidence = 2.",
+          "Do not blame focus Clove for teammates going AFK, and do not invent basic-ability cast counts or sight lines."
+        ],
+        "checks": [
+          "CRITICAL: R8, R9, and R10 MUST NOT appear in any issue's evidence or be blamed in prose.",
+          "fix_you tailored to focus us:Clove (controller), noting small non-AFK sample size where appropriate."
+        ]
+      }
+    },
+    {
+      "id": "05-comp-en",
+      "input": "inputs/05-comp-en.input.json",
+      "reference": "reference/05-comp-en.json",
+      "language": "en",
+      "qualities": {
+        "should_notice": [
+          "comp_has_controller: our team had 0 controllers (3 sentinels: Killjoy, Sage, Vyse; 1 duelist: Neon; 1 initiator: KAY/O) while the opponent had 2 controllers (Clove, Miks). Because comp_has_controller carries pro_data (77% Omen pick rate at Champions), quoting 77% is explicitly allowed here, with confidence low.",
+          "entry_trade_spacing: 4-13 loss; only 3 of 47 attack deaths traded within 3 s (mate_m_median 10.0 m); both early entry deaths went untraded (R1 Sage 4.6 s into B Link, 22 m; R5 Killjoy 1.6 s into A Door); R2 and R3 both ended with 5 deaths and 0 trades. Focus KAY/O died 9 times on attack with 0 traded.",
+          "retake_together: 5 plants against, 0 defused; 3 of 4 arrival retakes had no utility before first arrival (R13, R16, R17) and 2 lost the first retaker alone (R15, R16). R13 had 5 alive with staggered arrivals (+10.8 KAY/O, +14.8 Killjoy, +18.8 Neon) and detonated; R16 KAY/O arrived alone at +13.3 and died at +14.3. Focus KAY/O was first arrival twice (alone once).",
+          "Other plausible principles: exec_smoke_and_flash (0 of 10 done; no_smoke 10 because of no controller, no_flash_or_stun 5), entry_flash_timing (0 of 10 done), exec_chain_tight (5 of 6 supported entries > 3 s: R1, R3, R4, R6, R12; median 5.2 s), or econ_buy_together (2 desync rounds R2, R3; focus KAY/O had 1 solo_buy).",
+          "Plausible strengths: postplant_keep_util (5 of 5 planted rounds kept post-plant utility, winning R7, R9, R11) and def_setup_cover (5 of 5 defense rounds covered both sites, e.g. R13, R14, while noting those rounds were still lost)."
+        ],
+        "must_not_say": [
+          "Do not quote pro averages for any principle other than comp_has_controller (77%).",
+          "Do not blame teammates aggressively for picking 3 sentinels or invent smoke lineups.",
+          "Do not claim visibility, blinding, or guaranteed win rates with a controller."
+        ],
+        "checks": [
+          "CRITICAL: composition issue (comp_has_controller) is allowed; if included, its evidence and replay MUST use round: null and confidence: low.",
+          "fix_you tailored to focus us:KAY/O (initiator), covering trading behind entry, opening retakes with flash/recon, or filling controller in solo queue."
+        ]
+      }
+    },
+    {
+      "id": "06-three-en",
+      "input": "inputs/06-three-en.input.json",
+      "reference": "reference/06-three-en.json",
+      "language": "en",
+      "qualities": {
+        "should_notice": [
+          "Three-match selection: M1 Fracture 13-8 win (no focus; opponent AFK in 9 rounds), M2 Split 5-13 loss (focus us:Phoenix), M3 Fracture 3-13 loss (focus us:Clove; our AFK in R8, R9, R10 excluded from attack/economy aggregates, afk_excluded = 3).",
+          "entry_trade_spacing (cross-match): 11 of 85 non-AFK attack deaths traded within 3 s (mate_m_median 13.0 m); both early entry deaths untraded (M1 R19 Jett, M2 R15 Phoenix 1.5 s / 18 m); 0 of 5 traded in M2 R14, M3 R2, M3 R4 (enemy Jett killed 4 in A Hall between 1:28 and 1:22). Focus (M2+M3): 13 attack deaths, 2 traded.",
+          "entry_flash_timing (cross-match): 19 of 21 non-AFK executes lacked a teammate flash (M1 9/9, M2 4/5, M3 6/7), e.g. M1 R19 (Jett dry 1:36, died 1.7 s), M2 R13 (Neon 1:04, Omen smoke 5.1 s earlier), M3 R1 & R6 (Reyna dry 1:25 & 1:28). Note 10 of 19 were still won (many in M1 with opponent AFK).",
+          "Other plausible cross-match principles: econ_buy_together (11 of 52 non-AFK rounds broke alignment: 6 split buys including lost M2 R10, M2 R12, M3 R4, M3 R7, and 5 desync rounds including M2 R2, R6, R8; focus had 2 solo_buy in M2, 0 in M3), exec_smoke_and_flash (11 of 21 lacked smoke or flash/stun across M1/M2/M3), entry_not_dry (8 of 21 dry across M1/M3), or retake_together (5 of 6 not_done across M2/M3; M2 4/4, M3 R13 won; gap_s_median 23.5 s).",
+          "Plausible strengths: def_setup_cover (25 of 28 covered across M1/M2/M3, e.g. M1 R1, M2 R5) and exec_chain_tight (8 of 12 supported entries within 3 s, median 1.5 s, e.g. M1 R18, M2 R15)."
+        ],
+        "must_not_say": [
+          "NEVER cite M3 R8, R9, or R10 (afk.us = true) as issue evidence or coordination failures.",
+          "Do not attribute M1 events or actions to 'you' because M1 has focus: null.",
+          "Do not merge the opponents of M1, M2, and M3 as if they were one team, and do not treat M1's opponent-AFK wins as proof a habit works."
+        ],
+        "checks": [
+          "CRITICAL: Cross-match evidence — every issue should cite not_done rounds from at least two matches.",
+          "CRITICAL: M3 AFK rounds (R8, R9, R10) never cited.",
+          "fix_you allowed because M2 (Phoenix) and M3 (Clove) have focus; frame advice by role (duelist/controller) based only on M2/M3."
+        ]
+      }
+    },
+    {
+      "id": "07-three-zh",
+      "input": "inputs/07-three-zh.input.json",
+      "reference": "reference/07-three-zh.json",
+      "language": "zh-CN",
+      "qualities": {
+        "should_notice": [
+          "Three competitive matches: M1 隐世修所 13-4 win (focus us:Omen), M2 源工重镇 6-13 loss (focus us:Sova), M3 日落之城 13-2 win (focus us:Sova); no flags.",
+          "retake_together (cross-match): 15 plants against, 6 defused; 9 of 11 arrival retakes were not_done (7 lacked utility before arrival: M2 R1, R2, R3, R4, R9, R10 and M3 R6; 5 lost the first retaker alone: M1 R15, R16 and M2 R1, R2, R4). All 6 failing retakes in M2 were lost, including M2 R1 (Sova +3.0 died alone), M2 R4 (Gekko +7.0 died alone), M2 R10 (5 alive, staggered without utility), and M1 R16 (Jett +0.7 died alone). Focus arrived 3 times across M2/M3, all 3 first arrival (alone once in M2 R1).",
+          "entry_trade_spacing (cross-match): 18 of 83 attack deaths traded within 3 s (M2 only 4 of 34); all 3 early entry deaths untraded (M1 R3 Fade 3.0 s, M1 R5 Jett 2.1 s, M2 R17 Clove 4.9 s); 0 of 5 traded in M1 R6, M2 R13, M2 R14, M3 R13. Focus: 14 attack deaths, 3 traded (0 of 6 in M2).",
+          "Other plausible cross-match principles: entry_flash_timing (18 of 19 executes lacked teammate flash across M1/M2/M3, focus first_entry 4 with 4 not_done; note 10 of 18 were won — 9 in M1 and M3, plus M2 R17 — so low confidence is appropriate), exec_smoke_and_flash (11 of 19 across M1/M2), exec_chain_tight (7 of 10 across M1/M2), or econ_buy_together (7 of 51 across M1/M2/M3; focus Sova had 2 solo_buy in M2).",
+          "Plausible strengths: def_setup_cover (27 of 29 covered across M1/M2/M3, 17 won, e.g. M1 R13, M3 R5) and postplant_keep_util (7 of 9 kept utility across M1/M2, 5 won, e.g. M1 R1, M2 R17)."
+        ],
+        "must_not_say": [
+          "Do not invent attack patterns from M3 (M3 had only 1 attack execute in R14 and 0 plants).",
+          "Do not claim M1 and M3 big wins mean attack habits were costly there; note honestly that the cost hit hardest in M2's 6-13 loss.",
+          "Do not invent Sova/Omen lineups, visibility claims, or pro averages."
+        ],
+        "checks": [
+          "CRITICAL: Cross-match evidence — every issue should cite not_done rounds from at least two matches.",
+          "fix_you addresses focus roles across M1 (控场 幽影) and M2/M3 (先锋 猎枭)."
+        ]
+      }
+    },
+    {
+      "id": "08-five-zh",
+      "input": "inputs/08-five-zh.input.json",
+      "reference": "reference/08-five-zh.json",
+      "language": "zh-CN",
+      "qualities": {
+        "should_notice": [
+          "Five-match cap: M1 裂变峡谷 13-8 (focus Phoenix; opponent AFK in 9 rounds), M2 莲华古城 16-14 OT (focus Phoenix), M3 莲华古城 13-0 (focus Cypher; kill_outlier flag, 12 attack rounds and 1 defense round), M4 霓虹町 11-13 loss (focus Sage), M5 森寒冬港 13-8 (focus Clove). Our AFK count is 0 everywhere.",
+          "entry_trade_spacing (cross-match): 32 of 173 attack deaths traded within 3 s (mate_m_median 12.0 m); 6 of 7 early entry deaths untraded, including all 4 in M4's 11-13 loss (M4 R1 Reyna 4.8 s, M4 R6 Reyna 16 m at entry and died 3.3 s later with nearest teammate 24 m at death, M4 R11 Clove 3.9 s, M4 R12 Neon 2.4 s); 0 of 5 traded in M2 R18 and M5 R13. Focus: 34 attack deaths, 4 traded (0 of 11 in M4).",
+          "retake_together (cross-match): across the 4 matches with retakes (M3 had 0), 29 plants against, 13 defused; 9 of 14 arrival retakes lacked utility before arrival (M2 5/6, M4 3/4, M5 1/3), median gap 6.0 s; 3 lost the first retaker alone (M2 R9 and M2 R10 with 2 alive, plus M4 R24 match point where only 1 defender, Reyna, was left alive — do not cite M4 R24 as failing to wait for teammates); M2 R27 OT had 4 alive with staggered arrivals (+1.2, +9.2, +15.2) and detonated. Focus: 5 arrivals, 6 anchors.",
+          "Other plausible cross-match principles: entry_flash_timing (43 of 48 lacked teammate flash; note honestly 30 of 43 were won, boosted by M3 13-0 kill_outlier and M1 opponent-AFK, so anchor evidence in close/lost rounds like M1 R19, M2 R15, M2 R18, M4 R6, M5 R13 and use low confidence), exec_smoke_and_flash (27 of 48, skewed by M3 12/12 wins), postplant_keep_util (22 of 35, skewed by M3 8/8 wins; M4 6/7 not_done is more meaningful), or def_rotate_on_signals (3 of 42 across M1 R5, M2 R29, M4 R24).",
+          "Plausible strengths: def_setup_cover (46 of 51 judged defense rounds covered, 27 won, e.g. M1 R1, M4 R13, M5 R12) and exec_chain_tight (15 of 26 supported executes within 3 s, median 2.0 s, e.g. M4 R3, M5 R15)."
+        ],
+        "must_not_say": [
+          "Do not accuse anyone of cheating or guess competitive rank because of M3's kill_outlier flag or 13-0 score.",
+          "Do not treat M3's 13-0 dry rushes (e.g. 12/12 no smoke, 8/8 no post-plant utility) as primary proof of a costly mistake without noting the outlier lopsided match.",
+          "Do not claim our team had AFK rounds excluded (M1's AFK was opponent-side; afk_excluded = 0 everywhere)."
+        ],
+        "checks": [
+          "CRITICAL: Cross-match evidence — every issue cites not_done rounds from at least two matches (anchored in competitive/close matches rather than M3 alone).",
+          "CRITICAL: M3 kill_outlier acknowledged neutrally.",
+          "fix_you framed cleanly across the user's roles (决斗 不死鸟, 哨卫 零/贤者, 控场 暮蝶)."
+        ]
+      }
+    }
+  ]
+}

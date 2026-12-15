@@ -1,0 +1,123 @@
+{
+  "contract": "2.0",
+  "language": "zh-CN",
+  "summary": "这场森寒冬港我方以 13 比 8 取胜，防守站位和回防都比较稳，主要丢分集中在进攻端：阵亡后很少在 3 秒内被补回来，打点也常缺烟或缺闪。下一场优先收紧进攻跟进补枪，并补齐打点时的烟和闪光配合。",
+  "issues": [
+    {
+      "principle": "entry_trade_spacing",
+      "title": "进攻跟紧一点，及时补枪",
+      "observed": "我方进攻端共阵亡 35 次，只有 6 次在 3 秒内补回来，倒下时离最近队友中位距离 10.0 米。\n输掉的第 13、14 回合快攻 A 点时，全队 5 人相继倒下且一个都没补回；第 16 回合打 B 阵亡 5 人仅补回 1 次；第 19 回合在 1:07 下 B 包前后全队共阵亡 5 人，只补回 1 次（下包后不死鸟与 K/O 相继在 +1.2 和 +14.3 秒阵亡并被拆包）。\n虽然有 4 个存在未补枪的进攻回合最终赢了下来，但丢分的进攻回合几乎都在连续掉人且补不上。",
+      "fix_team": "进攻进点时两人一组贴近推进，第二、第三个人紧跟第一个进点的人（捷风或另一名决斗），确保队友一倒就能马上对同一方向反拉补枪，不要拉散在不同点位各自对枪。",
+      "fix_you": null,
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 13,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 14,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 16,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 19,
+          "fact": "round.deaths_traded"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 13,
+        "fact": "round.deaths_traded"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "exec_smoke_and_flash",
+      "title": "打点配齐烟和闪光",
+      "observed": "我方 6 次进攻启动里，有 4 次缺少烟或缺少闪光和控制技能（缺烟 1 次，缺闪光或控制 3 次）。\n第 13 回合手枪局快攻 A 只有闪光没有烟，结果被全歼；第 16 回合快攻 B 虽然交了火、侦察、烟和墙，但没有闪光或控制，最后丢分。第 15、20 回合打点同样缺闪光或控制，只是赢了下来。\n这场进攻启动样本不大且赢下了一半，因此把握较低。",
+      "fix_team": "启动前让控场（暮蝶）先把封视野的烟落位，先锋（K/O）或决斗（不死鸟）同步补一颗闪光，至少凑齐一烟一闪再一起进点，不要只靠单一道具硬冲。",
+      "fix_you": null,
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 13,
+          "fact": "exec.kinds"
+        },
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "exec.kinds"
+        },
+        {
+          "match": "M1",
+          "round": 16,
+          "fact": "exec.kinds"
+        },
+        {
+          "match": "M1",
+          "round": 20,
+          "fact": "exec.kinds"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 16,
+        "fact": "exec.kinds"
+      },
+      "confidence": "low"
+    }
+  ],
+  "strengths": [
+    {
+      "principle": "def_setup_cover",
+      "title": "防守每个包点都有人",
+      "text": "12 个防守回合开局每个包点都有人，赢下其中 8 回合，例如第 1、12 回合。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 1,
+          "fact": "def.empty15"
+        },
+        {
+          "match": "M1",
+          "round": 12,
+          "fact": "def.empty15"
+        }
+      ]
+    },
+    {
+      "principle": "retake_together",
+      "title": "回防先交道具且不单送",
+      "text": "对面下包 10 次拆掉 6 次，第 12 回合 5 人存活时先交道具再进点，没人独自先倒并拆包成功。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 12,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M1",
+          "round": 12,
+          "fact": "retake.first_alone"
+        }
+      ]
+    }
+  ],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "进攻时第二个人紧跟第一个进点的人，倒下马上反拉补枪。"
+    },
+    {
+      "issue": 1,
+      "text": "打点前先等控场的烟和队友的闪光凑齐，再一起进点。"
+    }
+  ]
+}

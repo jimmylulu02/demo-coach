@@ -1,0 +1,2952 @@
+{
+  "team_exec_facts": [
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Red",
+      "site": "A",
+      "class": "rush",
+      "exec_ms": 63061,
+      "exec_clock": "1:22",
+      "fake_site": null,
+      "exec_kinds": [
+        "stun",
+        "wall"
+      ],
+      "exec_util_players": 1,
+      "entry_first": "Red Reyna",
+      "entry_role": "duelist",
+      "entry_ms": 62585,
+      "entry_clock_ms": 82476,
+      "entry_support_s": 11.3,
+      "entry_support_last_s": 4.7,
+      "entry_support_kinds": [
+        "smoke",
+        "stun",
+        "wall"
+      ],
+      "entry_support_by": [
+        "Red Harbor",
+        "Red Iso"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.4,
+      "entry_mate_m": 11.0,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 1,
+      "team": "Red",
+      "site": "C",
+      "class": "rush",
+      "exec_ms": 163077,
+      "exec_clock": "1:27",
+      "fake_site": null,
+      "exec_kinds": [
+        "wall"
+      ],
+      "exec_util_players": 1,
+      "entry_first": "Red Iso",
+      "entry_role": "duelist",
+      "entry_ms": 162184,
+      "entry_clock_ms": 87893,
+      "entry_support_s": null,
+      "entry_support_last_s": null,
+      "entry_support_kinds": [],
+      "entry_support_by": [],
+      "entry_dry": false,
+      "entry_self_only": true,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 3.2,
+      "entry_mate_m": 5.3,
+      "entry_died_s": 4.1,
+      "entry_traded_3s": true,
+      "entry_traded_5s": true,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Red",
+      "site": "B",
+      "class": "rush",
+      "exec_ms": 256850,
+      "exec_clock": "1:22",
+      "fake_site": null,
+      "exec_kinds": [
+        "smoke",
+        "stun",
+        "wall"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Red Iso",
+      "entry_role": "duelist",
+      "entry_ms": 255904,
+      "entry_clock_ms": 82946,
+      "entry_support_s": 5.8,
+      "entry_support_last_s": 5.8,
+      "entry_support_kinds": [
+        "wall"
+      ],
+      "entry_support_by": [
+        "Red Harbor"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 1.3,
+      "entry_mate_m": 2.5,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Red",
+      "site": "C",
+      "class": "default",
+      "exec_ms": 374229,
+      "exec_clock": "0:56",
+      "fake_site": null,
+      "exec_kinds": [
+        "flash",
+        "smoke"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Red Reyna",
+      "entry_role": "duelist",
+      "entry_ms": 377727,
+      "entry_clock_ms": 51652,
+      "entry_support_s": 3.5,
+      "entry_support_last_s": 3.5,
+      "entry_support_kinds": [
+        "smoke"
+      ],
+      "entry_support_by": [
+        "Red Clove"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 0.1,
+      "entry_mate_m": 4.4,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Red",
+      "site": "A",
+      "class": "rush",
+      "exec_ms": 433965,
+      "exec_clock": "1:31",
+      "fake_site": null,
+      "exec_kinds": [
+        "flash",
+        "smoke",
+        "wall"
+      ],
+      "exec_util_players": 4,
+      "entry_first": "Red Iso",
+      "entry_role": "duelist",
+      "entry_ms": 440873,
+      "entry_clock_ms": 83833,
+      "entry_support_s": 6.9,
+      "entry_support_last_s": 6.9,
+      "entry_support_kinds": [
+        "smoke"
+      ],
+      "entry_support_by": [
+        "Red Harbor"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.5,
+      "entry_mate_m": 8.9,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Red",
+      "site": "C",
+      "class": "rush",
+      "exec_ms": 522503,
+      "exec_clock": "1:28",
+      "fake_site": null,
+      "exec_kinds": [
+        "wall"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Red Reyna",
+      "entry_role": "duelist",
+      "entry_ms": 522492,
+      "entry_clock_ms": 88011,
+      "entry_support_s": 0.9,
+      "entry_support_last_s": 0.9,
+      "entry_support_kinds": [
+        "wall"
+      ],
+      "entry_support_by": [
+        "Red Iso"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.8,
+      "entry_mate_m": 3.1,
+      "entry_died_s": 3.5,
+      "entry_traded_3s": false,
+      "entry_traded_5s": false,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Red",
+      "site": "A",
+      "class": "rush",
+      "exec_ms": 616212,
+      "exec_clock": "1:34",
+      "fake_site": null,
+      "exec_kinds": [
+        "smoke",
+        "wall"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Red Harbor",
+      "entry_role": "controller",
+      "entry_ms": 620496,
+      "entry_clock_ms": 88967,
+      "entry_support_s": 6.8,
+      "entry_support_last_s": 6.8,
+      "entry_support_kinds": [
+        "wall"
+      ],
+      "entry_support_by": [
+        "Red Iso"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 0.8,
+      "entry_mate_m": 12.4,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 7,
+      "team": "Red",
+      "site": "B",
+      "class": "default",
+      "exec_ms": 720439,
+      "exec_clock": "1:14",
+      "fake_site": null,
+      "exec_kinds": [
+        "stun"
+      ],
+      "exec_util_players": 1,
+      "entry_first": "Red Iso",
+      "entry_role": "duelist",
+      "entry_ms": 720013,
+      "entry_clock_ms": 74426,
+      "entry_support_s": 11.6,
+      "entry_support_last_s": 3.4,
+      "entry_support_kinds": [
+        "flash",
+        "smoke",
+        "stun",
+        "wall"
+      ],
+      "entry_support_by": [
+        "Red Clove",
+        "Red Harbor",
+        "Red Reyna"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 5.4,
+      "entry_mate_m": 2.2,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 8,
+      "team": "Red",
+      "site": "B",
+      "class": "default",
+      "exec_ms": 816352,
+      "exec_clock": "1:18",
+      "fake_site": null,
+      "exec_kinds": [
+        "flash",
+        "smoke"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Red Iso",
+      "entry_role": "duelist",
+      "entry_ms": 818306,
+      "entry_clock_ms": 75648,
+      "entry_support_s": 2.0,
+      "entry_support_last_s": 0.4,
+      "entry_support_kinds": [
+        "flash",
+        "smoke"
+      ],
+      "entry_support_by": [
+        "Red Clove",
+        "Red Reyna"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": true,
+      "entry_self_flash": false,
+      "entry_second_s": 0.1,
+      "entry_mate_m": 0.9,
+      "entry_died_s": 2.8,
+      "entry_traded_3s": false,
+      "entry_traded_5s": false,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 9,
+      "team": "Red",
+      "site": "A",
+      "class": "rush",
+      "exec_ms": 902969,
+      "exec_clock": "1:27",
+      "fake_site": null,
+      "exec_kinds": [
+        "wall"
+      ],
+      "exec_util_players": 1,
+      "entry_first": "Red Reyna",
+      "entry_role": "duelist",
+      "entry_ms": 902616,
+      "entry_clock_ms": 87353,
+      "entry_support_s": 7.4,
+      "entry_support_last_s": 7.4,
+      "entry_support_kinds": [
+        "wall"
+      ],
+      "entry_support_by": [
+        "Red Harbor"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.3,
+      "entry_mate_m": 11.3,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Red",
+      "site": "C",
+      "class": "rush",
+      "exec_ms": 979583,
+      "exec_clock": "1:31",
+      "fake_site": null,
+      "exec_kinds": [
+        "flash",
+        "smoke",
+        "wall"
+      ],
+      "exec_util_players": 4,
+      "entry_first": "Red Iso",
+      "entry_role": "duelist",
+      "entry_ms": 978959,
+      "entry_clock_ms": 91624,
+      "entry_support_s": null,
+      "entry_support_last_s": null,
+      "entry_support_kinds": [],
+      "entry_support_by": [],
+      "entry_dry": false,
+      "entry_self_only": true,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 0.1,
+      "entry_mate_m": 1.2,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Red",
+      "site": "A",
+      "class": "rush",
+      "exec_ms": 1065716,
+      "exec_clock": "1:36",
+      "fake_site": null,
+      "exec_kinds": [
+        "smoke",
+        "wall"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Red Harbor",
+      "entry_role": "controller",
+      "entry_ms": 1071970,
+      "entry_clock_ms": 88797,
+      "entry_support_s": 7.9,
+      "entry_support_last_s": 7.9,
+      "entry_support_kinds": [
+        "wall"
+      ],
+      "entry_support_by": [
+        "Red Iso"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 1.8,
+      "entry_mate_m": 8.4,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Blue",
+      "site": "C",
+      "class": "rush",
+      "exec_ms": 1175765,
+      "exec_clock": "1:29",
+      "fake_site": null,
+      "exec_kinds": [
+        "smoke"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Blue Jett",
+      "entry_role": "duelist",
+      "entry_ms": 1175470,
+      "entry_clock_ms": 89295,
+      "entry_support_s": null,
+      "entry_support_last_s": null,
+      "entry_support_kinds": [],
+      "entry_support_by": [],
+      "entry_dry": true,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 1.4,
+      "entry_mate_m": 8.8,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Blue",
+      "site": "C",
+      "class": "rush",
+      "exec_ms": 1329808,
+      "exec_clock": "1:26",
+      "fake_site": null,
+      "exec_kinds": [
+        "recon",
+        "smoke"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Blue KAY/O",
+      "entry_role": "initiator",
+      "entry_ms": 1329419,
+      "entry_clock_ms": 86389,
+      "entry_support_s": null,
+      "entry_support_last_s": null,
+      "entry_support_kinds": [],
+      "entry_support_by": [],
+      "entry_dry": true,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 1.4,
+      "entry_mate_m": 12.3,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Blue",
+      "site": "A",
+      "class": "default",
+      "exec_ms": 1420371,
+      "exec_clock": "1:18",
+      "fake_site": "C",
+      "exec_kinds": [
+        "recon",
+        "smoke"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Blue Brimstone",
+      "entry_role": "controller",
+      "entry_ms": 1424609,
+      "entry_clock_ms": 73397,
+      "entry_support_s": null,
+      "entry_support_last_s": null,
+      "entry_support_kinds": [],
+      "entry_support_by": [],
+      "entry_dry": false,
+      "entry_self_only": true,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 1.9,
+      "entry_mate_m": 8.3,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Blue",
+      "site": "A",
+      "class": "rush",
+      "exec_ms": 1528515,
+      "exec_clock": "1:21",
+      "fake_site": null,
+      "exec_kinds": [
+        "recon",
+        "smoke"
+      ],
+      "exec_util_players": 4,
+      "entry_first": "Blue Brimstone",
+      "entry_role": "controller",
+      "entry_ms": 1535304,
+      "entry_clock_ms": 74200,
+      "entry_support_s": 8.5,
+      "entry_support_last_s": 1.4,
+      "entry_support_kinds": [
+        "recon",
+        "smoke"
+      ],
+      "entry_support_by": [
+        "Blue Jett",
+        "Blue KAY/O"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.8,
+      "entry_mate_m": 3.6,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Blue",
+      "site": "C",
+      "class": "default",
+      "exec_ms": 1661628,
+      "exec_clock": "0:57",
+      "fake_site": "A",
+      "exec_kinds": [
+        "flash",
+        "molly",
+        "smoke"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Blue KAY/O",
+      "entry_role": "initiator",
+      "entry_ms": 1661440,
+      "entry_clock_ms": 56761,
+      "entry_support_s": null,
+      "entry_support_last_s": null,
+      "entry_support_kinds": [],
+      "entry_support_by": [],
+      "entry_dry": false,
+      "entry_self_only": true,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.2,
+      "entry_mate_m": 14.4,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 18,
+      "team": "Blue",
+      "site": "C",
+      "class": "rush",
+      "exec_ms": 1751125,
+      "exec_clock": "1:21",
+      "fake_site": null,
+      "exec_kinds": [
+        "flash",
+        "recon",
+        "smoke"
+      ],
+      "exec_util_players": 2,
+      "entry_first": "Blue KAY/O",
+      "entry_role": "initiator",
+      "entry_ms": 1750938,
+      "entry_clock_ms": 81187,
+      "entry_support_s": null,
+      "entry_support_last_s": null,
+      "entry_support_kinds": [],
+      "entry_support_by": [],
+      "entry_dry": true,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 4.3,
+      "entry_mate_m": 9.7,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Blue",
+      "site": "B",
+      "class": "default",
+      "exec_ms": 1852081,
+      "exec_clock": "1:15",
+      "fake_site": null,
+      "exec_kinds": [
+        "smoke"
+      ],
+      "exec_util_players": 1,
+      "entry_first": "Blue Clove",
+      "entry_role": "controller",
+      "entry_ms": 1853301,
+      "entry_clock_ms": 72917,
+      "entry_support_s": 1.2,
+      "entry_support_last_s": 1.2,
+      "entry_support_kinds": [
+        "smoke"
+      ],
+      "entry_support_by": [
+        "Blue Brimstone"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.9,
+      "entry_mate_m": 7.0,
+      "entry_died_s": null,
+      "entry_traded_3s": null,
+      "entry_traded_5s": null,
+      "entry_kill": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 20,
+      "team": "Blue",
+      "site": "A",
+      "class": "rush",
+      "exec_ms": 1922391,
+      "exec_clock": "1:36",
+      "fake_site": null,
+      "exec_kinds": [
+        "recon",
+        "smoke"
+      ],
+      "exec_util_players": 3,
+      "entry_first": "Blue Clove",
+      "entry_role": "controller",
+      "entry_ms": 1928228,
+      "entry_clock_ms": 89903,
+      "entry_support_s": 6.9,
+      "entry_support_last_s": 5.8,
+      "entry_support_kinds": [
+        "recon",
+        "smoke"
+      ],
+      "entry_support_by": [
+        "Blue Brimstone",
+        "Blue KAY/O"
+      ],
+      "entry_dry": false,
+      "entry_self_only": false,
+      "entry_flash_for": false,
+      "entry_self_flash": false,
+      "entry_second_s": 2.8,
+      "entry_mate_m": 17.6,
+      "entry_died_s": 1.5,
+      "entry_traded_3s": false,
+      "entry_traded_5s": false,
+      "entry_kill": false
+    }
+  ],
+  "team_entrants": [
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 62585,
+      "entry_clock": "1:23"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 64992,
+      "entry_clock": "1:21"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 65460,
+      "entry_clock": "1:20"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 66269,
+      "entry_clock": "1:19"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Red",
+      "entry_order": 5,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 66980,
+      "entry_clock": "1:19"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 1,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 162184,
+      "entry_clock": "1:28"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 1,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 165348,
+      "entry_clock": "1:25"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 1,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 166129,
+      "entry_clock": "1:24"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 1,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 167403,
+      "entry_clock": "1:23"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 255904,
+      "entry_clock": "1:23"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 257202,
+      "entry_clock": "1:22"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 259609,
+      "entry_clock": "1:20"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 377727,
+      "entry_clock": "0:52"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 377868,
+      "entry_clock": "0:52"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 380083,
+      "entry_clock": "0:50"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 382475,
+      "entry_clock": "0:47"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Red",
+      "entry_order": 5,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 383334,
+      "entry_clock": "0:47"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 440873,
+      "entry_clock": "1:24"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 443334,
+      "entry_clock": "1:22"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 444537,
+      "entry_clock": "1:21"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 445256,
+      "entry_clock": "1:20"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 522492,
+      "entry_clock": "1:29"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 525289,
+      "entry_clock": "1:26"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 526445,
+      "entry_clock": "1:25"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 527781,
+      "entry_clock": "1:23"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 620496,
+      "entry_clock": "1:29"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 621269,
+      "entry_clock": "1:29"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 625979,
+      "entry_clock": "1:24"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 627911,
+      "entry_clock": "1:22"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Red",
+      "entry_order": 5,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 630983,
+      "entry_clock": "1:19"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 7,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 720013,
+      "entry_clock": "1:15"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 7,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 725448,
+      "entry_clock": "1:09"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 7,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 725542,
+      "entry_clock": "1:09"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 8,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 818306,
+      "entry_clock": "1:16"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 8,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 818384,
+      "entry_clock": "1:16"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 8,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 828792,
+      "entry_clock": "1:06"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 9,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 902616,
+      "entry_clock": "1:28"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 9,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 904883,
+      "entry_clock": "1:26"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 9,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 910293,
+      "entry_clock": "1:20"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 978959,
+      "entry_clock": "1:32"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 979045,
+      "entry_clock": "1:32"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 981907,
+      "entry_clock": "1:29"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 982484,
+      "entry_clock": "1:29"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Red",
+      "entry_order": 5,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 985540,
+      "entry_clock": "1:26"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Red",
+      "entry_order": 1,
+      "player": "Red Harbor",
+      "pre_in": false,
+      "entry_ms": 1071970,
+      "entry_clock": "1:29"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Red",
+      "entry_order": 2,
+      "player": "Red Reyna",
+      "pre_in": false,
+      "entry_ms": 1073744,
+      "entry_clock": "1:28"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Red",
+      "entry_order": 3,
+      "player": "Red Iso",
+      "pre_in": false,
+      "entry_ms": 1074150,
+      "entry_clock": "1:27"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Red",
+      "entry_order": 4,
+      "player": "Red Sage",
+      "pre_in": false,
+      "entry_ms": 1076877,
+      "entry_clock": "1:24"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Red",
+      "entry_order": 5,
+      "player": "Red Clove",
+      "pre_in": false,
+      "entry_ms": 1082042,
+      "entry_clock": "1:19"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue Jett",
+      "pre_in": false,
+      "entry_ms": 1175470,
+      "entry_clock": "1:30"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1176900,
+      "entry_clock": "1:28"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue Veto",
+      "pre_in": false,
+      "entry_ms": 1179135,
+      "entry_clock": "1:26"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Blue",
+      "entry_order": 4,
+      "player": "Blue Brimstone",
+      "pre_in": false,
+      "entry_ms": 1180987,
+      "entry_clock": "1:24"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1329419,
+      "entry_clock": "1:27"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue Jett",
+      "pre_in": false,
+      "entry_ms": 1330810,
+      "entry_clock": "1:25"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue Veto",
+      "pre_in": false,
+      "entry_ms": 1332427,
+      "entry_clock": "1:24"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue Brimstone",
+      "pre_in": false,
+      "entry_ms": 1424609,
+      "entry_clock": "1:14"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1426531,
+      "entry_clock": "1:12"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue Veto",
+      "pre_in": false,
+      "entry_ms": 1428329,
+      "entry_clock": "1:10"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue Brimstone",
+      "pre_in": false,
+      "entry_ms": 1535304,
+      "entry_clock": "1:15"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue Jett",
+      "pre_in": false,
+      "entry_ms": 1538096,
+      "entry_clock": "1:12"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1538252,
+      "entry_clock": "1:12"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Blue",
+      "entry_order": 4,
+      "player": "Blue Veto",
+      "pre_in": false,
+      "entry_ms": 1543861,
+      "entry_clock": "1:06"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1661440,
+      "entry_clock": "0:57"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue Brimstone",
+      "pre_in": false,
+      "entry_ms": 1663645,
+      "entry_clock": "0:55"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue Jett",
+      "pre_in": false,
+      "entry_ms": 1663786,
+      "entry_clock": "0:55"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Blue",
+      "entry_order": 4,
+      "player": "Blue Clove",
+      "pre_in": false,
+      "entry_ms": 1664655,
+      "entry_clock": "0:54"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 18,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1750938,
+      "entry_clock": "1:22"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 18,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue Brimstone",
+      "pre_in": false,
+      "entry_ms": 1755269,
+      "entry_clock": "1:17"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 18,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue Veto",
+      "pre_in": false,
+      "entry_ms": 1755730,
+      "entry_clock": "1:17"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue Clove",
+      "pre_in": false,
+      "entry_ms": 1853301,
+      "entry_clock": "1:13"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue Brimstone",
+      "pre_in": false,
+      "entry_ms": 1856207,
+      "entry_clock": "1:11"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue Veto",
+      "pre_in": false,
+      "entry_ms": 1861056,
+      "entry_clock": "1:06"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Blue",
+      "entry_order": 4,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1863236,
+      "entry_clock": "1:03"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 20,
+      "team": "Blue",
+      "entry_order": 1,
+      "player": "Blue Clove",
+      "pre_in": false,
+      "entry_ms": 1928228,
+      "entry_clock": "1:30"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 20,
+      "team": "Blue",
+      "entry_order": 2,
+      "player": "Blue Jett",
+      "pre_in": false,
+      "entry_ms": 1931029,
+      "entry_clock": "1:28"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 20,
+      "team": "Blue",
+      "entry_order": 3,
+      "player": "Blue KAY/O",
+      "pre_in": false,
+      "entry_ms": 1931826,
+      "entry_clock": "1:27"
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 20,
+      "team": "Blue",
+      "entry_order": 4,
+      "player": "Blue Veto",
+      "pre_in": false,
+      "entry_ms": 1934773,
+      "entry_clock": "1:24"
+    }
+  ],
+  "team_round_facts": [
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "pistol",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 0,
+        "B": 1,
+        "C": 2
+      },
+      "def_empty15": [
+        "A"
+      ],
+      "def_on_site": 0,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "pistol",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 1,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 1,
+      "team": "Blue",
+      "side": "defense",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "eco",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 1,
+        "C": 3
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 4,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 1,
+      "team": "Red",
+      "side": "attack",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 5,
+      "deaths_traded_3s": 2,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 2,
+        "C": 2
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 4,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "eco",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 2,
+        "C": 2
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 3,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 1,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Blue",
+      "side": "defense",
+      "won": true,
+      "result": "defuse",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 2,
+      "deaths_traded_3s": 2,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Red",
+      "side": "attack",
+      "won": false,
+      "result": "defuse",
+      "buy_label": "partial",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Blue",
+      "side": "defense",
+      "won": true,
+      "result": "defuse",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 0,
+        "C": 4
+      },
+      "def_empty15": [
+        "B"
+      ],
+      "def_on_site": 3,
+      "def_util": true,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Red",
+      "side": "attack",
+      "won": false,
+      "result": "defuse",
+      "buy_label": "partial",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Blue",
+      "side": "defense",
+      "won": true,
+      "result": "defuse",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 2,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Red",
+      "side": "attack",
+      "won": false,
+      "result": "defuse",
+      "buy_label": "full",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 6,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 7,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 1,
+        "C": 3
+      },
+      "def_empty15": [],
+      "def_on_site": 1,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 7,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 8,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 0,
+        "B": 2,
+        "C": 1
+      },
+      "def_empty15": [
+        "A"
+      ],
+      "def_on_site": 0,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 8,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 3,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 9,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 2,
+        "B": 0,
+        "C": 2
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 9,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": false,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 1,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 0,
+        "B": 2,
+        "C": 1
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": false,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 3,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Blue",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 2,
+        "B": 1,
+        "C": 2
+      },
+      "def_empty15": [],
+      "def_on_site": 2,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Red",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 0,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Blue",
+      "side": "attack",
+      "won": false,
+      "result": "defuse",
+      "buy_label": "pistol",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 5,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Red",
+      "side": "defense",
+      "won": true,
+      "result": "defuse",
+      "buy_label": "pistol",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 0,
+        "B": 2,
+        "C": 1
+      },
+      "def_empty15": [],
+      "def_on_site": 1,
+      "def_util": true,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 13,
+      "team": "Blue",
+      "side": "attack",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "eco",
+      "plant_post_util": null,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 5,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 13,
+      "team": "Red",
+      "side": "defense",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 2,
+        "B": 1,
+        "C": 1
+      },
+      "def_empty15": [],
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 1,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Blue",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 2,
+      "deaths_traded_3s": 2,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Red",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 2,
+        "B": 1,
+        "C": 1
+      },
+      "def_empty15": [],
+      "def_on_site": 1,
+      "def_util": false,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Blue",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Red",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "split",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 0,
+        "B": 0,
+        "C": 3
+      },
+      "def_empty15": [
+        "A"
+      ],
+      "def_on_site": 0,
+      "def_util": false,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Blue",
+      "side": "attack",
+      "won": false,
+      "result": "defuse",
+      "buy_label": "full",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 4,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Red",
+      "side": "defense",
+      "won": true,
+      "result": "defuse",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 0,
+        "B": 2,
+        "C": 3
+      },
+      "def_empty15": [
+        "A"
+      ],
+      "def_on_site": 0,
+      "def_util": false,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Blue",
+      "side": "attack",
+      "won": false,
+      "result": "defuse",
+      "buy_label": "full",
+      "plant_post_util": false,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 5,
+      "deaths_traded_3s": 2,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Red",
+      "side": "defense",
+      "won": true,
+      "result": "defuse",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 3,
+        "B": 0,
+        "C": 1
+      },
+      "def_empty15": [
+        "B"
+      ],
+      "def_on_site": 1,
+      "def_util": false,
+      "deaths": 1,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 18,
+      "team": "Blue",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 18,
+      "team": "Red",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 2,
+        "C": 0
+      },
+      "def_empty15": [
+        "C"
+      ],
+      "def_on_site": 3,
+      "def_util": true,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Blue",
+      "side": "attack",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": true,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Red",
+      "side": "defense",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 1,
+        "B": 1,
+        "C": 3
+      },
+      "def_empty15": [],
+      "def_on_site": 1,
+      "def_util": true,
+      "deaths": 7,
+      "deaths_traded_3s": 1,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 20,
+      "team": "Blue",
+      "side": "attack",
+      "won": false,
+      "result": "elimination",
+      "buy_label": "full",
+      "plant_post_util": null,
+      "def_at15": null,
+      "def_empty15": null,
+      "def_on_site": null,
+      "def_util": null,
+      "deaths": 5,
+      "deaths_traded_3s": 0,
+      "afk": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 20,
+      "team": "Red",
+      "side": "defense",
+      "won": true,
+      "result": "elimination",
+      "buy_label": "partial",
+      "plant_post_util": null,
+      "def_at15": {
+        "A": 2,
+        "B": 0,
+        "C": 1
+      },
+      "def_empty15": [
+        "B"
+      ],
+      "def_on_site": 1,
+      "def_util": false,
+      "deaths": 3,
+      "deaths_traded_3s": 1,
+      "afk": false
+    }
+  ],
+  "team_left_early": [
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Red",
+      "defender": "Red Clove",
+      "from_lane": "C",
+      "to_lane": "A",
+      "left_ms": 1631201,
+      "arrived_ms": 1639201,
+      "attackers_seen": 4,
+      "att_util_there": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Red",
+      "defender": "Red Sage",
+      "from_lane": "B",
+      "to_lane": "C",
+      "left_ms": 1833218,
+      "arrived_ms": 1834218,
+      "attackers_seen": 4,
+      "att_util_there": true
+    }
+  ],
+  "team_retake_facts": [
+    {
+      "match_id": "f951cd7b",
+      "round_number": 0,
+      "team": "Blue",
+      "plant_site": "A",
+      "plant_ms": 77722,
+      "alive": 3,
+      "anchors": 3,
+      "anchor_players": [
+        "Blue Brimstone",
+        "Blue KAY/O",
+        "Blue Veto"
+      ],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Blue",
+      "plant_site": "B",
+      "plant_ms": 260562,
+      "alive": 4,
+      "anchors": 1,
+      "anchor_players": [
+        "Blue Veto"
+      ],
+      "util_before": true,
+      "first_alone": false,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 4,
+      "team": "Blue",
+      "plant_site": "A",
+      "plant_ms": 455027,
+      "alive": 5,
+      "anchors": 5,
+      "anchor_players": [
+        "Blue Brimstone",
+        "Blue Clove",
+        "Blue Jett",
+        "Blue KAY/O",
+        "Blue Veto"
+      ],
+      "util_before": null,
+      "first_alone": null,
+      "defused": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Blue",
+      "plant_site": "B",
+      "plant_ms": 548623,
+      "alive": 5,
+      "anchors": 0,
+      "anchor_players": [],
+      "util_before": false,
+      "first_alone": false,
+      "defused": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Blue",
+      "plant_site": "A",
+      "plant_ms": 631846,
+      "alive": 4,
+      "anchors": 2,
+      "anchor_players": [
+        "Blue Brimstone",
+        "Blue Veto"
+      ],
+      "util_before": false,
+      "first_alone": false,
+      "defused": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 7,
+      "team": "Blue",
+      "plant_site": "B",
+      "plant_ms": 727835,
+      "alive": 4,
+      "anchors": 3,
+      "anchor_players": [
+        "Blue Brimstone",
+        "Blue Clove",
+        "Blue Veto"
+      ],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 8,
+      "team": "Blue",
+      "plant_site": "B",
+      "plant_ms": 835387,
+      "alive": 2,
+      "anchors": 0,
+      "anchor_players": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 9,
+      "team": "Blue",
+      "plant_site": "A",
+      "plant_ms": 930288,
+      "alive": 1,
+      "anchors": 1,
+      "anchor_players": [
+        "Blue Brimstone"
+      ],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 10,
+      "team": "Blue",
+      "plant_site": "C",
+      "plant_ms": 1000261,
+      "alive": 4,
+      "anchors": 4,
+      "anchor_players": [
+        "Blue Brimstone",
+        "Blue Clove",
+        "Blue Jett",
+        "Blue KAY/O"
+      ],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Blue",
+      "plant_site": "A",
+      "plant_ms": 1084349,
+      "alive": 4,
+      "anchors": 2,
+      "anchor_players": [
+        "Blue Brimstone",
+        "Blue Veto"
+      ],
+      "util_before": false,
+      "first_alone": true,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 12,
+      "team": "Red",
+      "plant_site": "C",
+      "plant_ms": 1188711,
+      "alive": 4,
+      "anchors": 4,
+      "anchor_players": [
+        "Red Clove",
+        "Red Harbor",
+        "Red Iso",
+        "Red Sage"
+      ],
+      "util_before": null,
+      "first_alone": null,
+      "defused": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Red",
+      "plant_site": "C",
+      "plant_ms": 1344652,
+      "alive": 2,
+      "anchors": 0,
+      "anchor_players": [],
+      "util_before": false,
+      "first_alone": true,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Red",
+      "plant_site": "A",
+      "plant_ms": 1436374,
+      "alive": 3,
+      "anchors": 0,
+      "anchor_players": [],
+      "util_before": false,
+      "first_alone": false,
+      "defused": false
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Red",
+      "plant_site": "A",
+      "plant_ms": 1547443,
+      "alive": 5,
+      "anchors": 3,
+      "anchor_players": [
+        "Red Clove",
+        "Red Iso",
+        "Red Sage"
+      ],
+      "util_before": false,
+      "first_alone": false,
+      "defused": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Red",
+      "plant_site": "C",
+      "plant_ms": 1679261,
+      "alive": 4,
+      "anchors": 3,
+      "anchor_players": [
+        "Red Clove",
+        "Red Iso",
+        "Red Sage"
+      ],
+      "util_before": false,
+      "first_alone": false,
+      "defused": true
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Red",
+      "plant_site": "B",
+      "plant_ms": 1863048,
+      "alive": 2,
+      "anchors": 0,
+      "anchor_players": [],
+      "util_before": false,
+      "first_alone": false,
+      "defused": false
+    }
+  ],
+  "team_retake_arrivals": [
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Blue",
+      "arrival_order": 1,
+      "player": "Blue KAY/O",
+      "arrival_ms": 274850,
+      "arrival_s": 14.3
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 2,
+      "team": "Blue",
+      "arrival_order": 2,
+      "player": "Blue Brimstone",
+      "arrival_ms": 276850,
+      "arrival_s": 16.3
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Blue",
+      "arrival_order": 1,
+      "player": "Blue Clove",
+      "arrival_ms": 550503,
+      "arrival_s": 1.9
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Blue",
+      "arrival_order": 2,
+      "player": "Blue KAY/O",
+      "arrival_ms": 550503,
+      "arrival_s": 1.9
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Blue",
+      "arrival_order": 3,
+      "player": "Blue Brimstone",
+      "arrival_ms": 556503,
+      "arrival_s": 7.9
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Blue",
+      "arrival_order": 4,
+      "player": "Blue Veto",
+      "arrival_ms": 559503,
+      "arrival_s": 10.9
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 5,
+      "team": "Blue",
+      "arrival_order": 5,
+      "player": "Blue Jett",
+      "arrival_ms": 566503,
+      "arrival_s": 17.9
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Blue",
+      "arrival_order": 1,
+      "player": "Blue Jett",
+      "arrival_ms": 634463,
+      "arrival_s": 2.6
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 6,
+      "team": "Blue",
+      "arrival_order": 2,
+      "player": "Blue KAY/O",
+      "arrival_ms": 653463,
+      "arrival_s": 21.6
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 11,
+      "team": "Blue",
+      "arrival_order": 1,
+      "player": "Blue Jett",
+      "arrival_ms": 1104767,
+      "arrival_s": 20.4
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 14,
+      "team": "Red",
+      "arrival_order": 1,
+      "player": "Red Clove",
+      "arrival_ms": 1353808,
+      "arrival_s": 9.2
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Red",
+      "arrival_order": 1,
+      "player": "Red Clove",
+      "arrival_ms": 1447006,
+      "arrival_s": 10.6
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Red",
+      "arrival_order": 2,
+      "player": "Red Reyna",
+      "arrival_ms": 1452006,
+      "arrival_s": 15.6
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 15,
+      "team": "Red",
+      "arrival_order": 3,
+      "player": "Red Sage",
+      "arrival_ms": 1454006,
+      "arrival_s": 17.6
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Red",
+      "arrival_order": 1,
+      "player": "Red Harbor",
+      "arrival_ms": 1550504,
+      "arrival_s": 3.1
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 16,
+      "team": "Red",
+      "arrival_order": 2,
+      "player": "Red Reyna",
+      "arrival_ms": 1570504,
+      "arrival_s": 23.1
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 17,
+      "team": "Red",
+      "arrival_order": 1,
+      "player": "Red Harbor",
+      "arrival_ms": 1683201,
+      "arrival_s": 3.9
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Red",
+      "arrival_order": 1,
+      "player": "Red Sage",
+      "arrival_ms": 1867218,
+      "arrival_s": 4.2
+    },
+    {
+      "match_id": "f951cd7b",
+      "round_number": 19,
+      "team": "Red",
+      "arrival_order": 2,
+      "player": "Red Harbor",
+      "arrival_ms": 1869218,
+      "arrival_s": 6.2
+    }
+  ],
+  "team_comp": [
+    {
+      "match_id": "f951cd7b",
+      "team": "Blue",
+      "player": "Blue Brimstone",
+      "agent": "Brimstone",
+      "role": "controller"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Blue",
+      "player": "Blue Clove",
+      "agent": "Clove",
+      "role": "controller"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Blue",
+      "player": "Blue Jett",
+      "agent": "Jett",
+      "role": "duelist"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Blue",
+      "player": "Blue KAY/O",
+      "agent": "KAY/O",
+      "role": "initiator"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Blue",
+      "player": "Blue Veto",
+      "agent": "Veto",
+      "role": "sentinel"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Red",
+      "player": "Red Clove",
+      "agent": "Clove",
+      "role": "controller"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Red",
+      "player": "Red Harbor",
+      "agent": "Harbor",
+      "role": "controller"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Red",
+      "player": "Red Iso",
+      "agent": "Iso",
+      "role": "duelist"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Red",
+      "player": "Red Reyna",
+      "agent": "Reyna",
+      "role": "duelist"
+    },
+    {
+      "match_id": "f951cd7b",
+      "team": "Red",
+      "player": "Red Sage",
+      "agent": "Sage",
+      "role": "sentinel"
+    }
+  ],
+  "flash_sensitivity": [
+    {
+      "round_number": 0,
+      "flash_3s": false,
+      "flash_5s": true
+    },
+    {
+      "round_number": 1,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 2,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 3,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 4,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 5,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 6,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 7,
+      "flash_3s": false,
+      "flash_5s": true
+    },
+    {
+      "round_number": 8,
+      "flash_3s": true,
+      "flash_5s": true
+    },
+    {
+      "round_number": 9,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 10,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 11,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 12,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 14,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 15,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 16,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 17,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 18,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 19,
+      "flash_3s": false,
+      "flash_5s": false
+    },
+    {
+      "round_number": 20,
+      "flash_3s": false,
+      "flash_5s": false
+    }
+  ]
+}

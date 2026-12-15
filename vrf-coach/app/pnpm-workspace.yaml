@@ -1,0 +1,2 @@
+# Scripts dispatch to the external npm workspace. Never auto-install in OneDrive.
+verifyDepsBeforeRun: false

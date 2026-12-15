@@ -1,0 +1,176 @@
+{
+ "contract": "2.1",
+ "language": "zh-CN",
+ "summary": "五场里最要紧的是下包后没人留技能，进攻倒下的人也很少在 3 秒内被补回，回防常常一个一个进。M3 13 比 0 那场有人每回合击杀特别高，问题没拿它当主要证据。防守开局每个点都有人，继续保持。",
+ "issues": [
+  {
+   "principle": "postplant_keep_util",
+   "title": "下包后留一个技能",
+   "observed": "五场下包 35 次，22 次下包后到回合结束都没人再交技能。\nM1 第 13 回合 1:11 下 A 包、第 20 回合 0:50 下 B 包，之后都没交技能。\nM4 第 4 回合 1:14 下 B 包、第 12 回合 1:14 下 A 包，也一样。\nM5 第 19 回合 1:07 下 B 包后同样没交。",
+   "why": "下包后真正的对抗是对面来拆包，那时手里还有技能才有东西可用；提前交完，就只剩枪了。",
+   "steps": [
+    "下包前说好谁留一个技能到下包后",
+    "下包后先守着，听到拆包声再交",
+    "交完技能后几个人一起守包，别分散"
+   ],
+   "fix_you": "M4 你（贤者）下包时活着 4 次，下包后一次技能都没交；M5 你（暮蝶）4 次里交了 1 次。下包后至少留一个技能等对面来拆。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M1",
+     "round": 20,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M4",
+     "round": 4,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M4",
+     "round": 12,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M5",
+     "round": 19,
+     "fact": "plant.post_util"
+    }
+   ],
+   "replay": {
+    "match": "M4",
+    "round": 4,
+    "fact": "plant.post_util"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "entry_trade_spacing",
+   "title": "跟紧一点，倒下就补",
+   "observed": "五场进攻倒下 173 次，只有 32 次在 3 秒内被补回。\nM4 第 1 回合我方芮娜 1:20 第一个进 A，4.8 秒后倒下，没人补回；第 6 回合芮娜 1:28 进 A，3.3 秒后倒下，同样没人补回。\nM2 第 18 回合我方不死鸟 1:30 第一个进 C，之后对面幽影连杀我方 5 人。\nM5 第 13 回合手枪局打 A，我方 5 人倒下，一个都没补回。",
+   "why": "倒下的人没被补回，就是白白少一个人。第二个人跟得近，第一个倒下时能马上把对面换掉。",
+   "steps": [
+    "进点两人一组，第二个人贴着第一个人走",
+    "看到第一个人倒下，马上打同一个位置",
+    "离队友太远就先停在点外等人"
+   ],
+   "fix_you": "M4 你（贤者）进攻倒下 11 次，一次都没被补回；M2 你（不死鸟）倒下 10 次只被补回 2 次。跟在第一个进点的人身后，他倒下就补。",
+   "evidence": [
+    {
+     "match": "M4",
+     "round": 1,
+     "fact": "entry.traded_3s"
+    },
+    {
+     "match": "M4",
+     "round": 6,
+     "fact": "entry.traded_3s"
+    },
+    {
+     "match": "M2",
+     "round": 18,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M5",
+     "round": 13,
+     "fact": "round.deaths_traded"
+    }
+   ],
+   "replay": {
+    "match": "M4",
+    "round": 1,
+    "fact": "entry.traded_3s"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "retake_together",
+   "title": "回防先集合再进",
+   "observed": "五场有人回防的 14 次里，9 次第一个人到点前没有我方技能，或者第一个到的人一个人倒下。\nM2 第 9 回合我方贤者 +0.8 秒先到，第二个人到之前就倒下。\nM2 第 27 回合我方 4 人活着，奇乐、不死鸟、猎枭分别在 +1.2、+9.2、+15.2 秒进点，之前没有技能，最后没拆掉。\nM4 第 14 回合斯凯 +0.1 秒、贤者 +3.1 秒先后到点，之前也没有技能。",
+   "why": "包下了有 45 秒，全拆只要 7 秒，时间够等队友。一个一个进点，对面每次只用对付一个人。",
+   "steps": [
+    "下包后活着的人先到同一侧点外集合",
+    "控场或先锋先往点里交技能",
+    "第一个技能落地后一起进点"
+   ],
+   "fix_you": "M4 你（贤者）回防到点 2 次，第 14 回合 +3.1 秒到时前面没有技能。先在点外等最近的队友，再跟着技能一起进。",
+   "evidence": [
+    {
+     "match": "M2",
+     "round": 9,
+     "fact": "retake.first_alone"
+    },
+    {
+     "match": "M2",
+     "round": 27,
+     "fact": "retake.util_before"
+    },
+    {
+     "match": "M4",
+     "round": 14,
+     "fact": "retake.util_before"
+    },
+    {
+     "match": "M5",
+     "round": 7,
+     "fact": "retake.util_before"
+    }
+   ],
+   "replay": {
+    "match": "M2",
+    "round": 27,
+    "fact": "retake.util_before"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [
+  {
+   "principle": "def_setup_cover",
+   "title": "开局每个点都有人",
+   "observed": "五场防守有 51 个回合能核对开局站位，其中 46 回合开局检查时每个点都有人守，M1、M5 每回合都有人。例如 M4 第 13 回合 A、B 各 1 人，M5 第 1 回合 A 点 3 人、B 点 1 人。",
+   "why": "开局每个点都有人，对面往哪边来，守点的人就能早点报出来，给队友留出转点的时间。",
+   "keep": [
+    "对面露面或交技能之前，别离开自己的点",
+    "下一步：对面下了包，先集合再回防"
+   ],
+   "you": "M5 你（暮蝶）在被打的点交技能，9 次里有 6 次。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M4",
+     "round": 13,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M5",
+     "round": 1,
+     "fact": "def.empty15"
+    }
+   ]
+  }
+ ],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "下包前说好谁留一个技能"
+  },
+  {
+   "issue": 1,
+   "text": "第二个人贴着进点的人，倒下马上补"
+  },
+  {
+   "issue": 2,
+   "text": "回防先集合，技能落地再一起进"
+  }
+ ]
+}

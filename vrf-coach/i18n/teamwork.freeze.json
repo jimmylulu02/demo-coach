@@ -1,0 +1,2773 @@
+{
+ "_header": {
+  "what": "TA-3f freeze: a hash of the zh-CN and en text of every teamwork.* key and of the ui.* / tactics.* keys TA-3 owns. tests/test_teamwork_freeze.py fails when a key disappears or its text changes without this file.",
+  "update": "python research/ai2/teamwork_freeze.py --write (from vrf-coach/), then add a PROGRESS.md line saying which keys changed and why.",
+  "hash": "first 16 hex digits of SHA-256 over the UTF-8 text"
+ },
+ "teamwork": {
+  "assessment.afk": {
+   "zh-CN": "f9653c0494fa2a05",
+   "en": "3c2219eff3dc1a18"
+  },
+  "assessment.all_good": {
+   "zh-CN": "6844892056ceafd0",
+   "en": "1ba55fa82a0cb9cc"
+  },
+  "assessment.all_good_merged": {
+   "zh-CN": "d85f6c71a280c0e9",
+   "en": "767c29b126a24ec4"
+  },
+  "assessment.buy.eco": {
+   "zh-CN": "4d5c408a3ed4802b",
+   "en": "b5c4921563cce7d6"
+  },
+  "assessment.buy.full": {
+   "zh-CN": "4a270affa7079f72",
+   "en": "357c5196914848ef"
+  },
+  "assessment.buy.overtime": {
+   "zh-CN": "2a6e2bf929ad2d28",
+   "en": "d998262a26d6842c"
+  },
+  "assessment.buy.partial": {
+   "zh-CN": "a78374584a13014d",
+   "en": "2d49493683ed339f"
+  },
+  "assessment.buy.pistol": {
+   "zh-CN": "971280cd880d51cf",
+   "en": "05bb4e0d6d897489"
+  },
+  "assessment.buy.split": {
+   "zh-CN": "f8296a7cff4ab22d",
+   "en": "d082307a4e28b732"
+  },
+  "assessment.clock_plus": {
+   "zh-CN": "50e88c4c534ded29",
+   "en": "eab2e39f31aee7c5"
+  },
+  "assessment.duplicate_agent": {
+   "zh-CN": "96b3af736d805def",
+   "en": "77f4c5fdce6b6938"
+  },
+  "assessment.head.budget": {
+   "zh-CN": "1851da076293a3a9",
+   "en": "aa61fb04459c8bb7"
+  },
+  "assessment.head.fix": {
+   "zh-CN": "91af23e3d9b1a3a1",
+   "en": "f47f1edc44ed9266"
+  },
+  "assessment.head.keep": {
+   "zh-CN": "b50adc8cfe6645f7",
+   "en": "b17b342fdbb5961b"
+  },
+  "assessment.head.limit": {
+   "zh-CN": "688f892378eef276",
+   "en": "dffb64dc70011ecf"
+  },
+  "assessment.head.what": {
+   "zh-CN": "663e5c11883e4100",
+   "en": "483bd49023ae2bfb"
+  },
+  "assessment.head.why": {
+   "zh-CN": "557fe566dceef97d",
+   "en": "b8bda68d85740402"
+  },
+  "assessment.item.arrival": {
+   "zh-CN": "fc690cff3d461d21",
+   "en": "fc690cff3d461d21"
+  },
+  "assessment.item.death": {
+   "zh-CN": "9ddf292d6258c1dc",
+   "en": "190d219aeceb78e9"
+  },
+  "assessment.item.death_first": {
+   "zh-CN": "12c4cd505c192cd0",
+   "en": "42cb21ac1129cf71"
+  },
+  "assessment.item.death_nomate": {
+   "zh-CN": "6c949e698ecd3b81",
+   "en": "3334af3ec21571ef"
+  },
+  "assessment.item.death_noplace": {
+   "zh-CN": "aca42d3110374133",
+   "en": "561eb55f5d948a5e"
+  },
+  "assessment.item.site_count": {
+   "zh-CN": "28ca68f9e3f302cb",
+   "en": "a291736264feddd1"
+  },
+  "assessment.label_prefixed": {
+   "zh-CN": "dcfd8cba66a279de",
+   "en": "dcfd8cba66a279de"
+  },
+  "assessment.list.and": {
+   "zh-CN": "3d7114281f5b59d9",
+   "en": "e3ee915a8e8c7aa0"
+  },
+  "assessment.list.or": {
+   "zh-CN": "a2123d69506f51ff",
+   "en": "e1a3e78cb5c88586"
+  },
+  "assessment.list.sep": {
+   "zh-CN": "c4a40ea8fe356274",
+   "en": "0a07f659461970d8"
+  },
+  "assessment.list_label": {
+   "zh-CN": "8a71c79c1a8c0eed",
+   "en": "53432e3b98413b74"
+  },
+  "assessment.na_line": {
+   "zh-CN": "8062ba115479d589",
+   "en": "4ec5eedc2a8d89c7"
+  },
+  "assessment.next": {
+   "zh-CN": "7e38b0739f55080c",
+   "en": "b24c114b5a4363e3"
+  },
+  "assessment.p.comp_has_controller.bad.limit": {
+   "zh-CN": "fee3b710f06fac88",
+   "en": "c748684904f4fca7"
+  },
+  "assessment.p.comp_has_controller.bad.list": {
+   "zh-CN": "89343aefccab8e7c",
+   "en": "017d675186548dda"
+  },
+  "assessment.p.comp_has_controller.bad.step_fill": {
+   "zh-CN": "90e533d14d85baa7",
+   "en": "fd3f8a23821a1cd0"
+  },
+  "assessment.p.comp_has_controller.bad.step_pick": {
+   "zh-CN": "e6b95f7c67b77cd5",
+   "en": "f457ac3acf42f785"
+  },
+  "assessment.p.comp_has_controller.bad.title": {
+   "zh-CN": "70bdfb266696cc2f",
+   "en": "5200283e159eb58b"
+  },
+  "assessment.p.comp_has_controller.bad.what1": {
+   "zh-CN": "a6ee17370872a093",
+   "en": "3c76eb2c540b82e0"
+  },
+  "assessment.p.comp_has_controller.bad.what1_pooled": {
+   "zh-CN": "cb908c4343edc4a7",
+   "en": "f1066aa67f21f73a"
+  },
+  "assessment.p.def_rotate_on_signals.bad.limit": {
+   "zh-CN": "3bc2e3b26d502d25",
+   "en": "d5f7a217c3f93d2a"
+  },
+  "assessment.p.def_rotate_on_signals.bad.list": {
+   "zh-CN": "321665a6b0d4e42d",
+   "en": "0eb382086f3552d6"
+  },
+  "assessment.p.def_rotate_on_signals.bad.part": {
+   "zh-CN": "77e51abc5e650004",
+   "en": "2b7a52eef681177f"
+  },
+  "assessment.p.def_rotate_on_signals.bad.step_call": {
+   "zh-CN": "c551a65bb0bc163f",
+   "en": "3a5afbf6314a5bba"
+  },
+  "assessment.p.def_rotate_on_signals.bad.step_wait": {
+   "zh-CN": "4ec045a91955c15b",
+   "en": "dcea6361793ed2cf"
+  },
+  "assessment.p.def_rotate_on_signals.bad.title": {
+   "zh-CN": "2c8bc5afe8cc6247",
+   "en": "78e1da13105c3870"
+  },
+  "assessment.p.def_rotate_on_signals.bad.what1": {
+   "zh-CN": "21b0b21662e2ccdf",
+   "en": "1f5df038e689687a"
+  },
+  "assessment.p.def_setup_cover.bad.limit": {
+   "zh-CN": "d9ae5976b04ac7b9",
+   "en": "7802c293d5dee080"
+  },
+  "assessment.p.def_setup_cover.bad.list": {
+   "zh-CN": "20c1a816432f41a6",
+   "en": "daf50b339f3fcd27"
+  },
+  "assessment.p.def_setup_cover.bad.part": {
+   "zh-CN": "360096201d4f9432",
+   "en": "9a05ea02b91d55c2"
+  },
+  "assessment.p.def_setup_cover.bad.step_each": {
+   "zh-CN": "4cc44eebd2925b40",
+   "en": "1b734fbe6df7d406"
+  },
+  "assessment.p.def_setup_cover.bad.step_fill": {
+   "zh-CN": "116ce4120c7e6d9b",
+   "en": "76c5744ed1601a67"
+  },
+  "assessment.p.def_setup_cover.bad.step_stack": {
+   "zh-CN": "43cfb4bdad9adc25",
+   "en": "4ddfe744e48669e1"
+  },
+  "assessment.p.def_setup_cover.bad.step_stack_any": {
+   "zh-CN": "86543c9fc1681737",
+   "en": "61d05a93f975bdbd"
+  },
+  "assessment.p.def_setup_cover.bad.title": {
+   "zh-CN": "2248263c62a2ab40",
+   "en": "e116be7ff82722c9"
+  },
+  "assessment.p.def_setup_cover.bad.what1": {
+   "zh-CN": "d089c70769c71927",
+   "en": "fa59d20862b14cdc"
+  },
+  "assessment.p.def_setup_cover.good.keep1": {
+   "zh-CN": "3b278561a071a2b0",
+   "en": "0081b0a8c17f6390"
+  },
+  "assessment.p.def_setup_cover.good.limit": {
+   "zh-CN": "7aad24eb4b08f12d",
+   "en": "8ae95dc2648f4ad0"
+  },
+  "assessment.p.def_setup_cover.good.list": {
+   "zh-CN": "3584b7a70059376f",
+   "en": "215ea343aed0de90"
+  },
+  "assessment.p.def_setup_cover.good.part": {
+   "zh-CN": "360096201d4f9432",
+   "en": "9a05ea02b91d55c2"
+  },
+  "assessment.p.def_setup_cover.good.title": {
+   "zh-CN": "5900c63c0be609ac",
+   "en": "c9a7f61da308f94d"
+  },
+  "assessment.p.def_setup_cover.good.what1": {
+   "zh-CN": "76fd18d61de11bb3",
+   "en": "73692508818f4517"
+  },
+  "assessment.p.econ_buy_together.bad.limit": {
+   "zh-CN": "5f58af4329d1a0d8",
+   "en": "7356324ee0f6b694"
+  },
+  "assessment.p.econ_buy_together.bad.list": {
+   "zh-CN": "253306035dfbc696",
+   "en": "5795dd0bc45ef648"
+  },
+  "assessment.p.econ_buy_together.bad.part": {
+   "zh-CN": "c56d8fe1da4069d6",
+   "en": "48209286cbd07dd7"
+  },
+  "assessment.p.econ_buy_together.bad.step_call": {
+   "zh-CN": "878391eac8b39353",
+   "en": "f02e85d162337063"
+  },
+  "assessment.p.econ_buy_together.bad.step_check": {
+   "zh-CN": "dde9611ab7c15983",
+   "en": "99963a8e33cfd87f"
+  },
+  "assessment.p.econ_buy_together.bad.title": {
+   "zh-CN": "11af4e4857c08ec1",
+   "en": "9efcd660613deec8"
+  },
+  "assessment.p.econ_buy_together.bad.what1": {
+   "zh-CN": "94465bf8dc966fc1",
+   "en": "00081c49a2c99c96"
+  },
+  "assessment.p.econ_buy_together.good.keep1": {
+   "zh-CN": "d3ee176dba169376",
+   "en": "df93b13b438bb0ef"
+  },
+  "assessment.p.econ_buy_together.good.limit": {
+   "zh-CN": "5f58af4329d1a0d8",
+   "en": "7356324ee0f6b694"
+  },
+  "assessment.p.econ_buy_together.good.list": {
+   "zh-CN": "aa63a3f8f1d28b6e",
+   "en": "b6004acd7d20be88"
+  },
+  "assessment.p.econ_buy_together.good.part": {
+   "zh-CN": "c56d8fe1da4069d6",
+   "en": "48209286cbd07dd7"
+  },
+  "assessment.p.econ_buy_together.good.title": {
+   "zh-CN": "97505c6a9d97323e",
+   "en": "b3c75c3d023413a1"
+  },
+  "assessment.p.econ_buy_together.good.what1": {
+   "zh-CN": "9f122877dde0cac3",
+   "en": "5105d1d712a39c3d"
+  },
+  "assessment.p.entry_flash_timing.bad.limit": {
+   "zh-CN": "f66acb8e47944e4a",
+   "en": "0e7f99e869ac899a"
+  },
+  "assessment.p.entry_flash_timing.bad.list": {
+   "zh-CN": "1ff2a9f232f09f10",
+   "en": "2783c376ecae327c"
+  },
+  "assessment.p.entry_flash_timing.bad.part": {
+   "zh-CN": "ac9ed5dc9fb87016",
+   "en": "92ce5400c395d890"
+  },
+  "assessment.p.entry_flash_timing.bad.step_hold": {
+   "zh-CN": "102199a101378a72",
+   "en": "387cb2530e69cca5"
+  },
+  "assessment.p.entry_flash_timing.bad.step_timing": {
+   "zh-CN": "a73d022921609540",
+   "en": "db5c87108a0548fa"
+  },
+  "assessment.p.entry_flash_timing.bad.title": {
+   "zh-CN": "64ddb340e6486519",
+   "en": "38942d84f1da8f6a"
+  },
+  "assessment.p.entry_flash_timing.bad.trend": {
+   "zh-CN": "f0910c08c3484d1c",
+   "en": "85e802f3487eee01"
+  },
+  "assessment.p.entry_flash_timing.bad.what1": {
+   "zh-CN": "c53727732bbe2f94",
+   "en": "c3014cb81b6a82af"
+  },
+  "assessment.p.entry_flash_timing.good.keep1": {
+   "zh-CN": "1af677d934581d15",
+   "en": "c752a53909f2cbc3"
+  },
+  "assessment.p.entry_flash_timing.good.limit": {
+   "zh-CN": "f66acb8e47944e4a",
+   "en": "0e7f99e869ac899a"
+  },
+  "assessment.p.entry_flash_timing.good.list": {
+   "zh-CN": "ff6295ca87f9db80",
+   "en": "f5de4ce6e459c96b"
+  },
+  "assessment.p.entry_flash_timing.good.part": {
+   "zh-CN": "633251fd13b57d43",
+   "en": "47cadd6a0679e81e"
+  },
+  "assessment.p.entry_flash_timing.good.title": {
+   "zh-CN": "7ec80451332e69b5",
+   "en": "65234f1bd30d1409"
+  },
+  "assessment.p.entry_flash_timing.good.trend": {
+   "zh-CN": "4631c6d6dc2d8fde",
+   "en": "baa2413382093cd6"
+  },
+  "assessment.p.entry_flash_timing.good.what1": {
+   "zh-CN": "9a2e0fd7abed6d7f",
+   "en": "e1a9bee60dbe112a"
+  },
+  "assessment.p.entry_not_dry.bad.limit": {
+   "zh-CN": "38416af64b5d0e24",
+   "en": "ccb34da8cf83b193"
+  },
+  "assessment.p.entry_not_dry.bad.list": {
+   "zh-CN": "04dc79484b4b6ed2",
+   "en": "052a3a85bb10cbad"
+  },
+  "assessment.p.entry_not_dry.bad.part": {
+   "zh-CN": "feb26c60f2264d31",
+   "en": "160c9eb2f85e07ba"
+  },
+  "assessment.p.entry_not_dry.bad.part_tip": {
+   "zh-CN": "d1de23b5c0e47cca",
+   "en": "88aeac477fffe5e0"
+  },
+  "assessment.p.entry_not_dry.bad.step_go": {
+   "zh-CN": "7a9e9f7de8ce101b",
+   "en": "727fab63b4edf3be"
+  },
+  "assessment.p.entry_not_dry.bad.step_hold": {
+   "zh-CN": "d8e3eca4a9c3e348",
+   "en": "16449f69db47a3fe"
+  },
+  "assessment.p.entry_not_dry.bad.step_who": {
+   "zh-CN": "542afd69bef2c5fc",
+   "en": "4ab75136580e5762"
+  },
+  "assessment.p.entry_not_dry.bad.step_who_any": {
+   "zh-CN": "60e959672b7a7ac1",
+   "en": "5ab3e05689a0e047"
+  },
+  "assessment.p.entry_not_dry.bad.title": {
+   "zh-CN": "a53570a0d8841375",
+   "en": "4734f133c3ceef23"
+  },
+  "assessment.p.entry_not_dry.bad.what1": {
+   "zh-CN": "5ebaedfb682ae7d3",
+   "en": "187c2f4000caca5a"
+  },
+  "assessment.p.entry_not_dry.good.keep1": {
+   "zh-CN": "9177e4edc17dc7bb",
+   "en": "b327db3672e1c522"
+  },
+  "assessment.p.entry_not_dry.good.limit": {
+   "zh-CN": "2585fb86b778260a",
+   "en": "35344e3cd9485509"
+  },
+  "assessment.p.entry_not_dry.good.list": {
+   "zh-CN": "8e1a59e54a54a331",
+   "en": "956e4690998dd726"
+  },
+  "assessment.p.entry_not_dry.good.part": {
+   "zh-CN": "766f68c0a9d0be0c",
+   "en": "c4f0ccddd856f1c0"
+  },
+  "assessment.p.entry_not_dry.good.title": {
+   "zh-CN": "cbb764b937857b9e",
+   "en": "8df818e8e96d8433"
+  },
+  "assessment.p.entry_not_dry.good.what1": {
+   "zh-CN": "f845794a1e726d88",
+   "en": "fe29fb19627bc0b9"
+  },
+  "assessment.p.entry_trade_spacing.bad.limit": {
+   "zh-CN": "ecd91f6c449b6f86",
+   "en": "295ce7bf002a74a7"
+  },
+  "assessment.p.entry_trade_spacing.bad.limit_example": {
+   "zh-CN": "95fa86e6614a1f97",
+   "en": "d22de7c9ba2a7a85"
+  },
+  "assessment.p.entry_trade_spacing.bad.list": {
+   "zh-CN": "77d6932e4926b2f3",
+   "en": "10252146fe48c70d"
+  },
+  "assessment.p.entry_trade_spacing.bad.part": {
+   "zh-CN": "539a816adb1ae0bc",
+   "en": "542d9706daf468a4"
+  },
+  "assessment.p.entry_trade_spacing.bad.step_order": {
+   "zh-CN": "44b79a22232b0849",
+   "en": "8bf5ed3c87ecf557"
+  },
+  "assessment.p.entry_trade_spacing.bad.step_spacing": {
+   "zh-CN": "68b98ca1f648d4ce",
+   "en": "1977a5373a37c898"
+  },
+  "assessment.p.entry_trade_spacing.bad.step_trade": {
+   "zh-CN": "3ba13e439dc6eb58",
+   "en": "1534af3ecf7cff24"
+  },
+  "assessment.p.entry_trade_spacing.bad.title": {
+   "zh-CN": "5c57c4ba698aea87",
+   "en": "c9328b0da6e6f760"
+  },
+  "assessment.p.entry_trade_spacing.bad.what1": {
+   "zh-CN": "542880567b09eb50",
+   "en": "45789ad9688024ab"
+  },
+  "assessment.p.entry_trade_spacing.bad.what2": {
+   "zh-CN": "8771f26c6f191e3f",
+   "en": "01027ff3696fd535"
+  },
+  "assessment.p.entry_trade_spacing.bad.what2_entry": {
+   "zh-CN": "39fed3faaaee94cb",
+   "en": "a1fe0d7767c92e13"
+  },
+  "assessment.p.exec_chain_tight.bad.limit": {
+   "zh-CN": "ef5d13c2ad33f6d7",
+   "en": "31ec0ab8b2dd0029"
+  },
+  "assessment.p.exec_chain_tight.bad.list": {
+   "zh-CN": "192dc6a39e9dacc9",
+   "en": "39552b1efef541be"
+  },
+  "assessment.p.exec_chain_tight.bad.part": {
+   "zh-CN": "222bf1d2c2a5fa98",
+   "en": "984225f1df5ac1f2"
+  },
+  "assessment.p.exec_chain_tight.bad.step_go": {
+   "zh-CN": "e3ad0c41791bd542",
+   "en": "be6ebb75e69e2115"
+  },
+  "assessment.p.exec_chain_tight.bad.step_plan": {
+   "zh-CN": "488ae39bd5bd6607",
+   "en": "abc41ed8e08a9e1a"
+  },
+  "assessment.p.exec_chain_tight.bad.step_window": {
+   "zh-CN": "dfbadea2d9d72b94",
+   "en": "2042c75c6a920ba0"
+  },
+  "assessment.p.exec_chain_tight.bad.title": {
+   "zh-CN": "5f3d1a4c27fb4407",
+   "en": "64a8029daedbf105"
+  },
+  "assessment.p.exec_chain_tight.bad.what1": {
+   "zh-CN": "81f9a7ae643c65c4",
+   "en": "8035d0abff85ce46"
+  },
+  "assessment.p.exec_chain_tight.good.keep1": {
+   "zh-CN": "6e6d5a7c6e0190ca",
+   "en": "5d4daea5f2cac8f0"
+  },
+  "assessment.p.exec_chain_tight.good.limit": {
+   "zh-CN": "ef5d13c2ad33f6d7",
+   "en": "31ec0ab8b2dd0029"
+  },
+  "assessment.p.exec_chain_tight.good.list": {
+   "zh-CN": "f945f9eb9bf6aea2",
+   "en": "325db01e9356b439"
+  },
+  "assessment.p.exec_chain_tight.good.part": {
+   "zh-CN": "ead21f2bd29aca20",
+   "en": "dc1f4ae8a7ef80f8"
+  },
+  "assessment.p.exec_chain_tight.good.title": {
+   "zh-CN": "c0fbaa2955363101",
+   "en": "b70441c86b4b2f40"
+  },
+  "assessment.p.exec_chain_tight.good.what1": {
+   "zh-CN": "13f540f87bd91234",
+   "en": "c40b20cc40e68997"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.limit": {
+   "zh-CN": "824de9079ef0e95b",
+   "en": "dd7d42b397a28290"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.list": {
+   "zh-CN": "e2395ce3fa9436c8",
+   "en": "e9f770ae58bbcae9"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.part": {
+   "zh-CN": "ea9b738f1a58d6df",
+   "en": "be35ecb861446bdc"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.part_early": {
+   "zh-CN": "045a9cca2ffb3e86",
+   "en": "cefee460cbd4ceef"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.step_flash_both": {
+   "zh-CN": "2815b06e0cf6ddee",
+   "en": "15ead221c5ad5cad"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.step_flash_none": {
+   "zh-CN": "824d7e7d718aaea7",
+   "en": "da45a22c1d3376a3"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.step_flash_only": {
+   "zh-CN": "abd4ed7e47be6178",
+   "en": "07d7260bb5aa81d0"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.step_go": {
+   "zh-CN": "e2ddf2798cf9cb78",
+   "en": "cbebbc98925a37b4"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.step_no_smoker": {
+   "zh-CN": "44bd36bc413c00c5",
+   "en": "2e21149f1134852b"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.step_smoker": {
+   "zh-CN": "8f9b744aa9bb6418",
+   "en": "96a121ab43660455"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.step_stun_only": {
+   "zh-CN": "cca401a91e969b24",
+   "en": "b18e4e6573ba3fc9"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.title": {
+   "zh-CN": "8bb573c05cf81da6",
+   "en": "ebeb07d25436d43e"
+  },
+  "assessment.p.exec_smoke_and_flash.bad.what1": {
+   "zh-CN": "e6eda0be2df7636d",
+   "en": "6611b10a4072fb26"
+  },
+  "assessment.p.exec_smoke_and_flash.good.keep1": {
+   "zh-CN": "85620498e013f46e",
+   "en": "49ae82ba4c6dccb7"
+  },
+  "assessment.p.exec_smoke_and_flash.good.limit": {
+   "zh-CN": "824de9079ef0e95b",
+   "en": "dd7d42b397a28290"
+  },
+  "assessment.p.exec_smoke_and_flash.good.list": {
+   "zh-CN": "4f797758d14888e9",
+   "en": "9aa197c996dd9369"
+  },
+  "assessment.p.exec_smoke_and_flash.good.part": {
+   "zh-CN": "b49250d2341e4825",
+   "en": "a98433af2f14962d"
+  },
+  "assessment.p.exec_smoke_and_flash.good.title": {
+   "zh-CN": "3da860a0ea7d720a",
+   "en": "bc1c41408add7381"
+  },
+  "assessment.p.exec_smoke_and_flash.good.what1": {
+   "zh-CN": "51fd68ee96610908",
+   "en": "64a92cdb5e041c55"
+  },
+  "assessment.p.postplant_keep_util.bad.limit": {
+   "zh-CN": "69dbddb94d87dd06",
+   "en": "1bdea6b94bac0772"
+  },
+  "assessment.p.postplant_keep_util.bad.list": {
+   "zh-CN": "6b081c2dab977b93",
+   "en": "f9018a0995a0852f"
+  },
+  "assessment.p.postplant_keep_util.bad.part": {
+   "zh-CN": "be4b975f45c7be56",
+   "en": "5b604fa266c4cd97"
+  },
+  "assessment.p.postplant_keep_util.bad.step_plan": {
+   "zh-CN": "f4f374bcca8fd230",
+   "en": "6d9d962810575af4"
+  },
+  "assessment.p.postplant_keep_util.bad.step_plan_any": {
+   "zh-CN": "915dc8ce8a922999",
+   "en": "bf1aa83d15ddddda"
+  },
+  "assessment.p.postplant_keep_util.bad.step_spread": {
+   "zh-CN": "944f944fc151c168",
+   "en": "702e75f0c9a465ed"
+  },
+  "assessment.p.postplant_keep_util.bad.step_use": {
+   "zh-CN": "933779a7b4ce3e46",
+   "en": "cfa4e60908412487"
+  },
+  "assessment.p.postplant_keep_util.bad.title": {
+   "zh-CN": "ebd2b6dbd18e5f1d",
+   "en": "4a6d25b9ab382682"
+  },
+  "assessment.p.postplant_keep_util.bad.what1": {
+   "zh-CN": "ec8d788aaa609f28",
+   "en": "fca04e9d9470df45"
+  },
+  "assessment.p.postplant_keep_util.good.keep1": {
+   "zh-CN": "8881bd9a609db8c6",
+   "en": "d17b7d2784691060"
+  },
+  "assessment.p.postplant_keep_util.good.limit": {
+   "zh-CN": "69dbddb94d87dd06",
+   "en": "1bdea6b94bac0772"
+  },
+  "assessment.p.postplant_keep_util.good.list": {
+   "zh-CN": "1d51760e33702560",
+   "en": "14f8a8d152e7d8fe"
+  },
+  "assessment.p.postplant_keep_util.good.part": {
+   "zh-CN": "219d83e964bd4d25",
+   "en": "ce46142b8518facf"
+  },
+  "assessment.p.postplant_keep_util.good.title": {
+   "zh-CN": "83fdc10aaea300ae",
+   "en": "6d6279dfc6fb8885"
+  },
+  "assessment.p.postplant_keep_util.good.what1": {
+   "zh-CN": "fbb0d74612ade6a3",
+   "en": "81ce857ca87efbb8"
+  },
+  "assessment.p.retake_together.bad.budget": {
+   "zh-CN": "24be79a941a388e2",
+   "en": "41d35c164eb62b69"
+  },
+  "assessment.p.retake_together.bad.limit": {
+   "zh-CN": "78c4e26c269351cd",
+   "en": "3dbdb0e7217f8b92"
+  },
+  "assessment.p.retake_together.bad.list": {
+   "zh-CN": "6a3fc1ff7b1940fe",
+   "en": "3d708c725ab89fe6"
+  },
+  "assessment.p.retake_together.bad.part": {
+   "zh-CN": "d5bbb0ae23adcd89",
+   "en": "96c2c68b3d041da5"
+  },
+  "assessment.p.retake_together.bad.step_go": {
+   "zh-CN": "221842ff6d704e6e",
+   "en": "36109e1bf80306ac"
+  },
+  "assessment.p.retake_together.bad.step_util": {
+   "zh-CN": "fa4bd66b2dc7fb2c",
+   "en": "5ec73b1155641e99"
+  },
+  "assessment.p.retake_together.bad.step_wait": {
+   "zh-CN": "1546d95664a910da",
+   "en": "ed3cf03752f10d1e"
+  },
+  "assessment.p.retake_together.bad.title": {
+   "zh-CN": "c6cb3e1d4b85c35c",
+   "en": "05c50af194775c94"
+  },
+  "assessment.p.retake_together.bad.what1": {
+   "zh-CN": "3fb7341232ff9129",
+   "en": "1f393ef8dda6c746"
+  },
+  "assessment.p.retake_together.good.keep1": {
+   "zh-CN": "e5d2779a10800ad0",
+   "en": "2f31f65ab26df525"
+  },
+  "assessment.p.retake_together.good.limit": {
+   "zh-CN": "705d2d3f91988cc9",
+   "en": "439ea0ed095a3240"
+  },
+  "assessment.p.retake_together.good.list": {
+   "zh-CN": "058fe1f315249362",
+   "en": "915b0cd45f19bacc"
+  },
+  "assessment.p.retake_together.good.part": {
+   "zh-CN": "081cd02cd09eb640",
+   "en": "2afe90920ed03375"
+  },
+  "assessment.p.retake_together.good.title": {
+   "zh-CN": "c488b3a6d4b80709",
+   "en": "8469e8c6227e1ede"
+  },
+  "assessment.p.retake_together.good.what1": {
+   "zh-CN": "1c67808806f783d8",
+   "en": "99ab46d0a253bb50"
+  },
+  "assessment.part_head": {
+   "zh-CN": "68812c1bd22324d4",
+   "en": "11e3bb63ec877621"
+  },
+  "assessment.ref_grey": {
+   "zh-CN": "471ed6d7a242662e",
+   "en": "fdbbb9fb2623bd5a"
+  },
+  "assessment.ref_name": {
+   "zh-CN": "480508773f85365b",
+   "en": "9e0fa25a1dbf7ec9"
+  },
+  "assessment.round.comp": {
+   "zh-CN": "d51256c4325a922c",
+   "en": "b605db08bdb78143"
+  },
+  "assessment.round.deaths": {
+   "zh-CN": "63430d659d9c536f",
+   "en": "ba3055ea87dc0db1"
+  },
+  "assessment.round.deaths_more": {
+   "zh-CN": "3044196854905388",
+   "en": "3dbb2105552cda38"
+  },
+  "assessment.round.dry_flash_late": {
+   "zh-CN": "ca53032f63ffb0e4",
+   "en": "a604533bae88b5eb"
+  },
+  "assessment.round.dry_mates": {
+   "zh-CN": "0e95243b813e588a",
+   "en": "270e14960b2df488"
+  },
+  "assessment.round.econ_desync": {
+   "zh-CN": "3eff360622a5718c",
+   "en": "325ec6625fc19692"
+  },
+  "assessment.round.econ_good": {
+   "zh-CN": "d52546a76ae0c80d",
+   "en": "c21b3bad69c7250f"
+  },
+  "assessment.round.econ_split": {
+   "zh-CN": "b4f95195b68b0ecd",
+   "en": "df6161171c1116fe"
+  },
+  "assessment.round.entry": {
+   "zh-CN": "0b4a6598bf0acac6",
+   "en": "93460d898a3695aa"
+  },
+  "assessment.round.entry_died": {
+   "zh-CN": "3c02d8d4f0540292",
+   "en": "28a45b14eecc06cb"
+  },
+  "assessment.round.exec_kinds": {
+   "zh-CN": "36a138035ce9f4d9",
+   "en": "a8c1c49a5c8e5b54"
+  },
+  "assessment.round.exec_kinds_late": {
+   "zh-CN": "620a97ebae49d523",
+   "en": "b32611375537539c"
+  },
+  "assessment.round.exec_kinds_missing": {
+   "zh-CN": "e37ccc68bf5af7eb",
+   "en": "483378a383770fbb"
+  },
+  "assessment.round.exec_kinds_missing_both": {
+   "zh-CN": "cdf723f6b7605239",
+   "en": "76fdf3b3a4bc0489"
+  },
+  "assessment.round.exec_none": {
+   "zh-CN": "39e8e5e03730f7ba",
+   "en": "fc6a8cad793ade44"
+  },
+  "assessment.round.exec_none_window": {
+   "zh-CN": "2097ff01a6278c41",
+   "en": "7c893e72df3c3c89"
+  },
+  "assessment.round.exec_plain": {
+   "zh-CN": "a5d4b4dd5dcfbf21",
+   "en": "01ad99ab3cb00ff3"
+  },
+  "assessment.round.exec_players": {
+   "zh-CN": "79306331cfcbeff5",
+   "en": "e89b8777612cfb7c"
+  },
+  "assessment.round.flash_none": {
+   "zh-CN": "625825a44c7c8c17",
+   "en": "8fb60ee853fe7411"
+  },
+  "assessment.round.flash_yes": {
+   "zh-CN": "3f2e4c7f9fe9d2e1",
+   "en": "8d6caf52ecfef28c"
+  },
+  "assessment.round.late_kinds": {
+   "zh-CN": "1c6f427d3c18a66c",
+   "en": "c7d7c1f71d43c3f3"
+  },
+  "assessment.round.plant": {
+   "zh-CN": "92c66251d2272e56",
+   "en": "f230a835ff1aba33"
+  },
+  "assessment.round.plant_anchors": {
+   "zh-CN": "071ef93f65d81beb",
+   "en": "69ae162ab5f38194"
+  },
+  "assessment.round.post_none": {
+   "zh-CN": "6df88d17ef9ad051",
+   "en": "ccbdec72e1b337ba"
+  },
+  "assessment.round.post_yes": {
+   "zh-CN": "28714b84139a900b",
+   "en": "c3308d299f985212"
+  },
+  "assessment.round.retake_alone_no_util": {
+   "zh-CN": "13c7ad76aff3c9fd",
+   "en": "a438da3b4a5aff69"
+  },
+  "assessment.round.retake_alone_nosecond": {
+   "zh-CN": "0a2176eccead3d44",
+   "en": "283fc944f6e63eef"
+  },
+  "assessment.round.retake_alone_second": {
+   "zh-CN": "6783f116ecb1437d",
+   "en": "eb2ace868cd21aaa"
+  },
+  "assessment.round.retake_arrivals": {
+   "zh-CN": "5639bfd69289594a",
+   "en": "97422a37537d8a71"
+  },
+  "assessment.round.retake_arrivals_uneven": {
+   "zh-CN": "eb6570306af7a225",
+   "en": "8bd0f3e130143c2a"
+  },
+  "assessment.round.retake_defused": {
+   "zh-CN": "41e821d68ba6a235",
+   "en": "d5f185e838a435e1"
+  },
+  "assessment.round.retake_head": {
+   "zh-CN": "d5352ec705c3f56a",
+   "en": "bd2afcba4d1c5f37"
+  },
+  "assessment.round.retake_head_anchors": {
+   "zh-CN": "f6f93635e0399cf0",
+   "en": "1c5b35ebc6c15b44"
+  },
+  "assessment.round.retake_head_anchors_n": {
+   "zh-CN": "de36ba6c46485020",
+   "en": "d5b019ad7edc0e76"
+  },
+  "assessment.round.retake_last_died": {
+   "zh-CN": "5103354ec2a0fe4f",
+   "en": "b148e639e6328e29"
+  },
+  "assessment.round.retake_last_no_util": {
+   "zh-CN": "f6313c44167ad469",
+   "en": "a1212ff4c240e19d"
+  },
+  "assessment.round.retake_no_util": {
+   "zh-CN": "1466596929706db5",
+   "en": "d12005284db22ebe"
+  },
+  "assessment.round.retake_not_defused": {
+   "zh-CN": "840d95a1bd1123b4",
+   "en": "bb28f9b866bbdd85"
+  },
+  "assessment.round.retake_one": {
+   "zh-CN": "c20dba1319844254",
+   "en": "f9170465d6d5695a"
+  },
+  "assessment.round.retake_util": {
+   "zh-CN": "d884d5828e22ee0d",
+   "en": "ba8477ec40cc4af1"
+  },
+  "assessment.round.rotate": {
+   "zh-CN": "37885d90bce2e660",
+   "en": "52f2b47a355545e7"
+  },
+  "assessment.round.setup": {
+   "zh-CN": "8f7644dafb05c384",
+   "en": "7dd1c9ee42481fe1"
+  },
+  "assessment.round.setup_hit": {
+   "zh-CN": "691fa7dd199b8394",
+   "en": "5e9d90ed633b8aa1"
+  },
+  "assessment.round.setup_hit_plant": {
+   "zh-CN": "3309acd86041515b",
+   "en": "26404b21d9eb32f9"
+  },
+  "assessment.round.support_last": {
+   "zh-CN": "53cf5beddf484726",
+   "en": "9a626898aa1292af"
+  },
+  "assessment.round.support_last_one": {
+   "zh-CN": "73f1781807d9ebff",
+   "en": "736e436961830929"
+  },
+  "assessment.round.support_one": {
+   "zh-CN": "f305420d829d2139",
+   "en": "eee765fc37f76903"
+  },
+  "assessment.round.support_people": {
+   "zh-CN": "f46fda7144a767ef",
+   "en": "a750875cf6aef94a"
+  },
+  "assessment.round.support_span": {
+   "zh-CN": "093626100d9db3a0",
+   "en": "0f68dd76741b0407"
+  },
+  "assessment.round.them_arrival_one": {
+   "zh-CN": "194f9e31637efd40",
+   "en": "2afe64431d2e09d4"
+  },
+  "assessment.round.them_arrivals": {
+   "zh-CN": "8eb3d4b8b9862228",
+   "en": "194dad8d74307bc0"
+  },
+  "assessment.round.them_arrivals_plain": {
+   "zh-CN": "0061a8fa38577b4c",
+   "en": "194dad8d74307bc0"
+  },
+  "assessment.section.bad": {
+   "zh-CN": "29c6bbf03ff785d6",
+   "en": "354950a4f35909ff"
+  },
+  "assessment.section.bad_list": {
+   "zh-CN": "f56d6ad7cd4080a0",
+   "en": "44c020d964fba50f"
+  },
+  "assessment.section.good": {
+   "zh-CN": "03eaee2459966502",
+   "en": "e9146b2c229b6264"
+  },
+  "assessment.section.good_list": {
+   "zh-CN": "b274970cde8cc600",
+   "en": "8853d3b11d95e25a"
+  },
+  "assessment.section.more": {
+   "zh-CN": "61630a017cafe5b8",
+   "en": "73fea678cb9bc49d"
+  },
+  "assessment.section.trend": {
+   "zh-CN": "1f41d76e34350d99",
+   "en": "fa237fd7e6452201"
+  },
+  "assessment.solo_tag": {
+   "zh-CN": "77309acd9450a223",
+   "en": "dcce89abdf56bb8e"
+  },
+  "assessment.source_pair": {
+   "zh-CN": "5ceffc00c5852d32",
+   "en": "5ceffc00c5852d32"
+  },
+  "assessment.thin_line": {
+   "zh-CN": "616fd7b564570ab0",
+   "en": "f87ecfd210f9f23d"
+  },
+  "assessment.unsupported_map": {
+   "zh-CN": "ddafdd46165f7112",
+   "en": "973c59f942399115"
+  },
+  "assessment.verb.hit": {
+   "zh-CN": "c6d764df544b1719",
+   "en": "63d04dee7c50f6fb"
+  },
+  "assessment.verb.rush": {
+   "zh-CN": "c7d1e85e396e4fbe",
+   "en": "2d1fd0086934aca9"
+  },
+  "assessment.why": {
+   "zh-CN": "2e199a7d49c12fd0",
+   "en": "dbdcaa52b3580dbd"
+  },
+  "glossary.anchor.def": {
+   "zh-CN": "d0d9242aa255dd38",
+   "en": "7d80c6bca2457131"
+  },
+  "glossary.anchor.term": {
+   "zh-CN": "cefd8d231207ac96",
+   "en": "cb45ac332b1a73b5"
+  },
+  "glossary.arrive.def": {
+   "zh-CN": "d3f786f1443f1ddb",
+   "en": "88770989392fcad3"
+  },
+  "glossary.arrive.term": {
+   "zh-CN": "d19931a10b616933",
+   "en": "6dc09a300747b82d"
+  },
+  "glossary.clock.def": {
+   "zh-CN": "a472d602851e66df",
+   "en": "4edbf28380ef949a"
+  },
+  "glossary.clock.term": {
+   "zh-CN": "8b6ff498515bcc2f",
+   "en": "336074805fc85398"
+  },
+  "glossary.collapse.def": {
+   "zh-CN": "e85849dc5d02e019",
+   "en": "c69d201d6fc331bd"
+  },
+  "glossary.collapse.term": {
+   "zh-CN": "d1e33bd426651eec",
+   "en": "93bc5d02dc2a24b5"
+  },
+  "glossary.cue.def": {
+   "zh-CN": "63feb7877d671e39",
+   "en": "bd770148cc92cb2a"
+  },
+  "glossary.cue.term": {
+   "zh-CN": "f56c6c82203b33f6",
+   "en": "14da5d70daaa665e"
+  },
+  "glossary.dry.def": {
+   "zh-CN": "5d73c516af34564a",
+   "en": "22b7211db89774ff"
+  },
+  "glossary.dry.term": {
+   "zh-CN": "2a567a302437150b",
+   "en": "b755cb248c3c4a7d"
+  },
+  "glossary.entry.def": {
+   "zh-CN": "0448972b9c01800b",
+   "en": "c275ec1de39d6a35"
+  },
+  "glossary.entry.term": {
+   "zh-CN": "ee3000ed0e477557",
+   "en": "923fe53966c6cd93"
+  },
+  "glossary.first_in.def": {
+   "zh-CN": "08b5414e732e9df2",
+   "en": "64a0a1f2bff91295"
+  },
+  "glossary.first_in.term": {
+   "zh-CN": "001cb784fb8e0091",
+   "en": "826839191d84c0fb"
+  },
+  "glossary.hit.def": {
+   "zh-CN": "17c228ea99f5cf2b",
+   "en": "df40618b1e1f044c"
+  },
+  "glossary.hit.term": {
+   "zh-CN": "5a01aff48172f641",
+   "en": "63d04dee7c50f6fb"
+  },
+  "glossary.lane.def": {
+   "zh-CN": "524e16c6f39dc2b5",
+   "en": "33302ee6fdbeabee"
+  },
+  "glossary.lane.term": {
+   "zh-CN": "27c4d6269e40fc91",
+   "en": "d93244e7b08131ef"
+  },
+  "glossary.opportunity.def": {
+   "zh-CN": "96dc52b039d6d644",
+   "en": "1a60ac2007fca036"
+  },
+  "glossary.opportunity.term": {
+   "zh-CN": "558d9951283ea1e2",
+   "en": "04b447783afe5bfd"
+  },
+  "glossary.plant.def": {
+   "zh-CN": "d11977053aa654df",
+   "en": "0ce2e1b2e44b0914"
+  },
+  "glossary.plant.term": {
+   "zh-CN": "5b7b84b9f065bb91",
+   "en": "96044d9734b60441"
+  },
+  "glossary.recorded.def": {
+   "zh-CN": "1616a639496ebe90",
+   "en": "c37f61de5e7db87f"
+  },
+  "glossary.recorded.term": {
+   "zh-CN": "91330f651899e3c2",
+   "en": "3d96a458120e6886"
+  },
+  "glossary.reference.def": {
+   "zh-CN": "de3c8646812b61ef",
+   "en": "2b5e3a247a0e3dc3"
+  },
+  "glossary.reference.term": {
+   "zh-CN": "e9d383951bf82aff",
+   "en": "9fe39eaf096bd543"
+  },
+  "glossary.retake.def": {
+   "zh-CN": "8ddc9722d4b840f7",
+   "en": "1e40b335b5bba07e"
+  },
+  "glossary.retake.term": {
+   "zh-CN": "709009c9a1981fff",
+   "en": "5d969fc0a1f0aabb"
+  },
+  "glossary.simulation.def": {
+   "zh-CN": "be51373e29778344",
+   "en": "41fbc282e1fcc47f"
+  },
+  "glossary.simulation.term": {
+   "zh-CN": "0b4949e73c846b16",
+   "en": "32e4bc02a7ccf34d"
+  },
+  "glossary.skill.def": {
+   "zh-CN": "18fbcc7fd176f80e",
+   "en": "66d3ecb71e5b9f48"
+  },
+  "glossary.skill.term": {
+   "zh-CN": "99aea2f9131ad6da",
+   "en": "57ffcc28d4b99976"
+  },
+  "glossary.static.def": {
+   "zh-CN": "f95addface722616",
+   "en": "fd2c7891d1621fd0"
+  },
+  "glossary.static.term": {
+   "zh-CN": "65c89582594ccccb",
+   "en": "4f6ebd08efe2a150"
+  },
+  "glossary.trade.def": {
+   "zh-CN": "5c2a2328ddd69821",
+   "en": "2d8bfd78ba9e36ae"
+  },
+  "glossary.trade.term": {
+   "zh-CN": "475f82ae3dd579bb",
+   "en": "276446ba01e3aa38"
+  },
+  "replay.buy.eco": {
+   "zh-CN": "4d5c408a3ed4802b",
+   "en": "b5c4921563cce7d6"
+  },
+  "replay.buy.full": {
+   "zh-CN": "6263e32ea5d9e517",
+   "en": "357c5196914848ef"
+  },
+  "replay.buy.overtime": {
+   "zh-CN": "2a6e2bf929ad2d28",
+   "en": "d998262a26d6842c"
+  },
+  "replay.buy.partial": {
+   "zh-CN": "a78374584a13014d",
+   "en": "2d49493683ed339f"
+  },
+  "replay.buy.pistol": {
+   "zh-CN": "971280cd880d51cf",
+   "en": "05bb4e0d6d897489"
+  },
+  "replay.buy.split": {
+   "zh-CN": "f8296a7cff4ab22d",
+   "en": "d082307a4e28b732"
+  },
+  "replay.card.na_tag": {
+   "zh-CN": "922877ee1da7968f",
+   "en": "025761aaebade314"
+  },
+  "replay.card.na_title": {
+   "zh-CN": "87be7581414cd43e",
+   "en": "8cba51546aa00534"
+  },
+  "replay.card.na_what": {
+   "zh-CN": "15b5a2c75e206d26",
+   "en": "aa346c8d6a299083"
+  },
+  "replay.card.none_left": {
+   "zh-CN": "2c3e5095c9029604",
+   "en": "8dc500bf0d2dca3e"
+  },
+  "replay.card.none_left_noreplay": {
+   "zh-CN": "e310c9417c240b75",
+   "en": "5f5e579016104b38"
+  },
+  "replay.card.none_note": {
+   "zh-CN": "930725daedb28789",
+   "en": "7180c6546d3a0346"
+  },
+  "replay.card.none_title": {
+   "zh-CN": "d3ef16a83ae1160e",
+   "en": "c0c3c3f4213bc180"
+  },
+  "replay.card.none_what": {
+   "zh-CN": "658c3a9ffb80f566",
+   "en": "9f0b595a192dff8c"
+  },
+  "replay.card.text_head_fix": {
+   "zh-CN": "4a786bc5ddb80f5e",
+   "en": "f47f1edc44ed9266"
+  },
+  "replay.card.text_head_what": {
+   "zh-CN": "e3a41b5d0dcd2cef",
+   "en": "807a83a5c4962ea1"
+  },
+  "replay.card.text_head_why": {
+   "zh-CN": "fe7b1f260200eccf",
+   "en": "f1ae86716d2a76a0"
+  },
+  "replay.clock_plus": {
+   "zh-CN": "50e88c4c534ded29",
+   "en": "eab2e39f31aee7c5"
+  },
+  "replay.fix.band_exec": {
+   "zh-CN": "cdf23e9224a47dff",
+   "en": "a27ab5077c1f0645"
+  },
+  "replay.fix.band_flash": {
+   "zh-CN": "0dbfa3b60918ace5",
+   "en": "857337124e2935e9"
+  },
+  "replay.fix.band_generic_chain": {
+   "zh-CN": "558d007d3004b997",
+   "en": "7afc435cf34ac674"
+  },
+  "replay.fix.band_generic_flash": {
+   "zh-CN": "c48fd54431d39a63",
+   "en": "39c973818a7c2b5c"
+  },
+  "replay.fix.band_no_smoker": {
+   "zh-CN": "f716a6a5a026d587",
+   "en": "d7e6d45de8ba1175"
+  },
+  "replay.fix.band_nopos": {
+   "zh-CN": "75475a593e6870bc",
+   "en": "2819f81c13d3126d"
+  },
+  "replay.fix.band_smoke": {
+   "zh-CN": "fa27c080905f7e95",
+   "en": "34c9ca67cb955a52"
+  },
+  "replay.fix.budget": {
+   "zh-CN": "34c979988c3fb2f1",
+   "en": "afe8a0f20aab105f"
+  },
+  "replay.fix.budget_limit": {
+   "zh-CN": "6b46541e730e057b",
+   "en": "4db33547146df1e2"
+  },
+  "replay.fix.could_group_late": {
+   "zh-CN": "3df3a14c0d036bdb",
+   "en": "1229285e9f29eab3"
+  },
+  "replay.fix.could_group_ok": {
+   "zh-CN": "db31a1eeab26dff3",
+   "en": "ffc07b3f1de67404"
+  },
+  "replay.fix.could_group_short": {
+   "zh-CN": "4fee40729000693a",
+   "en": "89366aa4ee668a02"
+  },
+  "replay.fix.death_fix_trade": {
+   "zh-CN": "dcbcd8569c3293fd",
+   "en": "0dc3b9972e269635"
+  },
+  "replay.fix.entry_exec": {
+   "zh-CN": "f2928b1e9a6bd549",
+   "en": "8871d21afc65c33a"
+  },
+  "replay.fix.entry_fix": {
+   "zh-CN": "4fc2226d16485155",
+   "en": "1dc16fc7dfb3efc3"
+  },
+  "replay.fix.entry_stop": {
+   "zh-CN": "c4b341db7f0fa498",
+   "en": "58c86680b776b36b"
+  },
+  "replay.fix.exec_rotate": {
+   "zh-CN": "742fea1e9272e6be",
+   "en": "d23191a46906c1ff"
+  },
+  "replay.fix.flash_star": {
+   "zh-CN": "2d55ca014e62d3d5",
+   "en": "26b0ce2b23ce69f4"
+  },
+  "replay.fix.ghost": {
+   "zh-CN": "7265caa55cd8428f",
+   "en": "4387e083ff13eed1"
+  },
+  "replay.fix.go": {
+   "zh-CN": "2f25d323595453f8",
+   "en": "25b2ae7d92564bd1"
+  },
+  "replay.fix.go_alone": {
+   "zh-CN": "6fe252a8bbfe888f",
+   "en": "c925bbb4ae793f25"
+  },
+  "replay.fix.go_anchor": {
+   "zh-CN": "641019884d9b36e2",
+   "en": "3103f5340a1dcec3"
+  },
+  "replay.fix.go_util": {
+   "zh-CN": "f65efa9541e9311d",
+   "en": "decceaad435c1f2c"
+  },
+  "replay.fix.hold_retake": {
+   "zh-CN": "9885779405be3406",
+   "en": "ac767767374741d8"
+  },
+  "replay.fix.hold_rotate": {
+   "zh-CN": "691967c5f9d73c76",
+   "en": "82e629e755fdb558"
+  },
+  "replay.fix.hold_trade": {
+   "zh-CN": "d10592e0de7c56ff",
+   "en": "56eb5bcb9e6bd44c"
+  },
+  "replay.fix.only_smoke": {
+   "zh-CN": "2ea3cc10ea8b0467",
+   "en": "5948b49be0e4bb4d"
+  },
+  "replay.fix.ring_no_smoker": {
+   "zh-CN": "13d7b371acf97ba8",
+   "en": "877851730b3a0675"
+  },
+  "replay.fix.rotate_stop": {
+   "zh-CN": "755db9d72f87e0bd",
+   "en": "0e053c589852808c"
+  },
+  "replay.fix.sim_from": {
+   "zh-CN": "51ab37f5cd4c8435",
+   "en": "c1a0533b7c791ee6"
+  },
+  "replay.fix.sim_from_example": {
+   "zh-CN": "3c2deacec49da7d7",
+   "en": "9dc066b68878b9dd"
+  },
+  "replay.fix.smoke_hold": {
+   "zh-CN": "dd678b6cf16791ad",
+   "en": "64bafc0c1659d550"
+  },
+  "replay.fix.smoke_ring": {
+   "zh-CN": "3834939ff7dae7ee",
+   "en": "f3c8e1ae9db384a5"
+  },
+  "replay.fix.together": {
+   "zh-CN": "91f101bd9802e866",
+   "en": "06150b78bd2a1a31"
+  },
+  "replay.fix.trade_limit": {
+   "zh-CN": "6141eaffb1429b5d",
+   "en": "0b4c20baa6db7413"
+  },
+  "replay.head.left": {
+   "zh-CN": "17aaee91c0878add",
+   "en": "a1373ea65a99e3ea"
+  },
+  "replay.head.moments": {
+   "zh-CN": "dc3c117f9a86d4ed",
+   "en": "6b342d6d8fae994f"
+  },
+  "replay.head.proof": {
+   "zh-CN": "3712a1033e582c68",
+   "en": "c5199c6c9a689cf3"
+  },
+  "replay.head.right": {
+   "zh-CN": "0838dcc59823278c",
+   "en": "99722d597a59af16"
+  },
+  "replay.head.summary": {
+   "zh-CN": "e3a41b5d0dcd2cef",
+   "en": "807a83a5c4962ea1"
+  },
+  "replay.kind.flash": {
+   "zh-CN": "c687c64eecc48c5d",
+   "en": "851e43bd44a2c3d3"
+  },
+  "replay.kind.molly": {
+   "zh-CN": "d4cfe8c82c9c3045",
+   "en": "f6f7e983afc59354"
+  },
+  "replay.kind.recon": {
+   "zh-CN": "b7585d36c8fc3f36",
+   "en": "6b7d902199e960ef"
+  },
+  "replay.kind.smoke": {
+   "zh-CN": "889aee9b61e6a55b",
+   "en": "04d588cb41b8022d"
+  },
+  "replay.kind.stun": {
+   "zh-CN": "4f51d0285e88c4c9",
+   "en": "dcc94fafcf26fe73"
+  },
+  "replay.kind.trap": {
+   "zh-CN": "e70e9164a9d20416",
+   "en": "11ba65852271cd24"
+  },
+  "replay.kind.wall": {
+   "zh-CN": "ef5661b69307b5ec",
+   "en": "4d8aaa64f68587b1"
+  },
+  "replay.list.and": {
+   "zh-CN": "3d7114281f5b59d9",
+   "en": "e3ee915a8e8c7aa0"
+  },
+  "replay.list.sep": {
+   "zh-CN": "c4a40ea8fe356274",
+   "en": "0a07f659461970d8"
+  },
+  "replay.moment.anchor_death": {
+   "zh-CN": "667194e18a5405a3",
+   "en": "8c1b6dbd8c94d19f"
+  },
+  "replay.moment.arrival": {
+   "zh-CN": "265084a50e367af4",
+   "en": "764bf0edefdaa2c8"
+  },
+  "replay.moment.arrival_died_nosecond": {
+   "zh-CN": "8b5231d0de7432d0",
+   "en": "976e58ce77f826f5"
+  },
+  "replay.moment.arrival_died_second": {
+   "zh-CN": "f777806621a3e637",
+   "en": "d8194c6c4f78c5e2"
+  },
+  "replay.moment.arrival_n": {
+   "zh-CN": "6bf6fe1748a8fe8b",
+   "en": "e4e832e1b05cb98e"
+  },
+  "replay.moment.arrival_util_none": {
+   "zh-CN": "df1048adaf52d9c2",
+   "en": "a7d5d1e47957a5f4"
+  },
+  "replay.moment.arrival_util_unknown": {
+   "zh-CN": "3d8dc42b2d10bf1f",
+   "en": "acf3f5fc6d21b9b2"
+  },
+  "replay.moment.arrival_util_yes": {
+   "zh-CN": "5d578a447f9b0288",
+   "en": "cb52bfba9db73275"
+  },
+  "replay.moment.clutch_them": {
+   "zh-CN": "fd19fe9bc4ff9cf7",
+   "en": "673432c3538d3422"
+  },
+  "replay.moment.clutch_us": {
+   "zh-CN": "6a2df429231d06dc",
+   "en": "9ca7a6da15ce6f65"
+  },
+  "replay.moment.death": {
+   "zh-CN": "cb5fe60718b15c2d",
+   "en": "d7477f625638b825"
+  },
+  "replay.moment.death_trade": {
+   "zh-CN": "36ccaddb57120b24",
+   "en": "1c2d6bbe771a32cd"
+  },
+  "replay.moment.death_trade_noplace": {
+   "zh-CN": "cb5fe60718b15c2d",
+   "en": "d7477f625638b825"
+  },
+  "replay.moment.end_defuse_them": {
+   "zh-CN": "674973bd2880a16b",
+   "en": "98774b9882dad041"
+  },
+  "replay.moment.end_defuse_us": {
+   "zh-CN": "ef2ddba68b947a99",
+   "en": "5a3ff78d618183f9"
+  },
+  "replay.moment.end_explode_lost": {
+   "zh-CN": "8f8a9532c81777d6",
+   "en": "4460874d63054833"
+  },
+  "replay.moment.end_explode_won": {
+   "zh-CN": "b8bfca9a208bfe74",
+   "en": "cf284311f32f5f9a"
+  },
+  "replay.moment.end_lost": {
+   "zh-CN": "9343c29e47911ff4",
+   "en": "845df391a0cf5039"
+  },
+  "replay.moment.end_won": {
+   "zh-CN": "c3d03460f89fd427",
+   "en": "783a3e3b38944a28"
+  },
+  "replay.moment.entry_died": {
+   "zh-CN": "84a8964bffbbdeda",
+   "en": "ebffbb44a584b349"
+  },
+  "replay.moment.entry_died_traded": {
+   "zh-CN": "a85e17db0da505f9",
+   "en": "9b0cc7d91c2bdb5c"
+  },
+  "replay.moment.entry_dry": {
+   "zh-CN": "d613ac4d846863c3",
+   "en": "a8e3ee3341a129f8"
+  },
+  "replay.moment.entry_kill_after": {
+   "zh-CN": "15a675e4726bd10b",
+   "en": "da3c1835111820cd"
+  },
+  "replay.moment.entry_kill_at": {
+   "zh-CN": "052814bcd7e4cf1a",
+   "en": "449dfe8c1a16169d"
+  },
+  "replay.moment.entry_kill_before": {
+   "zh-CN": "b7ed03a77980f1de",
+   "en": "2d357f82264c6272"
+  },
+  "replay.moment.entry_merged_them": {
+   "zh-CN": "ed618e706f6ab5e0",
+   "en": "3cc650122b006a7f"
+  },
+  "replay.moment.entry_merged_us": {
+   "zh-CN": "fdf35d196535e6c5",
+   "en": "fbf9f83f11bb45b9"
+  },
+  "replay.moment.entry_them": {
+   "zh-CN": "86e8b3d68b761187",
+   "en": "e071f57632d20cf3"
+  },
+  "replay.moment.entry_us": {
+   "zh-CN": "c94252cb1e25eed4",
+   "en": "962935d33955935e"
+  },
+  "replay.moment.exec_kinds_none": {
+   "zh-CN": "67f52fa1e358e86d",
+   "en": "2f61c0c8b9f5e05c"
+  },
+  "replay.moment.exec_kinds_them": {
+   "zh-CN": "45531cb77bfadcb0",
+   "en": "e5d25aae9e1a2d0c"
+  },
+  "replay.moment.exec_kinds_us": {
+   "zh-CN": "8197009f2a227a70",
+   "en": "e2cc72936bf98a86"
+  },
+  "replay.moment.exec_them": {
+   "zh-CN": "871d19a9efc92b99",
+   "en": "cd82e7639b15ca34"
+  },
+  "replay.moment.exec_us": {
+   "zh-CN": "a587b29b03049476",
+   "en": "ed2208646b848737"
+  },
+  "replay.moment.first_blood_them": {
+   "zh-CN": "ddf736f33647d8ac",
+   "en": "4d81debb0cad0b91"
+  },
+  "replay.moment.first_blood_them_noplace": {
+   "zh-CN": "76ce7c74481aa092",
+   "en": "d6a207773e7ec599"
+  },
+  "replay.moment.first_blood_us": {
+   "zh-CN": "1275759550ce68b5",
+   "en": "71a81e60c5080976"
+  },
+  "replay.moment.first_blood_us_noplace": {
+   "zh-CN": "58922ac4a3443d91",
+   "en": "668ef37cc5fd9172"
+  },
+  "replay.moment.kill_exec_after": {
+   "zh-CN": "18176a1fd6b44443",
+   "en": "fe9470b7a6683e0f"
+  },
+  "replay.moment.kill_exec_at": {
+   "zh-CN": "ff020f8e5d3c37db",
+   "en": "2cdf3139c7872895"
+  },
+  "replay.moment.kill_exec_before": {
+   "zh-CN": "fd0f5ab00499cfee",
+   "en": "255f3643d535ef09"
+  },
+  "replay.moment.kill_exec_entrant_after": {
+   "zh-CN": "bb617a247cc6183d",
+   "en": "6ea5486f1dd7a5fd"
+  },
+  "replay.moment.kill_exec_entrant_at": {
+   "zh-CN": "85f3bc53ae1fa03b",
+   "en": "4e2628c8afee85eb"
+  },
+  "replay.moment.kill_exec_entrant_before": {
+   "zh-CN": "30ddb6d0b4bcf29b",
+   "en": "7309e9d59da1bfe7"
+  },
+  "replay.moment.left_early": {
+   "zh-CN": "f9fca210406fa4a9",
+   "en": "4093bcb614da661a"
+  },
+  "replay.moment.left_seen": {
+   "zh-CN": "ccfa874c45c8e9c9",
+   "en": "18e8e088a0740508"
+  },
+  "replay.moment.left_util_no": {
+   "zh-CN": "568316c9eb47b366",
+   "en": "ab38c0b1b0dc39e1"
+  },
+  "replay.moment.left_util_yes": {
+   "zh-CN": "c20aad8c9163cdb0",
+   "en": "f2ddb5dc88722920"
+  },
+  "replay.moment.mate": {
+   "zh-CN": "07ad5914c964cefe",
+   "en": "a5efa082a24c153a"
+  },
+  "replay.moment.plant_them": {
+   "zh-CN": "1f2826cbda5c0a43",
+   "en": "cecbc2d07b2cc96a"
+  },
+  "replay.moment.plant_us": {
+   "zh-CN": "d35a00c38e6042f4",
+   "en": "559ad9437a94cc2c"
+  },
+  "replay.moment.setup15": {
+   "zh-CN": "2bc5fdac65d719ce",
+   "en": "c423c9ae07c8f938"
+  },
+  "replay.moment.trade_kill": {
+   "zh-CN": "cb26435aee1810f1",
+   "en": "c040b4e3c7b03fb9"
+  },
+  "replay.moment.untraded": {
+   "zh-CN": "328623553d68ab8c",
+   "en": "7061a9374a8cb0e1"
+  },
+  "replay.moment.untraded3": {
+   "zh-CN": "d22b6d0f238ca419",
+   "en": "5898abebaf428e86"
+  },
+  "replay.moment.untraded_noplace": {
+   "zh-CN": "de8753085602c89f",
+   "en": "9501c0eb56bd6b6b"
+  },
+  "replay.moment.untraded_tail": {
+   "zh-CN": "695a753ba5893c5a",
+   "en": "3038a0353845afbf"
+  },
+  "replay.moment.untraded_tail_mate": {
+   "zh-CN": "2b9482d6d34c1cec",
+   "en": "d339101648bdd27f"
+  },
+  "replay.moment.util_after": {
+   "zh-CN": "de69e69b4ac09f02",
+   "en": "367e795333b043a0"
+  },
+  "replay.moment.util_at": {
+   "zh-CN": "aded0f8972b53c70",
+   "en": "9bb0dc71a72c3605"
+  },
+  "replay.moment.util_before": {
+   "zh-CN": "d60c692c552e4dc0",
+   "en": "e28f6752eaa4330f"
+  },
+  "replay.overlay.ghost": {
+   "zh-CN": "f4ebf5ea0a82d286",
+   "en": "a77ede37f7624e4e"
+  },
+  "replay.overlay.ghost_cue": {
+   "zh-CN": "fd39a403b263ea39",
+   "en": "9400bd4e690f2d0e"
+  },
+  "replay.overlay.hold_exec": {
+   "zh-CN": "82f2cca83f7f069c",
+   "en": "9ca769f9aee7de7e"
+  },
+  "replay.overlay.hold_exec_no_smoker": {
+   "zh-CN": "28572911b61972bf",
+   "en": "1f1de5251182ca8d"
+  },
+  "replay.overlay.hold_rotate": {
+   "zh-CN": "fa6d857220e86fb5",
+   "en": "651ccafe03a7b78e"
+  },
+  "replay.overlay.ring": {
+   "zh-CN": "1a16c2e6088c873a",
+   "en": "6d62bcb888e608c3"
+  },
+  "replay.overlay.star": {
+   "zh-CN": "b952c322b62960ed",
+   "en": "ba2094b675f2f7af"
+  },
+  "replay.pane.chain_fix": {
+   "zh-CN": "e5f798e781802231",
+   "en": "f41cea2ab7cce363"
+  },
+  "replay.pane.chain_what": {
+   "zh-CN": "99fbec764647f4ed",
+   "en": "e2f7a01a4825bcf3"
+  },
+  "replay.pane.chain_what_unknown": {
+   "zh-CN": "0b8c215475cd65fa",
+   "en": "f676457f75656ca8"
+  },
+  "replay.pane.def_rotate_on_signals.fix": {
+   "zh-CN": "0304edd6aa28ae85",
+   "en": "add9debb48be1303"
+  },
+  "replay.pane.def_rotate_on_signals.what": {
+   "zh-CN": "5e07c36fe6619667",
+   "en": "4479ea6a8892f35a"
+  },
+  "replay.pane.def_setup_cover.fix": {
+   "zh-CN": "b17a18cc9a037e05",
+   "en": "2850385fcdce2993"
+  },
+  "replay.pane.def_setup_cover.what": {
+   "zh-CN": "1c0c3f443e3c17a0",
+   "en": "25c8e27a2aedc31f"
+  },
+  "replay.pane.econ_buy_together.fix": {
+   "zh-CN": "fbabecbe5a8a6770",
+   "en": "b65756e36ffcb2b3"
+  },
+  "replay.pane.econ_buy_together.what": {
+   "zh-CN": "134a87761f273127",
+   "en": "082364635566be2a"
+  },
+  "replay.pane.entry_flash_timing.fix": {
+   "zh-CN": "fd09c8af34d637db",
+   "en": "64bfb3fdd359dba3"
+  },
+  "replay.pane.entry_flash_timing.what": {
+   "zh-CN": "ec7ffa6da141e20d",
+   "en": "7a9278dff212b15c"
+  },
+  "replay.pane.entry_not_dry.fix": {
+   "zh-CN": "be87809b24c9c3d9",
+   "en": "d79e3d88c9fdd478"
+  },
+  "replay.pane.entry_not_dry.what": {
+   "zh-CN": "07467b4f19157baf",
+   "en": "6ee9151619c06d27"
+  },
+  "replay.pane.entry_trade_spacing.fix": {
+   "zh-CN": "0132e51adefac67f",
+   "en": "d86a298a4f872ec4"
+  },
+  "replay.pane.entry_trade_spacing.what": {
+   "zh-CN": "8c5b665dc1181d2c",
+   "en": "2fbbb7e237cca842"
+  },
+  "replay.pane.exec_smoke_and_flash.fix": {
+   "zh-CN": "4ddae33ded8fac3c",
+   "en": "255847209e418594"
+  },
+  "replay.pane.exec_smoke_and_flash.fix_no_smoker": {
+   "zh-CN": "f1607dd20f495ad3",
+   "en": "474763362485e70b"
+  },
+  "replay.pane.exec_smoke_and_flash.what": {
+   "zh-CN": "b1b90305b28ebd4a",
+   "en": "771a5d03009ac831"
+  },
+  "replay.pane.postplant_keep_util.fix": {
+   "zh-CN": "6b37aadae2a7db80",
+   "en": "bf1aa83d15ddddda"
+  },
+  "replay.pane.postplant_keep_util.what": {
+   "zh-CN": "c17ed364479dcd06",
+   "en": "784101554ebbfaa1"
+  },
+  "replay.pane.retake_fix": {
+   "zh-CN": "908f049be8ac07a3",
+   "en": "9c1253199b9d5ad8"
+  },
+  "replay.pane.retake_fix_util": {
+   "zh-CN": "3736d7c6f3e8cfe6",
+   "en": "2c846633f9ea9ea8"
+  },
+  "replay.pane.retake_fix_util_only": {
+   "zh-CN": "fa4bd66b2dc7fb2c",
+   "en": "98ad76abc2febc80"
+  },
+  "replay.pane.retake_last": {
+   "zh-CN": "eaa6af35158a3558",
+   "en": "e239cf9f140468e8"
+  },
+  "replay.pane.retake_last_fix_none": {
+   "zh-CN": "b90228391adf5436",
+   "en": "50788d7e505ee27d"
+  },
+  "replay.pane.retake_last_who": {
+   "zh-CN": "0e287aa4baa0480d",
+   "en": "d4a98d1ab784d25e"
+  },
+  "replay.pane.retake_lone": {
+   "zh-CN": "2c1b69afa6ce319b",
+   "en": "42d3ee08c7b9a329"
+  },
+  "replay.pane.retake_no_util": {
+   "zh-CN": "2c1f861ba6d621bc",
+   "en": "7f86e91733c5c9a6"
+  },
+  "replay.pane.retake_one": {
+   "zh-CN": "b81449f0d8dbd3a9",
+   "en": "f2162c5939aaf7d6"
+  },
+  "replay.pane.retake_one_fix": {
+   "zh-CN": "99ebbff441ead04b",
+   "en": "415c012f06ec210e"
+  },
+  "replay.pane.retake_one_who": {
+   "zh-CN": "1b62024dde5fa0ac",
+   "en": "f2b5c7261f3bc243"
+  },
+  "replay.pane.retake_seq": {
+   "zh-CN": "306c8d7d7289207c",
+   "en": "883ac2fbb43c001b"
+  },
+  "replay.pane.rotate_what": {
+   "zh-CN": "b04d4aacf6b1dadf",
+   "en": "0b4d3ce416d9f194"
+  },
+  "replay.pane.star_note": {
+   "zh-CN": "fd6bdfe21696503a",
+   "en": "86e3256d084c75c1"
+  },
+  "replay.proof.band.element": {
+   "zh-CN": "9af291a643f81f0f",
+   "en": "5b389e0029c2537d"
+  },
+  "replay.proof.band.real": {
+   "zh-CN": "1a42a33817fb4998",
+   "en": "83c612b18446decf"
+  },
+  "replay.proof.band.unknown": {
+   "zh-CN": "eca8538f9dcb4eee",
+   "en": "a377729ec48841ac"
+  },
+  "replay.proof.end.element": {
+   "zh-CN": "1ec5aad2b22c02ad",
+   "en": "014eb14f54cb86cc"
+  },
+  "replay.proof.end.real": {
+   "zh-CN": "3b6bdf6fbb275b43",
+   "en": "427f7d61052f81bc"
+  },
+  "replay.proof.end.unknown": {
+   "zh-CN": "30d6985020ae5d7b",
+   "en": "ba834d4b3622f90f"
+  },
+  "replay.proof.enemy.element": {
+   "zh-CN": "e180f3fad3e83386",
+   "en": "7b2393edd42ca17d"
+  },
+  "replay.proof.enemy.real": {
+   "zh-CN": "a5843d475a6a5154",
+   "en": "4cdd0e369ce6ffc4"
+  },
+  "replay.proof.enemy.unknown": {
+   "zh-CN": "83085b4758d128cf",
+   "en": "e31fee8905ea7fe0"
+  },
+  "replay.proof.enemy_kill.element": {
+   "zh-CN": "932e22d812fca6b9",
+   "en": "d52b5e020bd13b56"
+  },
+  "replay.proof.enemy_kill.real": {
+   "zh-CN": "73cedb4cc2aa977b",
+   "en": "1f6e6a9ce9d22658"
+  },
+  "replay.proof.enemy_kill.unknown": {
+   "zh-CN": "47ab692a836cf1a2",
+   "en": "e31fee8905ea7fe0"
+  },
+  "replay.proof.enemy_snap.element": {
+   "zh-CN": "e9b1fba28c335401",
+   "en": "12aca2ee3c59e6cd"
+  },
+  "replay.proof.enemy_snap.real": {
+   "zh-CN": "823b141b47cd4fbc",
+   "en": "903de4d997262ee6"
+  },
+  "replay.proof.enemy_snap.unknown": {
+   "zh-CN": "83085b4758d128cf",
+   "en": "e31fee8905ea7fe0"
+  },
+  "replay.proof.ghost.element": {
+   "zh-CN": "7a933cce2250e65e",
+   "en": "ec18b681cd82e4e0"
+  },
+  "replay.proof.ghost.real": {
+   "zh-CN": "35ba106512c554ce",
+   "en": "0af7272d17256899"
+  },
+  "replay.proof.ghost.unknown": {
+   "zh-CN": "507e46bf9c3aacdf",
+   "en": "7ef458e51f2fdff2"
+  },
+  "replay.proof.go_exec.element": {
+   "zh-CN": "29698441ed28c744",
+   "en": "babe9dda85036fe4"
+  },
+  "replay.proof.go_exec.real": {
+   "zh-CN": "a8218fc07e36fbce",
+   "en": "ef9387f60ba74d6d"
+  },
+  "replay.proof.go_exec.unknown": {
+   "zh-CN": "68ff92353b4cee39",
+   "en": "898e5f75dc7cff20"
+  },
+  "replay.proof.go_exec_no_smoker.element": {
+   "zh-CN": "29698441ed28c744",
+   "en": "babe9dda85036fe4"
+  },
+  "replay.proof.go_exec_no_smoker.real": {
+   "zh-CN": "11933cc3a9d4fc42",
+   "en": "88f9cc718921009e"
+  },
+  "replay.proof.go_exec_no_smoker.unknown": {
+   "zh-CN": "68ff92353b4cee39",
+   "en": "898e5f75dc7cff20"
+  },
+  "replay.proof.go_retake.element": {
+   "zh-CN": "29698441ed28c744",
+   "en": "babe9dda85036fe4"
+  },
+  "replay.proof.go_retake.real": {
+   "zh-CN": "293bc7c3e78f8d88",
+   "en": "1afe8c8f01ee14f3"
+  },
+  "replay.proof.go_retake.unknown": {
+   "zh-CN": "68ff92353b4cee39",
+   "en": "898e5f75dc7cff20"
+  },
+  "replay.proof.head_element": {
+   "zh-CN": "a1c1675f5df836a8",
+   "en": "4e5b548d6d61f000"
+  },
+  "replay.proof.head_real": {
+   "zh-CN": "718dc8594f5b9ce3",
+   "en": "03573a3e55bd44ed"
+  },
+  "replay.proof.head_unknown": {
+   "zh-CN": "908d3e9085afce8d",
+   "en": "b686a3d7af4ae2c2"
+  },
+  "replay.proof.hold.element": {
+   "zh-CN": "dee2dccd7185414b",
+   "en": "1bd94b7bfc028d77"
+  },
+  "replay.proof.hold.real": {
+   "zh-CN": "a19a3bd7fa4fbd3e",
+   "en": "29b646ce4e9bb3ee"
+  },
+  "replay.proof.hold.unknown": {
+   "zh-CN": "8ec0cc709fc1d010",
+   "en": "4ea2606cc0933ae1"
+  },
+  "replay.proof.ref_plant.element": {
+   "zh-CN": "1a1f04119b629e4b",
+   "en": "856ca4d307a83917"
+  },
+  "replay.proof.ref_plant.real": {
+   "zh-CN": "d854b0ad4060accd",
+   "en": "53c08179ce638bf3"
+  },
+  "replay.proof.ref_plant.unknown": {
+   "zh-CN": "6a3d256279f50291",
+   "en": "77197d858858521d"
+  },
+  "replay.proof.ring.element": {
+   "zh-CN": "ed1858fadb07e846",
+   "en": "78940b2856e7307a"
+  },
+  "replay.proof.ring.real": {
+   "zh-CN": "5dca8e02d59ccbce",
+   "en": "c1f71c381b81d06a"
+  },
+  "replay.proof.ring.unknown": {
+   "zh-CN": "48649458f250ed2c",
+   "en": "5e1d845e0f37f23d"
+  },
+  "replay.proof.ring_no_smoker.element": {
+   "zh-CN": "ed1858fadb07e846",
+   "en": "78940b2856e7307a"
+  },
+  "replay.proof.ring_no_smoker.real": {
+   "zh-CN": "5dca8e02d59ccbce",
+   "en": "c1f71c381b81d06a"
+  },
+  "replay.proof.ring_no_smoker.unknown": {
+   "zh-CN": "b5417e2d9ffac086",
+   "en": "61fc12704dd70383"
+  },
+  "replay.proof.route.element": {
+   "zh-CN": "26a3cf4a92ba5984",
+   "en": "51570869e912b838"
+  },
+  "replay.proof.route.real": {
+   "zh-CN": "4759aa4ad2bff6f3",
+   "en": "bdddecadabc12deb"
+  },
+  "replay.proof.route.unknown": {
+   "zh-CN": "8915788c1ebe1fa9",
+   "en": "33f21c319d56d123"
+  },
+  "replay.proof.same.element": {
+   "zh-CN": "1829971b3da06056",
+   "en": "e5987318541f1992"
+  },
+  "replay.proof.same.real": {
+   "zh-CN": "0a2d66fdec2f825e",
+   "en": "cb8dc4622488612e"
+  },
+  "replay.proof.same.unknown": {
+   "zh-CN": "3079b34118dd8612",
+   "en": "4256df43896a0711"
+  },
+  "replay.proof.star.element": {
+   "zh-CN": "2623156dcd71bf2d",
+   "en": "e357d396871d1012"
+  },
+  "replay.proof.star.real": {
+   "zh-CN": "caf48b7c9894e317",
+   "en": "a7721800b37bd173"
+  },
+  "replay.proof.star.unknown": {
+   "zh-CN": "f0ea2239cc92e3b4",
+   "en": "827d429b76415ec5"
+  },
+  "replay.proof.stay.element": {
+   "zh-CN": "19086deaa1744970",
+   "en": "e541d9a7fe898bd6"
+  },
+  "replay.proof.stay.real": {
+   "zh-CN": "a6a1a399adcf23c6",
+   "en": "5d1ce2dff530ed2d"
+  },
+  "replay.proof.stay.unknown": {
+   "zh-CN": "4eef749188a3c5ad",
+   "en": "54dd03ee1207af19"
+  },
+  "replay.proof.stay_trade.element": {
+   "zh-CN": "19086deaa1744970",
+   "en": "e541d9a7fe898bd6"
+  },
+  "replay.proof.stay_trade.real": {
+   "zh-CN": "0fa75ef2ffda7475",
+   "en": "bda19d609f109223"
+  },
+  "replay.proof.stay_trade.unknown": {
+   "zh-CN": "507e46bf9c3aacdf",
+   "en": "4de1b3b868ddd835"
+  },
+  "replay.read.broken_row": {
+   "zh-CN": "e6a7fca378f0fcb4",
+   "en": "f6aa990d6136c4ec"
+  },
+  "replay.read.duplicate_agent": {
+   "zh-CN": "7e1d7acce2e0ac7c",
+   "en": "d865e68e9df5b142"
+  },
+  "replay.read.missing": {
+   "zh-CN": "73db2e0e0cd864f1",
+   "en": "447bd3acce4e56b3"
+  },
+  "replay.read.no_round": {
+   "zh-CN": "21188d50da8d0d7d",
+   "en": "90c65ebf51770b17"
+  },
+  "replay.read.old": {
+   "zh-CN": "99302ad818c605d9",
+   "en": "9d3f01bfbb20f935"
+  },
+  "replay.read.unsupported": {
+   "zh-CN": "f17448ec89a21721",
+   "en": "ab20572059208cdd"
+  },
+  "replay.reason.anchor_rejected": {
+   "zh-CN": "7e47da2c70ad2ffa",
+   "en": "5d8ef7eb2088b9a2"
+  },
+  "replay.reason.check_failed": {
+   "zh-CN": "23bd316896f36139",
+   "en": "0e5a2b362e876f13"
+  },
+  "replay.reason.hold_before_window": {
+   "zh-CN": "1e3676f3beae7ed0",
+   "en": "faecc430f4323331"
+  },
+  "replay.reason.no_correction": {
+   "zh-CN": "03678fdb10ddb48a",
+   "en": "26a327c6e29bc3c7"
+  },
+  "replay.reason.no_correction_late": {
+   "zh-CN": "b85a9c6ce5a2bd0a",
+   "en": "00fddd6840cc17e6"
+  },
+  "replay.reason.no_correction_nosample": {
+   "zh-CN": "34979292676694fc",
+   "en": "deb04b8ab604fef6"
+  },
+  "replay.reason.no_correction_short": {
+   "zh-CN": "ec5d6b4ecfc8c800",
+   "en": "82643144921db2a9"
+  },
+  "replay.reason.no_time_change": {
+   "zh-CN": "3f0e7fa7a859ea04",
+   "en": "c1051017c210df54"
+  },
+  "replay.reason.no_util_change": {
+   "zh-CN": "389d79727594c379",
+   "en": "017d0674ce11cde8"
+  },
+  "replay.reason.not_on_track": {
+   "zh-CN": "0ce14c66168224d6",
+   "en": "eb5d979bf80bb2e0"
+  },
+  "replay.reason.scene_dropped": {
+   "zh-CN": "ae0b44f1f77df888",
+   "en": "e8d1f3f9c92a52ec"
+  },
+  "replay.reason.script_invalid": {
+   "zh-CN": "ee67402b130e98e7",
+   "en": "59cb5f4442c9f27c"
+  },
+  "replay.reason.track_gap": {
+   "zh-CN": "ec886ce17a0409e0",
+   "en": "21594d57a82d926e"
+  },
+  "replay.result.defuse": {
+   "zh-CN": "3f7aee219ca0e151",
+   "en": "9f3eb155b99007d4"
+  },
+  "replay.result.detonate": {
+   "zh-CN": "40df6d36be0f4db7",
+   "en": "c4afa2757eec5f40"
+  },
+  "replay.result.elim_lost": {
+   "zh-CN": "441b0fcfddccff67",
+   "en": "90004755dbd3d4fa"
+  },
+  "replay.result.elim_won": {
+   "zh-CN": "4ace364b2f0dbf32",
+   "en": "1aad6a97ec907389"
+  },
+  "replay.result.time": {
+   "zh-CN": "a9c6c90f7e131e8d",
+   "en": "de55ce2bad8f2f5e"
+  },
+  "replay.state.corner_done": {
+   "zh-CN": "ff9a80e8f35b9263",
+   "en": "3ec6e2427931acd5"
+  },
+  "replay.state.corner_running": {
+   "zh-CN": "0c7fa6fa2fef9a56",
+   "en": "aceff424f6d0d420"
+  },
+  "replay.state.corner_same": {
+   "zh-CN": "07cb0082e5c86893",
+   "en": "8778c790358f3265"
+  },
+  "replay.state.cue_ghost_label": {
+   "zh-CN": "4cddf776ef1da142",
+   "en": "e6270d05dadeec7b"
+  },
+  "replay.state.cue_timing_label": {
+   "zh-CN": "06ceb850b4490927",
+   "en": "4c0229f9e2e57545"
+  },
+  "replay.state.cue_timing_star_label": {
+   "zh-CN": "4abfb350428bc04d",
+   "en": "3d2e3dc08e0a6e0a"
+  },
+  "replay.state.cue_word_ghost": {
+   "zh-CN": "f4ebf5ea0a82d286",
+   "en": "9a1526c43b488321"
+  },
+  "replay.state.cue_word_star": {
+   "zh-CN": "2623156dcd71bf2d",
+   "en": "525eca1d5089dbdc"
+  },
+  "replay.state.cue_word_window": {
+   "zh-CN": "9af291a643f81f0f",
+   "en": "fa9ea5f929a32fd1"
+  },
+  "replay.state.more_open": {
+   "zh-CN": "6974534c0e21342a",
+   "en": "9653fbe2c44341c5"
+  },
+  "replay.state.more_title": {
+   "zh-CN": "0796bb299beeb99f",
+   "en": "095e5c661131a85d"
+  },
+  "replay.state.sim_label": {
+   "zh-CN": "aa6b419381e89f95",
+   "en": "496a37da64dd7009"
+  },
+  "replay.state.sim_note": {
+   "zh-CN": "e8febd68e19ca04c",
+   "en": "7cf91986b8e4a3cf"
+  },
+  "replay.state.sim_note_kill": {
+   "zh-CN": "fa987f0b7f4a5577",
+   "en": "dbfff4b84f4d627e"
+  },
+  "replay.state.text_label": {
+   "zh-CN": "e70ff05fa8bfb272",
+   "en": "e839160e88a31201"
+  },
+  "replay.static.e_actual_kinds": {
+   "zh-CN": "067629fce796e288",
+   "en": "6cea50643e3e68de"
+  },
+  "replay.static.e_actual_none": {
+   "zh-CN": "b5ccb1d07c257952",
+   "en": "3b630a26c28860db"
+  },
+  "replay.static.e_died": {
+   "zh-CN": "d9166a5a20c51938",
+   "en": "c0af4b50a1b7a6c2"
+  },
+  "replay.static.e_fix_flash": {
+   "zh-CN": "c03e528bf0dc446f",
+   "en": "82c1279ed9999114"
+  },
+  "replay.static.e_fix_no_smoke": {
+   "zh-CN": "d8290f9ef1e1b65a",
+   "en": "31191a27fcf9783b"
+  },
+  "replay.static.e_fix_no_smoke_ring": {
+   "zh-CN": "69135d25a94c1090",
+   "en": "25a549dfe438784b"
+  },
+  "replay.static.e_fix_smoke_plain": {
+   "zh-CN": "8060650f6f1a9129",
+   "en": "f861035ae4008866"
+  },
+  "replay.static.e_fix_smoke_ring": {
+   "zh-CN": "4e5edac2d15d9886",
+   "en": "66be3ac92af8c78e"
+  },
+  "replay.static.e_l_dead": {
+   "zh-CN": "ad5216dd40e519fc",
+   "en": "c6a31572d8b7985a"
+  },
+  "replay.static.e_l_entrant": {
+   "zh-CN": "846c06aa39ce4757",
+   "en": "4768a73db49390f7"
+  },
+  "replay.static.e_l_killer": {
+   "zh-CN": "448cdbd88b72bc2d",
+   "en": "d5317aad091ea446"
+  },
+  "replay.static.e_l_ring": {
+   "zh-CN": "5608170b1573168d",
+   "en": "c58290018884381d"
+  },
+  "replay.static.e_l_star": {
+   "zh-CN": "b952c322b62960ed",
+   "en": "ba2094b675f2f7af"
+  },
+  "replay.static.e_lim_ring": {
+   "zh-CN": "1d5eecf2ddbd982c",
+   "en": "59dc87fd48c8967e"
+  },
+  "replay.static.e_lim_ring_no_smoke": {
+   "zh-CN": "9e105dd2812c3215",
+   "en": "750b878d7ca1585e"
+  },
+  "replay.static.e_lim_timing": {
+   "zh-CN": "f331775043bd68c3",
+   "en": "f983b79ef2eebade"
+  },
+  "replay.static.e_mode": {
+   "zh-CN": "123ab90fa481ef1f",
+   "en": "30e79ef51a0c491c"
+  },
+  "replay.static.e_mode_band": {
+   "zh-CN": "2d714b4025afdb6f",
+   "en": "22c2d4814f5fb220"
+  },
+  "replay.static.e_mode_ring": {
+   "zh-CN": "0480711211fdc356",
+   "en": "09fc17cc418d7c09"
+  },
+  "replay.static.e_mode_ring_no_smoke": {
+   "zh-CN": "a32c9b6cfd2a8fc2",
+   "en": "f612375120935cd5"
+  },
+  "replay.static.e_mode_star": {
+   "zh-CN": "b952c322b62960ed",
+   "en": "4e48143d831f2cdb"
+  },
+  "replay.static.e_t_band": {
+   "zh-CN": "315f71aea7ac3b1c",
+   "en": "3178fed29ea9e84d"
+  },
+  "replay.static.e_t_band_no_smoke": {
+   "zh-CN": "f1b2c80f012f4830",
+   "en": "f0365295cafb6df6"
+  },
+  "replay.static.e_t_entry": {
+   "zh-CN": "ee3000ed0e477557",
+   "en": "2649e082d9a2ba37"
+  },
+  "replay.static.legend_dead": {
+   "zh-CN": "b031a23374f47434",
+   "en": "90f16c1dea8ad2d4"
+  },
+  "replay.static.legend_fix": {
+   "zh-CN": "d341050fd5050fe7",
+   "en": "73213cb23ff1c8a0"
+  },
+  "replay.static.legend_star": {
+   "zh-CN": "08e4bb8ea44ef68b",
+   "en": "b068b447c117f5c9"
+  },
+  "replay.static.legend_them": {
+   "zh-CN": "ddfdac569e373b59",
+   "en": "7c59e39a8ee3819a"
+  },
+  "replay.static.legend_trail": {
+   "zh-CN": "a4ec2a77d56a6edd",
+   "en": "ff38f12074c3aa33"
+  },
+  "replay.static.legend_us": {
+   "zh-CN": "603534490d718c39",
+   "en": "d07eb35432c9270a"
+  },
+  "replay.static.legend_util": {
+   "zh-CN": "71815c79850e1619",
+   "en": "97da9bd89f78b0e5"
+  },
+  "replay.static.mode_actual": {
+   "zh-CN": "47787b806722f75e",
+   "en": "f0ea76e1153e58fb"
+  },
+  "replay.static.p_actual": {
+   "zh-CN": "b10e1753c970d1e2",
+   "en": "e75b047c987d959e"
+  },
+  "replay.static.p_budget": {
+   "zh-CN": "329a8c41715e0e33",
+   "en": "b6263b97409931b7"
+  },
+  "replay.static.p_fix": {
+   "zh-CN": "612c5e1eeb487575",
+   "en": "632400b94b1598b2"
+  },
+  "replay.static.p_limit": {
+   "zh-CN": "4583000cb5e1f5bb",
+   "en": "5ffe387e15507d57"
+  },
+  "replay.static.r_actual": {
+   "zh-CN": "a1956ff3dda0f0d5",
+   "en": "3a0b333cbe2374b4"
+  },
+  "replay.static.r_actual_anchors": {
+   "zh-CN": "9f39e8359237357b",
+   "en": "6ae969f86115d220"
+  },
+  "replay.static.r_actual_no_util": {
+   "zh-CN": "2c1f861ba6d621bc",
+   "en": "7f86e91733c5c9a6"
+  },
+  "replay.static.r_actual_plain": {
+   "zh-CN": "ac1e0200e41ebb11",
+   "en": "03010d79e69ed3f1"
+  },
+  "replay.static.r_actual_result": {
+   "zh-CN": "f2fdcd2753d97e86",
+   "en": "ca97a7e6f24c0d24"
+  },
+  "replay.static.r_actual_util": {
+   "zh-CN": "67c4db6421c16388",
+   "en": "468d7ba6e67cf97c"
+  },
+  "replay.static.r_budget": {
+   "zh-CN": "98fd9b89f8142a41",
+   "en": "f62548a019822425"
+  },
+  "replay.static.r_fix": {
+   "zh-CN": "f287d86d8af84912",
+   "en": "4c34f9af5a3606a3"
+  },
+  "replay.static.r_fix_anchor": {
+   "zh-CN": "45225182093ef430",
+   "en": "3103f5340a1dcec3"
+  },
+  "replay.static.r_fix_late": {
+   "zh-CN": "4ed1072957badc32",
+   "en": "2d5b39d4799ed799"
+  },
+  "replay.static.r_fix_nosample": {
+   "zh-CN": "29bd984eb18fd7a3",
+   "en": "9122463ebcbc6a69"
+  },
+  "replay.static.r_fix_short": {
+   "zh-CN": "37322347ca63a8b8",
+   "en": "65e7f8c7ca1ae897"
+  },
+  "replay.static.r_fix_util": {
+   "zh-CN": "fa4bd66b2dc7fb2c",
+   "en": "98ad76abc2febc80"
+  },
+  "replay.static.r_l_anchor": {
+   "zh-CN": "4d027b5b74f1a98f",
+   "en": "867225f60f0a73f0"
+  },
+  "replay.static.r_l_arr": {
+   "zh-CN": "fc690cff3d461d21",
+   "en": "fc690cff3d461d21"
+  },
+  "replay.static.r_l_dead": {
+   "zh-CN": "aca42d3110374133",
+   "en": "5c3120d787a33b7e"
+  },
+  "replay.static.r_l_spike": {
+   "zh-CN": "26b9c4d2448e01e4",
+   "en": "6d5cd9b9dc38850a"
+  },
+  "replay.static.r_l_wait": {
+   "zh-CN": "8cee1fd54c4bdd0f",
+   "en": "6c05ea3b7075b1aa"
+  },
+  "replay.static.r_lim": {
+   "zh-CN": "99106e983ba3b61a",
+   "en": "42a66dd610cb1307"
+  },
+  "replay.static.r_mode_fix": {
+   "zh-CN": "6cdc93cb69cc8d5c",
+   "en": "545d4911377c6695"
+  },
+  "replay.static.r_t_defuse": {
+   "zh-CN": "a2284f9312e72751",
+   "en": "61332b86f73f523c"
+  },
+  "replay.static.r_t_end": {
+   "zh-CN": "d3d3e5cfb40918dd",
+   "en": "ea98e4ba7a325c52"
+  },
+  "replay.static.r_t_go": {
+   "zh-CN": "9a2573d81ecc2a3c",
+   "en": "74c040a44a38b108"
+  },
+  "replay.static.r_t_transit": {
+   "zh-CN": "fefac91a542b763d",
+   "en": "605b3f5d1e703620"
+  },
+  "replay.static.t_actual": {
+   "zh-CN": "131cf5fbc1e7e277",
+   "en": "8ed3a3d20413ab2c"
+  },
+  "replay.static.t_actual_entry": {
+   "zh-CN": "842f8a94aa2a962b",
+   "en": "bda5f3485a1d4a8b"
+  },
+  "replay.static.t_fix_close": {
+   "zh-CN": "907edc39b39238c0",
+   "en": "d757cd2a32fd5e33"
+  },
+  "replay.static.t_fix_ghost": {
+   "zh-CN": "0b9dc547ae3ab98d",
+   "en": "a22d2a383b321d42"
+  },
+  "replay.static.t_fix_nosample": {
+   "zh-CN": "ddbb215965027f5c",
+   "en": "ed39f86bd91791f4"
+  },
+  "replay.static.t_fix_still": {
+   "zh-CN": "594587fe7a13d167",
+   "en": "db1bf18564e80e1c"
+  },
+  "replay.static.t_l_ghost": {
+   "zh-CN": "f4ebf5ea0a82d286",
+   "en": "a77ede37f7624e4e"
+  },
+  "replay.static.t_l_killer": {
+   "zh-CN": "5c7bb4a0d13043f6",
+   "en": "dc3309815e5f8a35"
+  },
+  "replay.static.t_l_near": {
+   "zh-CN": "9ad589e368f1ece3",
+   "en": "cccd7d7a107e4d34"
+  },
+  "replay.static.t_l_victim": {
+   "zh-CN": "0f7310dc8989e263",
+   "en": "d96737d78af73dcb"
+  },
+  "replay.static.t_lim_actual": {
+   "zh-CN": "849d1bc5ce8c0257",
+   "en": "32f9b320bf901eac"
+  },
+  "replay.static.t_lim_ghost": {
+   "zh-CN": "9ec75142aa2dba86",
+   "en": "eada1d2cf732fef4"
+  },
+  "replay.static.t_mode_ghost": {
+   "zh-CN": "b75fd00ecd931539",
+   "en": "cab9f166cc4d2b1d"
+  },
+  "replay.static.title_exec": {
+   "zh-CN": "83a374b8b71f02cf",
+   "en": "5c2b43bfdfaf22df"
+  },
+  "replay.static.title_retake": {
+   "zh-CN": "fb3bc7606c6fdc3b",
+   "en": "1467e00725c1e1d0"
+  },
+  "replay.static.title_trade": {
+   "zh-CN": "a608b4548c9f776c",
+   "en": "6c8651c6be95ee86"
+  },
+  "replay.static.tl_dead": {
+   "zh-CN": "ad5216dd40e519fc",
+   "en": "c6a31572d8b7985a"
+  },
+  "replay.static.tl_in": {
+   "zh-CN": "0e3d9bbe25423639",
+   "en": "3812114673af94ea"
+  },
+  "replay.summary.attack": {
+   "zh-CN": "24fc01350a42c4e5",
+   "en": "2bc000fee9109e84"
+  },
+  "replay.summary.defense": {
+   "zh-CN": "f9de61977a729211",
+   "en": "3a8e1c264a70e4c8"
+  },
+  "replay.summary.exec_them": {
+   "zh-CN": "e863c218b8397592",
+   "en": "611447c69c7a0ace"
+  },
+  "replay.summary.exec_us": {
+   "zh-CN": "6de2284b03c926bb",
+   "en": "ad973ef810cb5b79"
+  },
+  "replay.summary.exec_us_kinds": {
+   "zh-CN": "713786a92a4ec9fe",
+   "en": "1695f8f0c51aa374"
+  },
+  "replay.summary.exec_us_none": {
+   "zh-CN": "51d0329415fae965",
+   "en": "e36a2badab30821b"
+  },
+  "replay.summary.fb_them": {
+   "zh-CN": "cca0f8e406befb93",
+   "en": "f0e515b89a7cee4a"
+  },
+  "replay.summary.fb_us": {
+   "zh-CN": "2e8fd04bbd172a5d",
+   "en": "6c23e735b48e5098"
+  },
+  "replay.summary.fix": {
+   "zh-CN": "f4920054da4c2caf",
+   "en": "8c868ac3b1ba88ef"
+  },
+  "replay.summary.line": {
+   "zh-CN": "1ce95cd4fafa0abe",
+   "en": "016f55d37f9ab960"
+  },
+  "replay.summary.na": {
+   "zh-CN": "fe8c4f150aa75520",
+   "en": "2fea963bcb38f9d8"
+  },
+  "replay.summary.none": {
+   "zh-CN": "d85f8a246f025d41",
+   "en": "9fc1b16f4ee0ef11"
+  },
+  "replay.summary.plant_them": {
+   "zh-CN": "13b97762f850b381",
+   "en": "c3c430932d410ad1"
+  },
+  "replay.summary.plant_us": {
+   "zh-CN": "4594218212607370",
+   "en": "d66e35f6b080143a"
+  },
+  "replay.summary.res.defuse_them": {
+   "zh-CN": "ecef7a5519802117",
+   "en": "971fcabf15ae72a7"
+  },
+  "replay.summary.res.defuse_us": {
+   "zh-CN": "2fd6e22f1a053a56",
+   "en": "718253218a33d6ee"
+  },
+  "replay.summary.res.detonate_lost": {
+   "zh-CN": "b4bf6040fdcf6c5d",
+   "en": "ee9c124464327e49"
+  },
+  "replay.summary.res.detonate_won": {
+   "zh-CN": "3cbb3ebd85558994",
+   "en": "aed2cabf8ed470cc"
+  },
+  "replay.summary.res.elim_lost": {
+   "zh-CN": "441b0fcfddccff67",
+   "en": "90004755dbd3d4fa"
+  },
+  "replay.summary.res.elim_won": {
+   "zh-CN": "36dbaf8b218a432c",
+   "en": "1aad6a97ec907389"
+  },
+  "replay.summary.res.time_lost": {
+   "zh-CN": "27a11bd33c1d7ada",
+   "en": "e6e5dbb1823fe203"
+  },
+  "replay.summary.res.time_won": {
+   "zh-CN": "a31df34f8749aead",
+   "en": "edd59ff7ba96df97"
+  },
+  "replay.summary.sep": {
+   "zh-CN": "ad9464da161a8d5a",
+   "en": "0a07f659461970d8"
+  },
+  "replay.tracks.fb_kill_marker": {
+   "zh-CN": "9a1c71f45ffdef24",
+   "en": "da1155ef70017bea"
+  },
+  "replay.tracks.fb_no_position": {
+   "zh-CN": "00ae7b55f645d812",
+   "en": "7d19a41b7995a99b"
+  },
+  "replay.tracks.no_frames": {
+   "zh-CN": "c2fca4239b91e753",
+   "en": "544c19590017db4e"
+  },
+  "replay.tracks.no_replay": {
+   "zh-CN": "ac767252f668723f",
+   "en": "c2e0d1a1eb021a1b"
+  },
+  "replay.tracks.no_table": {
+   "zh-CN": "332742371d7d8b18",
+   "en": "1c1ef82974d8b3b2"
+  },
+  "replay.tracks.static_note": {
+   "zh-CN": "b93d0f838d36a8a5",
+   "en": "ccae42a90e4d5295"
+  },
+  "team_assessment.label.bad_opportunities": {
+   "zh-CN": "69d31602c00e6b4c",
+   "en": "c2ae18acc8ff5a49"
+  },
+  "team_assessment.label.cards_full": {
+   "zh-CN": "fe03a7999d4bfcdd",
+   "en": "7715b20408d78b97"
+  },
+  "team_assessment.label.good_opportunities": {
+   "zh-CN": "4b4e87d986876d7d",
+   "en": "5af91c0648da5748"
+  },
+  "team_assessment.label.na": {
+   "zh-CN": "4393c552b9613c6f",
+   "en": "9e2f5e66bd377e70"
+  },
+  "team_assessment.label.thin": {
+   "zh-CN": "359e0d60f768ae6a",
+   "en": "96c852486d139fd0"
+  },
+  "team_assessment.label.trade_collapse": {
+   "zh-CN": "c283ea6fd8088006",
+   "en": "014acd94dc8627dd"
+  }
+ },
+ "ui": {
+  "coach.departure": {
+   "zh-CN": "d068f7bd246b863c",
+   "en": "5b89f71d3b0935ef"
+  },
+  "coach.fact.def_util": {
+   "zh-CN": "6b8f9d1a37b3a936",
+   "en": "ec71927934c0f57c"
+  },
+  "coach.fact.entry_self_only": {
+   "zh-CN": "80dc50595b141612",
+   "en": "edcdbc84a80218b0"
+  },
+  "coach.fact.entry_support_last_s": {
+   "zh-CN": "cb6735b0755ff470",
+   "en": "7452b7c34623d54c"
+  },
+  "coach.fact.entry_support_s": {
+   "zh-CN": "b24ea48d3eaac7d5",
+   "en": "8fea1def8652dc08"
+  },
+  "coach.fact.exec_kinds": {
+   "zh-CN": "681c8ef423a486d8",
+   "en": "048cc74cbe9d52ee"
+  },
+  "coach.fact.exec_util_players": {
+   "zh-CN": "8d0167937ec904d9",
+   "en": "938bb6b97bfec192"
+  },
+  "coach.fact.plant_post_util": {
+   "zh-CN": "e9fe3ac28e631333",
+   "en": "017021556a8bba62"
+  },
+  "coach.fact.retake_util_before": {
+   "zh-CN": "f13cf44e5716b7bb",
+   "en": "b34585547bfee355"
+  },
+  "coach.judgement_basis": {
+   "zh-CN": "c23b1ccb04a2e6d9",
+   "en": "62e26f8d207d4bd6"
+  },
+  "coach.limit_lines.1": {
+   "zh-CN": "914d3c06da98e11d",
+   "en": "6e52784dd4b16f17"
+  },
+  "coach.limit_lines.2": {
+   "zh-CN": "147cba639c2b4e2a",
+   "en": "a94ba42f831a45ff"
+  },
+  "coach.request_limit": {
+   "zh-CN": "3bb008a06d9d7921",
+   "en": "c57cee8e51f66d2c"
+  },
+  "replay.ev_util": {
+   "zh-CN": "99aea2f9131ad6da",
+   "en": "9450d833fa7707c7"
+  },
+  "replay.layer_util": {
+   "zh-CN": "99aea2f9131ad6da",
+   "en": "9450d833fa7707c7"
+  },
+  "replay.map_label": {
+   "zh-CN": "f7287e330c711130",
+   "en": "3feec94f1f2d7bb8"
+  },
+  "rounds.note": {
+   "zh-CN": "95f41eb463aca545",
+   "en": "393865bd4cc63bd0"
+  },
+  "rounds.team.note": {
+   "zh-CN": "ceca77252a845df9",
+   "en": "0feffd0a7cc24867"
+  },
+  "rounds.team.note_static": {
+   "zh-CN": "4cefd67a00c5344a",
+   "en": "a290025cca93292f"
+  },
+  "rounds.team.row.empty15": {
+   "zh-CN": "a4c78c6b7f2c5395",
+   "en": "c19bc06ecb98b968"
+  },
+  "rounds.team.row.post_util": {
+   "zh-CN": "aadee2f324facb19",
+   "en": "a09269081e3fe743"
+  },
+  "rounds.team.row.retake_util": {
+   "zh-CN": "5db2b6fcee7d773a",
+   "en": "f4bd42ab0afa1b92"
+  },
+  "rounds.team.row.support": {
+   "zh-CN": "82af3c8e2d363a4c",
+   "en": "ba408c38788918c5"
+  }
+ },
+ "tactics": {
+  "defense.retake": {
+   "zh-CN": "ab69c1ef20b0513a",
+   "en": "9f438a1580f38907"
+  },
+  "item.fake.players": {
+   "zh-CN": "654e659c5f4fed89",
+   "en": "b039567c37b2f2d3"
+  },
+  "item.fake.utility": {
+   "zh-CN": "9d8569419b103c53",
+   "en": "2a2d5ca9a186d9b2"
+  },
+  "item.fake.utility_players": {
+   "zh-CN": "98a96f5d8cd7ca16",
+   "en": "39c31a7d02f3e5ad"
+  },
+  "pattern.exec_site": {
+   "zh-CN": "667619ca9a45be52",
+   "en": "0cee124d29dfc66c"
+  },
+  "pattern_setup.fake": {
+   "zh-CN": "9d8569419b103c53",
+   "en": "98e260a338c7fd0b"
+  }
+ }
+}

@@ -1,0 +1,121 @@
+# 问题和 docs/public/FEEDBACK_FORM.zh-CN.md 一样：两处一起改。
+name: 反馈（大约 5 分钟）
+description: 告诉我们 Demo Coach 用起来怎么样。每一题都可以不填。
+title: "反馈："
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你试用 Demo Coach！每一题都可以不填。这是公开页面：请不要附上回放文件、Riot ID、账号 ID，也不要在错误提示或截图里留出能看出你名字的文件夹路径。
+
+  - type: markdown
+    attributes:
+      value: "### 1. 安装"
+  - type: input
+    id: version
+    attributes:
+      label: Demo Coach 版本（设置 → 关于）
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows 版本
+      options: ["Windows 11", "Windows 10", "其他 / 不确定"]
+  - type: dropdown
+    id: install
+    attributes:
+      label: 安装顺利吗？
+      options: ["顺利", "出现 SmartScreen 警告后装好了", "没装上"]
+  - type: textarea
+    id: install-problem
+    attributes:
+      label: 没装上的话，发生了什么？
+
+  - type: markdown
+    attributes:
+      value: "### 2. 回放"
+  - type: input
+    id: replays
+    attributes:
+      label: 你导入了几场回放？
+  - type: textarea
+    id: import-errors
+    attributes:
+      label: 有没有导入失败的？如果有，请复制错误提示的文字
+      description: 请删掉能看出你名字的文件夹路径。
+
+  - type: markdown
+    attributes:
+      value: "### 3. 报告"
+  - type: dropdown
+    id: top-problem
+    attributes:
+      label: 排在第一的问题和你实际打得怎么样，对得上吗？
+      options: ["非常准", "基本对", "不太对", "完全不对"]
+  - type: textarea
+    id: wrong-number
+    attributes:
+      label: 有没有哪个数字明显不对或让你意外？是哪一个，为什么这么觉得？
+  - type: textarea
+    id: hard-to-understand
+    attributes:
+      label: 有没有看不懂的地方？
+
+  - type: markdown
+    attributes:
+      value: "### 4. 回合复盘和 2D 回放"
+  - type: dropdown
+    id: round-review
+    attributes:
+      label: 回合复盘有用吗？
+      options: ["很有用", "有点用", "没什么用", "没用过"]
+  - type: dropdown
+    id: team-assessment
+    attributes:
+      label: 团队配合评估（要改的、做到了）说得对吗？
+      options: ["对", "基本对", "不太对", "没看过"]
+  - type: dropdown
+    id: side-by-side
+    attributes:
+      label: 左右对照（真实回放 vs 理想情况）有帮助吗？
+      options: ["很有帮助", "有点帮助", "没什么帮助", "没用过"]
+  - type: dropdown
+    id: replay-2d
+    attributes:
+      label: 2D 回放和你记得的比赛对得上吗？
+      options: ["对得上", "基本对得上", "对不上", "没用过"]
+
+  - type: markdown
+    attributes:
+      value: "### 5. AI 教练（试过才填）"
+  - type: input
+    id: ai-setup
+    attributes:
+      label: 服务商、模型和详细程度（简单 / 标准 / 详细）
+  - type: dropdown
+    id: ai-confirmation
+    attributes:
+      label: 发送之前，确认框里的内容和费用预估清楚吗？
+      options: ["清楚", "部分清楚", "不清楚"]
+  - type: dropdown
+    id: ai-useful
+    attributes:
+      label: 建议对你们队的打法有用吗？
+      options: ["很有用", "有点用", "没什么用"]
+
+  - type: markdown
+    attributes:
+      value: "### 6. 总体"
+  - type: dropdown
+    id: again
+    attributes:
+      label: 以后打完比赛还会用 Demo Coach 吗？
+      options: ["会", "可能", "不会"]
+  - type: textarea
+    id: change-first
+    attributes:
+      label: 你最想先改的一件事
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: 其他想说的

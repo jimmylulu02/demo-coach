@@ -1,0 +1,1564 @@
+{
+  "catalog_version": "2026-12-03.1",
+  "patch_from": "13.10",
+  "source": "AI2-design.md section 2; every source reopened 2026-11-18 (research/ai2/catalog-verification.md); text in i18n/principles.*.json",
+  "condition_ops": [
+    "eq",
+    "in",
+    "lt",
+    "le",
+    "gt",
+    "ge",
+    "present",
+    "empty",
+    "contains",
+    "contains_any",
+    "lacks",
+    "lacks_all",
+    "contains_value_of",
+    "lt_field"
+  ],
+  "principles": [
+    {
+      "id": "exec_smoke_and_flash",
+      "topic": "execute",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack"
+        ],
+        "roles": [
+          "controller",
+          "initiator",
+          "duelist"
+        ]
+      },
+      "facts": [
+        {
+          "key": "exec.kinds",
+          "polarity": "not_done",
+          "when": {
+            "any": [
+              {
+                "op": "lacks",
+                "value": "smoke"
+              },
+              {
+                "op": "lacks_all",
+                "value": [
+                  "flash",
+                  "stun"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "exec.kinds",
+          "polarity": "done",
+          "when": {
+            "all": [
+              {
+                "op": "contains",
+                "value": "smoke"
+              },
+              {
+                "op": "contains_any",
+                "value": [
+                  "flash",
+                  "stun"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "key": "exec.util_players",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "smoke_and_flash_per_hit",
+          "value": 1,
+          "unit": "smoke_and_flash_each",
+          "kind": "coaching_rule_of_thumb",
+          "source": 0,
+          "fact": "exec.kinds"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-map-control-defaults-executes",
+          "title": "Map Control in Valorant: Defaults, Site Executes, and Rotations",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "FAQ on execute utility: usually at least one smoke and one flash per site hit; save naked peeks for lurks, not executes."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "entry_not_dry",
+      "topic": "entry",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "entry.dry",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": true
+          }
+        },
+        {
+          "key": "entry.dry",
+          "polarity": "done",
+          "when": {
+            "op": "eq",
+            "value": false
+          }
+        },
+        {
+          "key": "entry.self_only",
+          "polarity": "context"
+        },
+        {
+          "key": "entry.support_s",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [],
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://boosteria.org/guides/execute-sites-valorant-2026-basic-attack-setups",
+          "title": "How to Execute Sites in Valorant 2026: Basic Attack Setups",
+          "author_or_site": "Boosteria",
+          "date": "2026-04-07",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "An impatient entry who swings before the smoke blooms or the flash pops gets the same result as a dry peek; solo queue: make the execute trigger obvious."
+        },
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-map-control-defaults-executes",
+          "title": "Map Control in Valorant: Defaults, Site Executes, and Rotations",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Dry-peeking callout: swinging onto a site with no smoke and no flash gives the defender a free duel against a set crosshair."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "exec_chain_tight",
+      "topic": "execute",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "entry.support_last_s",
+          "polarity": "not_done",
+          "when": {
+            "op": "gt",
+            "value": 3
+          }
+        },
+        {
+          "key": "entry.support_last_s",
+          "polarity": "done",
+          "when": {
+            "op": "le",
+            "value": 3
+          }
+        },
+        {
+          "key": "entry.support_s",
+          "polarity": "context"
+        },
+        {
+          "key": "entry.second_s",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "chain_window_s",
+          "value": 3,
+          "unit": "s",
+          "kind": "coaching_rule_of_thumb",
+          "source": 0,
+          "fact": "entry.support_last_s"
+        }
+      ],
+      "confidence": "low",
+      "sources": [
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-map-control-defaults-executes",
+          "title": "Map Control in Valorant: Defaults, Site Executes, and Rotations",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Execute sequencing: utility, entry and trades land inside about two or three seconds, with the defense blinded before the first player is exposed."
+        },
+        {
+          "url": "https://boosteria.org/guides/execute-sites-valorant-2026-basic-attack-setups",
+          "title": "How to Execute Sites in Valorant 2026: Basic Attack Setups",
+          "author_or_site": "Boosteria",
+          "date": "2026-04-07",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Utility should open a timing window and the team must attack inside it; if nobody moves, the utility is wasted."
+        },
+        {
+          "url": "https://boosteria.org/guides/valorant-utility-fundamentals-smokes-flashes-info",
+          "title": "Valorant Utility Fundamentals: Smokes, Flashes & Info",
+          "author_or_site": "Boosteria",
+          "date": "2026-03-04",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Execute smokes should land one to two seconds before the entry, not six to eight; do not place them if the team cannot go within about two seconds."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "entry_flash_timing",
+      "topic": "entry",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack"
+        ],
+        "roles": [
+          "duelist",
+          "initiator"
+        ]
+      },
+      "facts": [
+        {
+          "key": "entry.flash_for",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": false
+          }
+        },
+        {
+          "key": "entry.flash_for",
+          "polarity": "done",
+          "when": {
+            "op": "eq",
+            "value": true
+          }
+        },
+        {
+          "key": "entry.self_flash",
+          "polarity": "context"
+        },
+        {
+          "key": "entry.role",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [],
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://boosteria.org/guides/valorant-utility-fundamentals-smokes-flashes-info",
+          "title": "Valorant Utility Fundamentals: Smokes, Flashes & Info",
+          "author_or_site": "Boosteria",
+          "date": "2026-03-04",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Flash timing for executes: the flash pops as the entry reaches the edge of the smoke or doorway; a flash nobody swings on is wasted; tie the swing to a short call."
+        },
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-map-control-defaults-executes",
+          "title": "Map Control in Valorant: Defaults, Site Executes, and Rotations",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Entry behind the flash: the first player swings the instant the flash pops, not a beat late."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "entry_trade_spacing",
+      "topic": "trade",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "entry.traded_3s",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": false
+          },
+          "only_if": [
+            {
+              "key": "entry.died_s",
+              "op": "present"
+            }
+          ]
+        },
+        {
+          "key": "entry.traded_3s",
+          "polarity": "done",
+          "when": {
+            "op": "eq",
+            "value": true
+          },
+          "only_if": [
+            {
+              "key": "entry.died_s",
+              "op": "present"
+            }
+          ]
+        },
+        {
+          "key": "round.deaths_traded",
+          "polarity": "not_done",
+          "when": {
+            "field": "us_traded_3s",
+            "op": "lt_field",
+            "value": "us"
+          }
+        },
+        {
+          "key": "entry.traded_5s",
+          "polarity": "context"
+        },
+        {
+          "key": "entry.second_s",
+          "polarity": "context"
+        },
+        {
+          "key": "entry.mate_m",
+          "polarity": "context"
+        },
+        {
+          "key": "death_context.nearest_teammate_m",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "trade_window_s",
+          "value": 3,
+          "unit": "s",
+          "kind": "definition",
+          "source": 0,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "id": "trade_window_kast_s",
+          "value": 5,
+          "unit": "s",
+          "kind": "definition",
+          "source": 1,
+          "fact": "entry.traded_5s"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.vlr.gg/160667/vlr-gg-player-rating-explained",
+          "title": "VLR.gg player rating explained",
+          "author_or_site": "FerahgoTheGreat, VLR.gg",
+          "date": "2022-12-03",
+          "date_note": null,
+          "kind": "definition",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "A death counts as traded only if the killer dies within three seconds, and the kill must not have left the killer's team ahead in numbers."
+        },
+        {
+          "url": "https://rib.gg/player-stats",
+          "title": "VALORANT Tracker: Player Stats & Match History",
+          "author_or_site": "RIB.gg",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "definition",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "KAST counts a trade when a teammate kills your killer within five seconds."
+        },
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-map-control-defaults-executes",
+          "title": "Map Control in Valorant: Defaults, Site Executes, and Rotations",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Second and third players stay close enough to re-peek the angle that killed the entry; an untraded entry means the execute failed however clean the flash was."
+        },
+        {
+          "url": "https://boosteria.org/guides/execute-sites-valorant-2026-basic-attack-setups",
+          "title": "How to Execute Sites in Valorant 2026: Basic Attack Setups",
+          "author_or_site": "Boosteria",
+          "date": "2026-04-07",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "An entry without a trade path is a gamble; someone must be ready to punish the contact at once."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "postplant_keep_util",
+      "topic": "post_plant",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "plant.post_util",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": false
+          }
+        },
+        {
+          "key": "plant.post_util",
+          "polarity": "done",
+          "when": {
+            "op": "eq",
+            "value": true
+          }
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "utility_kept_after_plant",
+          "value": 1,
+          "unit": "utility_piece",
+          "kind": "coaching_rule_of_thumb",
+          "source": 0,
+          "fact": "plant.post_util"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-spike-plant-defuse-postplant",
+          "title": "Spike Plant, Defuse, and Post-Plant: A Valorant Round Objective Guide",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Post-plant: save one piece of utility for the last ten seconds; a molly on the spike late is worth more than the same molly thrown early."
+        },
+        {
+          "url": "https://boosteria.org/guides/valorant-utility-fundamentals-smokes-flashes-info",
+          "title": "Valorant Utility Fundamentals: Smokes, Flashes & Info",
+          "author_or_site": "Boosteria",
+          "date": "2026-03-04",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Keep one smoke for post-plant or retake control whenever possible; hold one major tool for the final fight."
+        },
+        {
+          "url": "https://boostroom.com/blog/post-plant-guide-best-positioning-timing-and-utility-to-secure-the-round",
+          "title": "Post-Plant Guide: Best Positioning, Timing, and Utility to Secure the Round",
+          "author_or_site": "BoostRoom (author not shown)",
+          "date": "2026-04-15",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Two-wave post-plant: hold back at least one denial tool specifically for the defuse window."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "def_setup_cover",
+      "topic": "defense_setup",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "defense"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "def.empty15",
+          "polarity": "not_done",
+          "when": {
+            "op": "contains_value_of",
+            "value": "exec.site"
+          }
+        },
+        {
+          "key": "def.empty15",
+          "polarity": "done",
+          "when": {
+            "op": "empty"
+          }
+        },
+        {
+          "key": "def.at15",
+          "polarity": "context"
+        },
+        {
+          "key": "def.on_site",
+          "polarity": "context"
+        },
+        {
+          "key": "def.util",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [],
+      "confidence": "low",
+      "sources": [
+        {
+          "url": "https://boostroom.com/blog/defense-guide-strong-site-setups-rotations-and-information-control",
+          "title": "Defense Guide: Strong Site Setups, Rotations, and Information Control",
+          "author_or_site": "BoostRoom (author not shown)",
+          "date": "2026-04-15",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Default 2-1-2 on two-site maps (one anchor on the far site on three-site maps); never leave a site completely empty unless there is hard confirmation the spike is elsewhere."
+        },
+        {
+          "url": "https://dignitas.gg/articles/how-anchoring-can-help-you-win-matches-in-valorant",
+          "title": "How Anchoring Can Help You Win Matches in VALORANT",
+          "author_or_site": "pkay, Dignitas",
+          "date": "2022-06-04",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "The anchor holds the site the main group is not on; overcommitting and leaving a site open is rarely a good idea."
+        },
+        {
+          "url": "https://note.com/sitne/n/n4cd3717aad95",
+          "title": "VALORANT Guide: The 2-1-2 Defensive Setup",
+          "author_or_site": "sitne, note.com",
+          "date": "2025-06-18",
+          "date_note": "machine-translated from Japanese",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Explains the 2-1-2 structure (two, a mid rotator, two) using pro defensive rounds (PRX vs SEN); machine-translated."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "def_rotate_on_signals",
+      "topic": "rotation",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "defense"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "def.left_early",
+          "polarity": "not_done",
+          "when": {
+            "all": [
+              {
+                "field": "attackers_seen",
+                "op": "le",
+                "value": 1
+              },
+              {
+                "field": "att_util_there",
+                "op": "eq",
+                "value": false
+              }
+            ]
+          }
+        },
+        {
+          "key": "def.left_early",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "commitment_signs",
+          "value": 2,
+          "unit": "signals",
+          "kind": "coaching_rule_of_thumb",
+          "source": 0,
+          "fact": "def.left_early"
+        },
+        {
+          "id": "attackers_with_utility",
+          "value": 3,
+          "unit": "attackers",
+          "kind": "coaching_rule_of_thumb",
+          "source": 1,
+          "fact": "def.left_early"
+        }
+      ],
+      "confidence": "low",
+      "sources": [
+        {
+          "url": "https://esportnow.gg/valorant/news/valorant-lotus-map-guide-best-agents-how-to-win-in-2026",
+          "title": "VALORANT Lotus Map Guide: Best Agents, How to Win in 2026",
+          "author_or_site": "Gabby DeSena, EsportNow",
+          "date": "2026-08-27",
+          "date_note": "updated 2026-08-29; the rotation advice is general, not Lotus-specific",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Anchor until the attack is clearly committing; one or two attackers outside a site is not a push; look for two or more signs (for example 4+ outside, the spike heard dropping, the site fully smoked)."
+        },
+        {
+          "url": "https://boostroom.com/blog/defense-guide-strong-site-setups-rotations-and-information-control",
+          "title": "Defense Guide: Strong Site Setups, Rotations, and Information Control",
+          "author_or_site": "BoostRoom (author not shown)",
+          "date": "2026-04-15",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Rotate on hard info or layered commitment, such as 3+ attackers starting to layer utility, not on a single sound cue."
+        },
+        {
+          "url": "https://dignitas.gg/articles/how-anchoring-can-help-you-win-matches-in-valorant",
+          "title": "How Anchoring Can Help You Win Matches in VALORANT",
+          "author_or_site": "pkay, Dignitas",
+          "date": "2022-06-04",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Over-rotating can cost rounds; the anchor delays so the team has time to rotate."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "retake_together",
+      "topic": "retake",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "defense"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "retake.util_before",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": false
+          },
+          "only_if": [
+            {
+              "key": "retake.arrivals",
+              "op": "present"
+            }
+          ]
+        },
+        {
+          "key": "retake.util_before",
+          "polarity": "done",
+          "when": {
+            "op": "eq",
+            "value": true
+          },
+          "only_if": [
+            {
+              "key": "retake.arrivals",
+              "op": "present"
+            }
+          ]
+        },
+        {
+          "key": "retake.first_alone",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": true
+          },
+          "only_if": [
+            {
+              "key": "retake.arrivals",
+              "op": "present"
+            }
+          ]
+        },
+        {
+          "key": "retake.first_alone",
+          "polarity": "done",
+          "when": {
+            "op": "eq",
+            "value": false
+          },
+          "only_if": [
+            {
+              "key": "retake.arrivals",
+              "op": "present"
+            }
+          ]
+        },
+        {
+          "key": "retake.arrivals",
+          "polarity": "context"
+        },
+        {
+          "key": "retake.anchors",
+          "polarity": "context"
+        },
+        {
+          "key": "retake.defused",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "spike_timer_s",
+          "value": 45,
+          "unit": "s",
+          "kind": "game_rule",
+          "source": 3,
+          "fact": null
+        },
+        {
+          "id": "defuse_full_s",
+          "value": 7,
+          "unit": "s",
+          "kind": "game_rule",
+          "source": 3,
+          "fact": null
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://boosteria.org/guides/valorant-utility-fundamentals-smokes-flashes-info",
+          "title": "Valorant Utility Fundamentals: Smokes, Flashes & Info",
+          "author_or_site": "Boosteria",
+          "date": "2026-03-04",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Many teams lose retakes because they trickle in one by one; group up, shrink the site with utility, then go in together."
+        },
+        {
+          "url": "https://boostroom.com/blog/defense-guide-strong-site-setups-rotations-and-information-control",
+          "title": "Defense Guide: Strong Site Setups, Rotations, and Information Control",
+          "author_or_site": "BoostRoom (author not shown)",
+          "date": "2026-04-15",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Retake protocol: stop trickling, regroup, confirm positions with utility, isolate angles with smokes, then enter together on a countdown."
+        },
+        {
+          "url": "https://estnn.com/how-to-retake-in-valorant",
+          "title": "How To Retake in Valorant – Guide + Tips",
+          "author_or_site": "Zlosterr, ESTNN",
+          "date": "2023-12-12",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Retakes are a team effort; going in one after another is never a good idea."
+        },
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-spike-plant-defuse-postplant",
+          "title": "Spike Plant, Defuse, and Post-Plant: A Valorant Round Objective Guide",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Plant 4 s, detonation 45 s after the plant, full defuse 7 s, half-defuse checkpoint 3.5 s. Does not cover retake grouping."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "econ_buy_together",
+      "topic": "economy",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack",
+          "defense"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "buy.label",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": "split"
+          }
+        },
+        {
+          "key": "buy.label",
+          "polarity": "done",
+          "when": {
+            "op": "in",
+            "value": [
+              "full",
+              "eco"
+            ]
+          }
+        },
+        {
+          "key": "economy.desync",
+          "polarity": "not_done",
+          "when": {
+            "op": "eq",
+            "value": true
+          }
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "rifle_light_shields",
+          "value": 3300,
+          "unit": "credits",
+          "kind": "game_rule",
+          "source": 0,
+          "fact": null
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "pro_coach",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "One player calls the buy and everyone commits; a unanimous decision matters more than a perfect one; mixed decisions break rounds. Rifle + light shields 3,300 vs 3,900 with heavy."
+        },
+        {
+          "url": "https://boosteria.org/guides/valorant-economy-guide-buy-force-bonus-full-save",
+          "title": "VALORANT Economy Guide: Buy, Force, Bonus & Full Save",
+          "author_or_site": "Boosteria",
+          "date": "2026-03-01",
+          "date_note": null,
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Split buying is called the #1 ranked economy mistake; Rule 1 is buy together or save together. No fixed round 2 / round 3 path."
+        },
+        {
+          "url": "https://expcarry.com/valorant-economy-guide",
+          "title": "Valorant Economy Guide: Credits, Buy Rounds & Saving",
+          "author_or_site": "ExpCarry Editorial Team",
+          "date": "2026-11-01",
+          "date_note": "modified date from page metadata; no publish date shown",
+          "kind": "coaching_guide",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Buy, save and force together; some saving while others buy rifles is the worst of both worlds."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "rounds",
+        "n": 2
+      }
+    },
+    {
+      "id": "comp_has_controller",
+      "topic": "composition",
+      "scope": "both",
+      "applies": {
+        "maps": "all",
+        "sides": [
+          "attack",
+          "defense"
+        ],
+        "roles": [
+          "duelist",
+          "initiator",
+          "controller",
+          "sentinel"
+        ]
+      },
+      "facts": [
+        {
+          "key": "comp.us",
+          "polarity": "not_done",
+          "when": {
+            "field": "role",
+            "op": "lacks",
+            "value": "controller"
+          }
+        },
+        {
+          "key": "comp.us",
+          "polarity": "done",
+          "when": {
+            "field": "role",
+            "op": "contains",
+            "value": "controller"
+          }
+        },
+        {
+          "key": "comp.them",
+          "polarity": "context"
+        }
+      ],
+      "thresholds": [
+        {
+          "id": "omen_pick_rate_pct",
+          "value": 77,
+          "unit": "percent",
+          "kind": "measured",
+          "source": 0,
+          "fact": "comp.us"
+        }
+      ],
+      "confidence": "low",
+      "sources": [
+        {
+          "url": "https://www.vlr.gg/event/agents/2766/valorant-champions-2026",
+          "title": "Valorant Champions 2026: agent pick rates",
+          "author_or_site": "VLR.gg",
+          "date": null,
+          "date_note": "event 2026-09-24 to 2026-10-18; page undated",
+          "kind": "pro_data",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Champions 2026 (86 maps): Omen 77 % pick rate; every map had at least one controller with a high pick rate (Omen 100 % on Ascent, Lotus, Sunset). The page does not give the share of team-maps without a controller."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      },
+      "min_evidence": {
+        "unit": "matches",
+        "n": 1
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "spike_plant_s",
+      "value": 4,
+      "unit": "s",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-spike-plant-defuse-postplant",
+          "title": "Spike Plant, Defuse, and Post-Plant: A Valorant Round Objective Guide",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Planting takes 4 seconds."
+        },
+        {
+          "url": "https://boostroom.com/blog/post-plant-guide-best-positioning-timing-and-utility-to-secure-the-round",
+          "title": "Post-Plant Guide: Best Positioning, Timing, and Utility to Secure the Round",
+          "author_or_site": "BoostRoom (author not shown)",
+          "date": "2026-04-15",
+          "date_note": null,
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Planting takes 4 seconds."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "spike_timer_s",
+      "value": 45,
+      "unit": "s",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-spike-plant-defuse-postplant",
+          "title": "Spike Plant, Defuse, and Post-Plant: A Valorant Round Objective Guide",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Detonation 45 seconds after the plant."
+        },
+        {
+          "url": "https://tracker.gg/checkpoint/articles/how-to-defuse",
+          "title": "How Long to Defuse The Spike in Valorant?",
+          "author_or_site": "Tracker Staff, tracker.gg",
+          "date": "2023-04-10",
+          "date_note": null,
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "The spike explodes 45 seconds after the plant."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "defuse_full_s",
+      "value": 7,
+      "unit": "s",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-spike-plant-defuse-postplant",
+          "title": "Spike Plant, Defuse, and Post-Plant: A Valorant Round Objective Guide",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "A full defuse takes 7 seconds."
+        },
+        {
+          "url": "https://tracker.gg/checkpoint/articles/how-to-defuse",
+          "title": "How Long to Defuse The Spike in Valorant?",
+          "author_or_site": "Tracker Staff, tracker.gg",
+          "date": "2023-04-10",
+          "date_note": null,
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "A defuse takes at least seven seconds."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "defuse_half_s",
+      "value": 3.5,
+      "unit": "s",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://metabot.gg/en/valorant/guides/valorant-spike-plant-defuse-postplant",
+          "title": "Spike Plant, Defuse, and Post-Plant: A Valorant Round Objective Guide",
+          "author_or_site": "Dakota Chinnick, MetaBot",
+          "date": "2026-07-25",
+          "date_note": "updated 2026-10-15",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Progress is banked at the 3.5 s half-defuse checkpoint."
+        },
+        {
+          "url": "https://tracker.gg/checkpoint/articles/how-to-defuse",
+          "title": "How Long to Defuse The Spike in Valorant?",
+          "author_or_site": "Tracker Staff, tracker.gg",
+          "date": "2023-04-10",
+          "date_note": null,
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Defuse progress saves at 3.5 seconds."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "spike_beep_steps_s",
+      "value": [
+        25,
+        35,
+        40
+      ],
+      "unit": "s",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://tracker.gg/checkpoint/articles/how-to-defuse",
+          "title": "How Long to Defuse The Spike in Valorant?",
+          "author_or_site": "Tracker Staff, tracker.gg",
+          "date": "2023-04-10",
+          "date_note": null,
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Beeps: 1/s to 25 s, 2/s to 35 s, 4/s to 40 s, 8/s until the explosion."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "trade_window_s",
+      "value": 3,
+      "unit": "s",
+      "kind": "definition",
+      "sources": [
+        {
+          "url": "https://www.vlr.gg/160667/vlr-gg-player-rating-explained",
+          "title": "VLR.gg player rating explained",
+          "author_or_site": "FerahgoTheGreat, VLR.gg",
+          "date": "2022-12-03",
+          "date_note": null,
+          "kind": "definition",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Traded = killer dies within three seconds (VLR rating)."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "trade_window_kast_s",
+      "value": 5,
+      "unit": "s",
+      "kind": "definition",
+      "sources": [
+        {
+          "url": "https://rib.gg/player-stats",
+          "title": "VALORANT Tracker: Player Stats & Match History",
+          "author_or_site": "RIB.gg",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "definition",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "KAST trade = teammate kills your killer within five seconds (RIB)."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "full_buy_heavy_credits",
+      "value": 3900,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Rifle + heavy shields = 3,900."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "rifle_light_shields_credits",
+      "value": 3300,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Rifle + light shields = 3,300."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "rifle_credits",
+      "value": 2900,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://expcarry.com/valorant-economy-guide",
+          "title": "Valorant Economy Guide: Credits, Buy Rounds & Saving",
+          "author_or_site": "ExpCarry Editorial Team",
+          "date": "2026-11-01",
+          "date_note": "modified date from page metadata; no publish date shown",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Vandal, Phantom and Warden cost 2,900."
+        },
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "A saved rifle is worth 2,900."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "heavy_shields_credits",
+      "value": 1000,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://expcarry.com/valorant-economy-guide",
+          "title": "Valorant Economy Guide: Credits, Buy Rounds & Saving",
+          "author_or_site": "ExpCarry Editorial Team",
+          "date": "2026-11-01",
+          "date_note": "modified date from page metadata; no publish date shown",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Heavy armor 1,000."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "light_shields_credits",
+      "value": 400,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://expcarry.com/valorant-economy-guide",
+          "title": "Valorant Economy Guide: Credits, Buy Rounds & Saving",
+          "author_or_site": "ExpCarry Editorial Team",
+          "date": "2026-11-01",
+          "date_note": "modified date from page metadata; no publish date shown",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Light armor 400."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "loss_bonus_credits",
+      "value": [
+        1900,
+        2400,
+        2900
+      ],
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Loss bonus 1,900 / 2,400 / 2,900 (third loss on); a win resets it."
+        },
+        {
+          "url": "https://expcarry.com/valorant-economy-guide",
+          "title": "Valorant Economy Guide: Credits, Buy Rounds & Saving",
+          "author_or_site": "ExpCarry Editorial Team",
+          "date": "2026-11-01",
+          "date_note": "modified date from page metadata; no publish date shown",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Loss bonus 1,900 / 2,400 / 2,900."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "round_win_credits",
+      "value": 3000,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Round win 3,000."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "kill_credits",
+      "value": 200,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "200 per kill for most weapons."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "plant_credits",
+      "value": 300,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "300 to every attacker for a plant, even in a lost round."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "credit_cap",
+      "value": 9000,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "Credits cap at 9,000."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    },
+    {
+      "id": "half_start_credits",
+      "value": 800,
+      "unit": "credits",
+      "kind": "game_rule",
+      "sources": [
+        {
+          "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+          "title": "Valorant Economy Guide: The System Pro Teams Use",
+          "author_or_site": "Bonkar (NRG head coach), GOACHING",
+          "date": null,
+          "date_note": "undated; copyright 2026",
+          "kind": "game_rule",
+          "checked_on": "2026-11-18",
+          "what_it_supports": "800 at the start of each half."
+        }
+      ],
+      "patch_range": {
+        "from": "13.10",
+        "review_by": "next_act"
+      }
+    }
+  ]
+}

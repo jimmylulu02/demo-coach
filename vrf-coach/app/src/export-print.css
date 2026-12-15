@@ -1,0 +1,440 @@
+/* Fixed light, offline report layout. This stylesheet is embedded in each export. */
+@page {
+  size: A4 portrait;
+  margin: 16mm;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+.export-document {
+  margin: 0;
+  padding: 24px;
+  background: var(--dc-surface);
+  color: var(--dc-text);
+  font: 13px/1.6 var(--dc-font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.export-document main {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+}
+.export-header {
+  border-bottom: 2px solid var(--dc-accent);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+}
+.export-header .brand {
+  padding: 0 0 10px;
+}
+.export-header h1 {
+  font-size: 26px;
+}
+.export-player {
+  margin-top: 12px;
+}
+.export-document .overview {
+  display: block;
+}
+.export-document .col {
+  min-width: 0;
+}
+.export-document .finding {
+  margin-bottom: 16px;
+}
+.export-document .strengths,
+.export-document .stats {
+  margin-bottom: 20px;
+}
+.export-document .f-title {
+  font-size: 18px;
+}
+.export-document .s-body {
+  display: block;
+}
+.export-document .schip {
+  width: 100%;
+  box-sizing: border-box;
+  cursor: default;
+}
+.export-document .tbl-wrap {
+  overflow: visible;
+}
+.export-document table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.export-document th,
+.export-document td {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.export-document table.rr {
+  min-width: 0;
+  table-layout: fixed;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.export-document table.rr th,
+.export-document table.rr td {
+  padding: 7px 5px;
+}
+.export-document .rr .c-rn {
+  width: 6%;
+}
+.export-document .rr .c-sc {
+  width: 7%;
+}
+.export-document .rr .c-ex {
+  width: 14%;
+}
+.export-document .rr .c-site {
+  width: 6%;
+}
+.export-document .rr .c-pl {
+  width: 14%;
+}
+.export-document .rr .c-res {
+  width: 13%;
+}
+.export-document .rr .c-def {
+  width: 26%;
+}
+.export-document .rr .setup {
+  overflow-wrap: anywhere;
+}
+.export-document .sitem,
+.export-document .rbtn {
+  cursor: default;
+  white-space: normal;
+}
+.export-document .team-block {
+  padding: 12px;
+  margin-top: 20px;
+  break-inside: auto;
+}
+.export-document .team-head {
+  flex-wrap: wrap;
+}
+.export-document .teamwork-row {
+  grid-template-columns: minmax(0, 1fr) max-content;
+  break-inside: avoid;
+}
+.export-document .teamwork-row .rstrip {
+  grid-column: 1 / -1;
+}
+.export-document .teamwork-row svg {
+  max-width: 100%;
+  height: auto;
+}
+.export-document .rchip {
+  text-align: center;
+}
+.export-document .rs-row {
+  flex-wrap: wrap;
+}
+.export-document .evidence li,
+.export-document .coach-evidence li {
+  break-inside: avoid;
+}
+.export-document .trend svg {
+  max-width: 100%;
+}
+.export-document .mbar svg {
+  width: 100%;
+}
+.export-document .mt {
+  font-size: 11px;
+}
+
+.export-document .export-ai > h2 small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.export-document .export-matches,
+.export-document .export-rounds,
+.export-document .export-ai {
+  margin-top: 28px;
+}
+.export-footer {
+  border-top: 1px solid var(--dc-line);
+  margin-top: 32px;
+  padding-top: 12px;
+  color: var(--dc-text-2);
+  font-size: 11px;
+}
+.export-footer p + p {
+  margin-top: 8px;
+}
+@media print {
+  .export-document {
+    padding: 0;
+    background: var(
+      --dc-surface
+    ); /* paper stays near-white; the cream window colour is for screens */
+  }
+  .export-document main {
+    max-width: 100%;
+  }
+  .export-document tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .export-document thead {
+    display: table-header-group;
+  }
+  .export-document h2,
+  .export-document h3,
+  .export-document h4,
+  .export-document .f-head {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .export-document .export-rounds {
+    break-before: page;
+  }
+  /* The AI section follows on the same page: a forced break left page 3 holding
+     only the short match-stats card (P3-7 note). */
+  .export-document .export-ai > h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .export-document .finding {
+    break-inside: auto;
+  }
+}
+
+.export-document .rbtn {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+}
+.export-document .rr .rn {
+  white-space: nowrap;
+}
+
+.export-document .print-round-row {
+  display: block;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.export-document .print-round-row table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.export-document .print-round-row td {
+  border-bottom: 1px solid var(--dc-line);
+}
+.export-document .print-round-heading {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.export-document .sec-title { break-after: avoid; page-break-after: avoid; }
+.export-document .rstrip,
+.export-document .f-fix { break-inside: avoid; page-break-inside: avoid; }
+.export-footer {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* TA-4 phase 3: the team section of the export. Each card's static schematic (TEAM_ASSESSMENT 3.7, 3.8): the
+   picture is drawn SVG over the map image; the desktop variant (720) by default, the phone variant (343) on narrow
+   screens. The SVG keeps its proportions; the map sits in percent of the picture. */
+.export-document .ta-fig {
+  margin: 10px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.export-document .ta-fig-v {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.export-document .ta-fig-mobile {
+  display: none;
+}
+.export-document .ta-fig-map {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.export-document .ta-fig-map img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  display: block;
+}
+.export-document .ta-fig-svg {
+  position: relative;
+}
+.export-document .ta-fig-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.export-document .ta-sub {
+  margin: 10px 0 4px;
+}
+.export-document .ta-cites-text,
+.export-document .ta-no-fig {
+  color: var(--dc-text-2);
+}
+.export-document .ta-list-rows {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+.export-document .ta-card {
+  break-inside: auto;
+}
+@media (max-width: 600px) {
+  .export-document .ta-fig-desktop {
+    display: none;
+  }
+  .export-document .ta-fig-mobile {
+    display: block;
+  }
+}
+/* TD-3: the level columns, the open coach view and the time points in the export */
+.export-document .rr .c-extra {
+  width: 27%;
+}
+.export-document .rr .c-line {
+  width: auto;
+}
+.export-document .lv-coach {
+  position: static;
+  max-width: none;
+}
+.export-document .lv-coach,
+.export-document .lv-tl-export {
+  font-size: 10px;
+  break-inside: auto;
+}
+.export-document .lv-tl button,
+.export-document .lv-tl .lv-row {
+  grid-template-columns: 52px auto 1fr;
+  padding: 1px 4px;
+}
+.export-document .lv-appendix {
+  margin-top: 20px;
+}
+/* TD-4b: the Detailed export's coach notes appendix (each note once; the rounds cite it by number) */
+.export-document .lv-notes-appendix {
+  margin-top: 20px;
+  font-size: 10px;
+}
+.export-document .lv-notes-appendix ol {
+  list-style: none;
+  padding-left: 0;
+}
+.export-document .lv-note-entry {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+/* P5-2 (TD-4b note 4): the notes' source list was one size larger than the 10 px note text (it kept the App's 11 px);
+   on paper it is secondary, one step smaller than the text */
+.export-document .lv-src {
+  font-size: 0.9em;
+}
+.export-document .lv-note-ref {
+  color: var(--dc-text-2);
+  white-space: nowrap;
+}
+/* TD-4b: a round's table row, each coach view item, each time point and each appendix note stay on one page. The
+   App's PDF (WebKit's native print) ignores break-inside inside a flex or grid container, so on paper the team block,
+   the coach view list and the time point lists are plain blocks (their gaps become margins). */
+@media print {
+  .export-document .team-block {
+    display: block;
+  }
+  .export-document .team-block > * + * {
+    margin-top: 12px;
+  }
+  .export-document .lv-coach > ul,
+  .export-document .lv-tl {
+    display: block;
+  }
+  .export-document .lv-coach > ul > li + li {
+    margin-top: 8px;
+  }
+  .export-document .lv-tl > li + li {
+    margin-top: 2px;
+  }
+  .export-document .print-round-row > table.rr,
+  .export-document .lv-coach li,
+  .export-document .lv-tl li,
+  .export-document .lv-note-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .export-document .lv-coach > summary,
+  .export-document .lv-note-entry > b {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  /* Detailed: the round's coach view and time points may go on over the page break (the row itself does not) */
+  .export-document .print-round-row:has(.lv-coach) {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+}
+/* P5-5 (user 2026-12-13, option 1): the AI report issue card in the export. The round figure is the app's compact cells
+   (26 × 32, numbers 11 px, site tags 9 px) everywhere. On screen the card body is a size container, so the HTML gets the
+   app's layout B (styles.css "P5-4 issue card layout B": text left from the top, figure right; at the 760 px page the text
+   is 380 px beside a 330 px figure). On paper (630 px wide) the figure goes under the full-width text, two or more
+   matches in two columns. The card body is a plain block in print: WebKit's print ignores break-inside inside a flex
+   container, and the figure of a multi-match card was drawn over the evidence on the next page (06-three-en,
+   07-three-zh, 08-five-zh before P5-5). */
+@media screen {
+  .export-document .coach-issue-body {
+    container-type: inline-size;
+  }
+}
+.export-document .coach-grid .rstrip-cells {
+  gap: 3px;
+}
+.export-document .coach-grid .rcell {
+  width: 26px;
+  height: 32px;
+  cursor: default;
+}
+.export-document .coach-grid .rcell b {
+  font-size: 11px;
+}
+.export-document .coach-grid .rcell small {
+  font-size: 9px;
+  min-height: 10px;
+}
+@media print {
+  .export-document .coach-issue-body {
+    display: block;
+  }
+  .export-document .coach-issue-body > * + * {
+    margin-top: 16px;
+  }
+  /* the text column too (its grid gap becomes margins): as a grid, WebKit's print stretched more lines inside its
+     paragraphs (13 against 7 before P5-5 over the 12 sample reports; 11 as a block) */
+  .export-document .coach-copy {
+    display: block;
+  }
+  .export-document .coach-copy > * + * {
+    margin-top: 12px;
+  }
+  .export-document .coach-grid > .rstrip {
+    padding-inline: 0;
+  }
+  .export-document .coach-grid > .rstrip:has(> .rstrip-group + .rstrip-group) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+  .export-document .coach-grid > .rstrip > .rstrip-legend {
+    grid-column: 1 / -1;
+  }
+}

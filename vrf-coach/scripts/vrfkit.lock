@@ -1,0 +1,6 @@
+# Pinned vrfkit release. Change only after re-running the step-0 validation on the new version.
+VRFKIT_VERSION=v0.8.0
+VRFKIT_COMMIT=adb7e600316007f72e0c14506eab48ddb4900fcc
+VRFKIT_REPO=https://github.com/yakisoba0728/vrfkit
+VRFKIT_RUST_TOOLCHAIN=1.86.0
+VRFKIT_WINDOWS_ZIP=vrfkit-v0.8.0-windows-x64.zip

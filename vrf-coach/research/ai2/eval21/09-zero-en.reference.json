@@ -1,0 +1,42 @@
+{
+ "contract": "2.1",
+ "language": "en",
+ "summary": "M1 on Sunset, won 13 to 2. No team problem reached the local bar in this match. On defense both sites were held at the early check in 10 of 12 rounds; keep that.",
+ "issues": [],
+ "strengths": [
+  {
+   "principle": "def_setup_cover",
+   "title": "Both sites held early",
+   "observed": "In 10 of 12 defense rounds each site still had at least one player at the early check, for example M1 R1 (A 2, B 1) and M1 R2 (A 1, B 3).",
+   "why": "Attackers had to fight someone on whichever site they hit instead of planting on an empty site.",
+   "keep": [
+    "Keep one player on each site until the first sign of the hit",
+    "Rotate after you see or hear the hit, not before"
+   ],
+   "you": null,
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 2,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 3,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 5,
+     "fact": "def.empty15"
+    }
+   ]
+  }
+ ],
+ "next_match": []
+}

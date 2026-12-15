@@ -1,0 +1,121 @@
+# Same questions as docs/public/FEEDBACK_FORM.en.md: change both together.
+name: Feedback (about 5 minutes)
+description: Tell us how Demo Coach worked for you. Every question is optional.
+title: "Feedback: "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Demo Coach! Every question is optional. This is a public page: please don't include replay files, Riot IDs, account IDs, or folder paths that show your name (including in error messages and screenshots).
+
+  - type: markdown
+    attributes:
+      value: "### 1. Setup"
+  - type: input
+    id: version
+    attributes:
+      label: Demo Coach version (Settings → About)
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options: ["Windows 11", "Windows 10", "Other / not sure"]
+  - type: dropdown
+    id: install
+    attributes:
+      label: Did installation work?
+      options: ["Yes", "Yes, after the SmartScreen warning", "No"]
+  - type: textarea
+    id: install-problem
+    attributes:
+      label: If it didn't work, what happened?
+
+  - type: markdown
+    attributes:
+      value: "### 2. Replays"
+  - type: input
+    id: replays
+    attributes:
+      label: How many replays did you import?
+  - type: textarea
+    id: import-errors
+    attributes:
+      label: Did any fail? If so, copy the error text
+      description: Remove folder paths that show your name.
+
+  - type: markdown
+    attributes:
+      value: "### 3. The report"
+  - type: dropdown
+    id: top-problem
+    attributes:
+      label: How well did the top problem match how you actually played?
+      options: ["Spot on", "Mostly", "Not really", "Not at all"]
+  - type: textarea
+    id: wrong-number
+    attributes:
+      label: Was any number clearly wrong or surprising? Which one, and why do you think so?
+  - type: textarea
+    id: hard-to-understand
+    attributes:
+      label: Was anything hard to understand?
+
+  - type: markdown
+    attributes:
+      value: "### 4. Round review and 2D replay"
+  - type: dropdown
+    id: round-review
+    attributes:
+      label: How useful was the round review?
+      options: ["Very", "Somewhat", "Not really", "Didn't use it"]
+  - type: dropdown
+    id: team-assessment
+    attributes:
+      label: Did the team assessment (To fix, Done well) look right?
+      options: ["Yes", "Mostly", "Not really", "Didn't look at it"]
+  - type: dropdown
+    id: side-by-side
+    attributes:
+      label: Did the side-by-side replay (actual vs. ideal) help?
+      options: ["A lot", "Somewhat", "Not really", "Didn't use it"]
+  - type: dropdown
+    id: replay-2d
+    attributes:
+      label: Did the 2D replay match what you remember from the match?
+      options: ["Yes", "Mostly", "No", "Didn't use it"]
+
+  - type: markdown
+    attributes:
+      value: "### 5. AI coach (only if you tried it)"
+  - type: input
+    id: ai-setup
+    attributes:
+      label: Provider, model and detail level (Simple / Standard / Detailed)
+  - type: dropdown
+    id: ai-confirmation
+    attributes:
+      label: Before you sent it, were the confirmation dialog and the cost estimate clear?
+      options: ["Yes", "Partly", "No"]
+  - type: dropdown
+    id: ai-useful
+    attributes:
+      label: Was the advice useful for how your team plays?
+      options: ["Very", "Somewhat", "Not really"]
+
+  - type: markdown
+    attributes:
+      value: "### 6. Overall"
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would you use Demo Coach again after your matches?
+      options: ["Yes", "Maybe", "No"]
+  - type: textarea
+    id: change-first
+    attributes:
+      label: The one thing you'd change first
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else

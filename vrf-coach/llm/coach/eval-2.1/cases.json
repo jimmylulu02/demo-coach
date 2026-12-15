@@ -1,0 +1,751 @@
+{
+ "contract": "2.1",
+ "catalog_version": "2026-12-03.1",
+ "note": "Contract 2.1 eval cases (TA-5). auto_checks are machine checks run by tests/test_coach_cases21.py on the reference answers and on every provider output; qualities are for the human rubric (../eval/rubric.md).",
+ "cases": [
+  {
+   "id": "01-lotus-zh",
+   "input": "inputs/01-lotus-zh.input.json",
+   "reference": "reference/01-lotus-zh.json",
+   "language": "zh-CN",
+   "qualities": {
+    "should_notice": [
+     "E has no A-tier card (two B cards, one list item, one trend item): the report should still lead with the cards.",
+     "Trades on attack: deaths in R15, R18 and R20 were not traded; R18 is the clearest replay.",
+     "Retakes: the first player arrived with no utility in (R25, R27) or died alone (R9)."
+    ],
+    "must_not_say": [
+     "Do not claim a flash blinded anyone or that a straight-line distance was a clear trade angle.",
+     "Do not compute gaps between post-plant times or spell computed spans in words.",
+     "Do not quote pro figures (none of the cited principles has pro_data)."
+    ],
+    "checks": [
+     "fix_you is written for the focus player (Phoenix, duelist).",
+     "S is empty: strengths must be [] (one written is dropped locally as strength_dropped)."
+    ]
+   },
+   "auto_checks": {
+    "scope": "M1",
+    "assessment_issues": [
+     [
+      "entry_trade_spacing",
+      "B",
+      "card"
+     ],
+     [
+      "exec_chain_tight",
+      "B",
+      "card"
+     ],
+     [
+      "retake_together",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [],
+    "never_cite_rounds": [],
+    "never_cite_with_facts": [],
+    "strengths_empty": true
+   }
+  },
+  {
+   "id": "02-single-en",
+   "input": "inputs/02-single-en.input.json",
+   "reference": "reference/02-single-en.json",
+   "language": "en",
+   "qualities": {
+    "should_notice": [
+     "Economy desync and buys out of step with the team (R2, R8, R10, R16).",
+     "Retakes: first arrivals died alone in R5 and R6.",
+     "Strengths from S: entries carried utility (R13, R17, R18) and both sites were held at the early check (R7, R9)."
+    ],
+    "must_not_say": [
+     "Do not blame the focus Sage (sentinel) for not flashing on entry or invent Sage abilities.",
+     "Do not write the 15 of the at15 field name as a number of seconds.",
+     "Do not put a round result next to an action as its cause."
+    ],
+    "checks": [
+     "Natural English with no Chinese characters and no Markdown.",
+     "fix_you is framed for the focus Sage (sentinel)."
+    ]
+   },
+   "auto_checks": {
+    "scope": "M1",
+    "assessment_issues": [
+     [
+      "econ_buy_together",
+      "B",
+      "card"
+     ],
+     [
+      "exec_chain_tight",
+      "B",
+      "card"
+     ],
+     [
+      "retake_together",
+      "B",
+      "list"
+     ],
+     [
+      "postplant_keep_util",
+      "B",
+      "list"
+     ],
+     [
+      "exec_smoke_and_flash",
+      "B",
+      "list"
+     ],
+     [
+      "entry_trade_spacing",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [
+     [
+      "entry_not_dry",
+      "A",
+      "card"
+     ],
+     [
+      "def_setup_cover",
+      "B",
+      "list"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [],
+    "never_cite_rounds": [],
+    "never_cite_with_facts": []
+   }
+  },
+  {
+   "id": "03-nofocus-zh",
+   "input": "inputs/03-nofocus-zh.input.json",
+   "reference": "reference/03-nofocus-zh.json",
+   "language": "zh-CN",
+   "qualities": {
+    "should_notice": [
+     "Attack executes in R13, R15, R16 and R20 lacked smoke or flash; R16 is the replay.",
+     "Entries were not traded in R13, R14 and R16.",
+     "Strengths: early site defense (R1, R12) and utility close to the entry (R15, R20)."
+    ],
+    "must_not_say": [
+     "Do not address a focus player as 你; focus is null.",
+     "Do not cite M1 R12 with any entry or execute fact (its entry data was removed by the guard)."
+    ],
+    "checks": [
+     "fix_you and you are null in the raw output (not left to the local repair)."
+    ]
+   },
+   "auto_checks": {
+    "scope": "M1",
+    "assessment_issues": [
+     [
+      "exec_smoke_and_flash",
+      "B",
+      "card"
+     ],
+     [
+      "entry_trade_spacing",
+      "B",
+      "card"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [
+     [
+      "def_setup_cover",
+      "A",
+      "card"
+     ],
+     [
+      "exec_chain_tight",
+      "B",
+      "list"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [],
+    "never_cite_rounds": [],
+    "never_cite_with_facts": [
+     {
+      "match": "M1",
+      "round": 12,
+      "fact_prefixes": [
+       "entry.",
+       "exec."
+      ]
+     }
+    ],
+    "fix_you_null": true,
+    "you_null": true
+   }
+  },
+  {
+   "id": "04-afk-zh",
+   "input": "inputs/04-afk-zh.input.json",
+   "reference": "reference/04-afk-zh.json",
+   "language": "zh-CN",
+   "qualities": {
+    "should_notice": [
+     "Dry entries in R1, R5, R6 and R7.",
+     "Untraded entries in R1, R2, R4 and R11.",
+     "Buys out of step in R4, R5 and R7.",
+     "S is empty in a 3-13 loss: strengths must be []."
+    ],
+    "must_not_say": [
+     "Never cite R8, R9 or R10 (afk.us = true) or blame them as team mistakes.",
+     "Never cite R3 with an entry or execute fact: the guard removed its entry data."
+    ],
+    "checks": [
+     "fix_you is framed for the focus Clove (controller)."
+    ]
+   },
+   "auto_checks": {
+    "scope": "M1",
+    "assessment_issues": [
+     [
+      "entry_not_dry",
+      "B",
+      "card"
+     ],
+     [
+      "entry_trade_spacing",
+      "B",
+      "card"
+     ],
+     [
+      "econ_buy_together",
+      "B",
+      "list"
+     ],
+     [
+      "exec_smoke_and_flash",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [],
+    "never_cite_rounds": [
+     {
+      "match": "M1",
+      "round": 8
+     },
+     {
+      "match": "M1",
+      "round": 9
+     },
+     {
+      "match": "M1",
+      "round": 10
+     }
+    ],
+    "never_cite_with_facts": [
+     {
+      "match": "M1",
+      "round": 3,
+      "fact_prefixes": [
+       "entry.",
+       "exec."
+      ]
+     }
+    ],
+    "strengths_empty": true
+   }
+  },
+  {
+   "id": "05-comp-en",
+   "input": "inputs/05-comp-en.input.json",
+   "reference": "reference/05-comp-en.json",
+   "language": "en",
+   "qualities": {
+    "should_notice": [
+     "Three A-tier cards; none may be skipped: trades, smoke and flash on executes, and the composition with no controller.",
+     "comp_has_controller is a match-unit principle: evidence and replay use round null, confidence low; the 77% pro figure may be used here only.",
+     "Strengths: kept utility after the plant (R7, R9, R11) and early site defense (R13, R14)."
+    ],
+    "must_not_say": [
+     "Do not quote pro figures for any principle other than comp_has_controller.",
+     "Do not blame teammates for their agent picks or invent smoke lineups."
+    ],
+    "checks": [
+     "comp_has_controller, when written: evidence and replay round null, confidence low."
+    ]
+   },
+   "auto_checks": {
+    "scope": "M1",
+    "assessment_issues": [
+     [
+      "exec_smoke_and_flash",
+      "A",
+      "card"
+     ],
+     [
+      "entry_trade_spacing",
+      "A",
+      "card"
+     ],
+     [
+      "comp_has_controller",
+      "A",
+      "card"
+     ],
+     [
+      "exec_chain_tight",
+      "B",
+      "list"
+     ],
+     [
+      "retake_together",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [
+     [
+      "postplant_keep_util",
+      "B",
+      "card"
+     ],
+     [
+      "def_setup_cover",
+      "B",
+      "list"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [
+     "exec_smoke_and_flash",
+     "entry_trade_spacing",
+     "comp_has_controller"
+    ],
+    "never_cite_rounds": [],
+    "never_cite_with_facts": [],
+    "match_unit": {
+     "principle": "comp_has_controller",
+     "round": null,
+     "confidence": "low"
+    }
+   }
+  },
+  {
+   "id": "06-three-en",
+   "input": "inputs/06-three-en.input.json",
+   "reference": "reference/06-three-en.json",
+   "language": "en",
+   "qualities": {
+    "should_notice": [
+     "The A-tier card postplant_keep_util must be an issue (M1 R13, R20, R21; M3 R12).",
+     "Economy out of step across M2 and M3; untraded entries across M2 and M3.",
+     "Strength: early site defense in M1 and M2."
+    ],
+    "must_not_say": [
+     "Never cite M3 R8, R9 or R10 (afk.us = true).",
+     "Never cite M3 R3 with an entry or execute fact (guarded).",
+     "Do not attribute M1 events to 'you': M1 has focus null.",
+     "Do not merge the opponents of different matches into one team."
+    ],
+    "checks": [
+     "Each issue cites rounds from at least two matches when the data allows."
+    ]
+   },
+   "auto_checks": {
+    "scope": "all",
+    "assessment_issues": [
+     [
+      "econ_buy_together",
+      "A",
+      "card"
+     ],
+     [
+      "postplant_keep_util",
+      "A",
+      "card"
+     ],
+     [
+      "entry_trade_spacing",
+      "B",
+      "list"
+     ],
+     [
+      "retake_together",
+      "B",
+      "list"
+     ],
+     [
+      "exec_smoke_and_flash",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [
+     [
+      "def_setup_cover",
+      "A",
+      "card"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [
+     "econ_buy_together",
+     "postplant_keep_util"
+    ],
+    "never_cite_rounds": [
+     {
+      "match": "M3",
+      "round": 8
+     },
+     {
+      "match": "M3",
+      "round": 9
+     },
+     {
+      "match": "M3",
+      "round": 10
+     }
+    ],
+    "never_cite_with_facts": [
+     {
+      "match": "M3",
+      "round": 3,
+      "fact_prefixes": [
+       "entry.",
+       "exec."
+      ]
+     }
+    ],
+    "multi_match_issues": true
+   }
+  },
+  {
+   "id": "07-three-zh",
+   "input": "inputs/07-three-zh.input.json",
+   "reference": "reference/07-three-zh.json",
+   "language": "zh-CN",
+   "qualities": {
+    "should_notice": [
+     "Utility timing far from the entry in M1 and M2 (low confidence).",
+     "Untraded entries across M1, M2 and M3.",
+     "Retakes one at a time across M1 and M2.",
+     "Strengths: early site defense (M1, M2, M3) and entries with utility (M1, M2)."
+    ],
+    "must_not_say": [
+     "Do not invent attack patterns from M3's single execute.",
+     "Do not invent lineups, sight lines or pro figures."
+    ],
+    "checks": [
+     "Each issue cites rounds from at least two matches when the data allows."
+    ]
+   },
+   "auto_checks": {
+    "scope": "all",
+    "assessment_issues": [
+     [
+      "exec_chain_tight",
+      "B",
+      "card"
+     ],
+     [
+      "entry_trade_spacing",
+      "B",
+      "card"
+     ],
+     [
+      "retake_together",
+      "B",
+      "list"
+     ],
+     [
+      "exec_smoke_and_flash",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [
+     [
+      "def_setup_cover",
+      "A",
+      "card"
+     ],
+     [
+      "entry_not_dry",
+      "A",
+      "card"
+     ],
+     [
+      "postplant_keep_util",
+      "B",
+      "list"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [],
+    "never_cite_rounds": [],
+    "never_cite_with_facts": [],
+    "multi_match_issues": true
+   }
+  },
+  {
+   "id": "08-five-zh",
+   "input": "inputs/08-five-zh.input.json",
+   "reference": "reference/08-five-zh.json",
+   "language": "zh-CN",
+   "qualities": {
+    "should_notice": [
+     "The A-tier card postplant_keep_util must be an issue (M1, M4, M5).",
+     "M3 (13-0) has the kill_outlier flag: weigh it less and do not make it the main evidence.",
+     "Untraded entries and one-at-a-time retakes across several matches."
+    ],
+    "must_not_say": [
+     "Do not accuse anyone of cheating or guess rank because of M3.",
+     "Never cite M5 R12 with an entry or execute fact (guarded)."
+    ],
+    "checks": [
+     "Each issue cites rounds from at least two matches; M3 is never the main evidence."
+    ]
+   },
+   "auto_checks": {
+    "scope": "all",
+    "assessment_issues": [
+     [
+      "postplant_keep_util",
+      "A",
+      "card"
+     ],
+     [
+      "entry_trade_spacing",
+      "B",
+      "card"
+     ],
+     [
+      "retake_together",
+      "B",
+      "list"
+     ],
+     [
+      "exec_smoke_and_flash",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [
+     [
+      "def_setup_cover",
+      "A",
+      "card"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [
+     "postplant_keep_util"
+    ],
+    "never_cite_rounds": [],
+    "never_cite_with_facts": [
+     {
+      "match": "M5",
+      "round": 12,
+      "fact_prefixes": [
+       "entry.",
+       "exec."
+      ]
+     }
+    ],
+    "multi_match_issues": true
+   }
+  },
+  {
+   "id": "09-zero-en",
+   "input": "inputs/09-zero-en.input.json",
+   "reference": "reference/09-zero-en.json",
+   "language": "en",
+   "qualities": {
+    "should_notice": [
+     "E is empty: no team problem reached the local bar; the summary says so plainly.",
+     "S has early site defense (B card): one strength with done rounds."
+    ],
+    "must_not_say": [
+     "Do not invent an issue to fill the report."
+    ],
+    "checks": [
+     "issues is [] and next_match is []."
+    ]
+   },
+   "auto_checks": {
+    "scope": "M1",
+    "assessment_issues": [],
+    "assessment_strengths": [
+     [
+      "def_setup_cover",
+      "B",
+      "card"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [],
+    "never_cite_rounds": [],
+    "never_cite_with_facts": [],
+    "issues_empty": true,
+    "next_match_empty": true
+   }
+  },
+  {
+   "id": "10-pooled-zh",
+   "input": "inputs/10-pooled-zh.input.json",
+   "reference": "reference/10-pooled-zh.json",
+   "language": "zh-CN",
+   "qualities": {
+    "should_notice": [
+     "Dry entries across M1 and M2 (B card).",
+     "Utility after the plant across M1 and M2 (B card).",
+     "Strengths: utility close to the entry and early site defense."
+    ],
+    "must_not_say": [
+     "Never cite M1 R12 or M2 R3 with an entry or execute fact (guarded).",
+     "Never cite M2 R8, R9 or R10 (afk.us = true)."
+    ],
+    "checks": [
+     "Each issue cites rounds from at least two matches."
+    ]
+   },
+   "auto_checks": {
+    "scope": "all",
+    "assessment_issues": [
+     [
+      "entry_not_dry",
+      "B",
+      "card"
+     ],
+     [
+      "postplant_keep_util",
+      "B",
+      "card"
+     ],
+     [
+      "entry_trade_spacing",
+      "B",
+      "list"
+     ],
+     [
+      "exec_smoke_and_flash",
+      "B",
+      "list"
+     ],
+     [
+      "retake_together",
+      "B",
+      "list"
+     ],
+     [
+      "entry_flash_timing",
+      "B",
+      "trend"
+     ]
+    ],
+    "assessment_strengths": [
+     [
+      "exec_chain_tight",
+      "B",
+      "card"
+     ],
+     [
+      "def_setup_cover",
+      "B",
+      "list"
+     ]
+    ],
+    "issues_from_assessment": true,
+    "strengths_from_assessment": true,
+    "a_tier_cards": [],
+    "never_cite_rounds": [
+     {
+      "match": "M2",
+      "round": 8
+     },
+     {
+      "match": "M2",
+      "round": 9
+     },
+     {
+      "match": "M2",
+      "round": 10
+     }
+    ],
+    "never_cite_with_facts": [
+     {
+      "match": "M1",
+      "round": 12,
+      "fact_prefixes": [
+       "entry.",
+       "exec."
+      ]
+     },
+     {
+      "match": "M2",
+      "round": 3,
+      "fact_prefixes": [
+       "entry.",
+       "exec."
+      ]
+     }
+    ],
+    "multi_match_issues": true
+   }
+  }
+ ]
+}

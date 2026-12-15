@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Demo Coach for Valorant",
+  "version": "1.0.0-rc.1",
+  "identifier": "io.github.jimmylulu02.democoach",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Demo Coach for Valorant",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost http://127.0.0.1:1420 ws://127.0.0.1:1420"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128_2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/vrfkit"
+    ],
+    "resources": {
+      "../../docs/public/LICENSE": "licenses/LICENSE",
+      "../../docs/public/NOTICE": "licenses/NOTICE",
+      "../../docs/public/THIRD_PARTY_LIST.md": "licenses/THIRD_PARTY_LIST.md",
+      "../../docs/public/THIRD_PARTY_LICENSES.txt": "licenses/THIRD_PARTY_LICENSES.txt",
+      "../src/assets/fonts/OFL.txt": "licenses/fonts/ChakraPetch-OFL.txt",
+      "resources/vrfkit/LICENSE": "licenses/vrfkit/LICENSE",
+      "resources/vrfkit/NOTICE.md": "licenses/vrfkit/NOTICE.md"
+    },
+    "publisher": "Demo Coach for Valorant contributors",
+    "copyright": "Copyright © 2026 Demo Coach for Valorant contributors",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/jimmylulu02/demo-coach",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "SimpChinese"
+        ],
+        "displayLanguageSelector": false
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEM3NTQwOUZFN0U1NTI3NkUKUldSdUoxVisvZ2xVeHhFbVZiVytCUFA0RmFJRnZDZGpQeUY5RkpMNmlHZXJTQXdEN0x2WW1rbjkK",
+      "endpoints": [
+        "https://github.com/jimmylulu02/demo-coach/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true,
+      "allowDowngrades": false,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

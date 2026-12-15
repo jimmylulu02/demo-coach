@@ -1,0 +1,157 @@
+{
+  "contract": "2.0",
+  "language": "en",
+  "summary": "This 4-13 loss on Fracture was driven by untraded attack fights, staggered defense retakes, and playing without a controller. Tighten attack trade spacing first, group with utility on retakes, and cover smokes in agent select.",
+  "issues": [
+    {
+      "principle": "entry_trade_spacing",
+      "title": "Stay close enough to trade entries",
+      "observed": "Only 3 of 47 attack deaths were traded within 3 seconds, and both early entry deaths went untraded.\nIn R1 Sage entered B at 1:25 and died 4.6 seconds later at B Link with the nearest teammate 22 m away, leading to 5 untraded deaths. In R5 Killjoy entered A at 1:34 and died 1.6 seconds later at A Door, also untraded.\nIn R2 enemy Clove killed you, Killjoy, and Neon in quick succession at A Drop and A site with 0 trades, and R3 ended with 5 untraded deaths at B Tree.",
+      "fix_team": "Send Neon first with a second player right behind so any contact is traded at once. Keep the entry pair within re-peek range instead of spreading across split lanes before site is taken.",
+      "fix_you": "You died 9 times on attack with 0 traded. As KAY/O, move right behind the first entrant after throwing your utility so you and the duelist can trade each other immediately.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 1,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "match": "M1",
+          "round": 5,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "match": "M1",
+          "round": 2,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 3,
+          "fact": "round.deaths_traded"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 5,
+        "fact": "entry.traded_3s"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "retake_together",
+      "title": "Regroup and throw utility before retaking",
+      "observed": "The enemy planted 5 times on our defense and we defused 0.\nIn 3 of 4 retakes with arrivals (R13, R16, R17) nobody used utility before the first player arrived, and in R15 and R16 the first retaker died alone.\nIn R13 all 5 defenders were alive at plant, yet you, Killjoy, and Neon arrived at +10.8, +14.8, and +18.8 with no utility first and ran out of time. In R16 you arrived alone at +13.3 and died at +14.3 before anyone joined.",
+      "fix_team": "The spike gives 45 seconds and a full defuse takes 7, so stop trickling in. Meet outside site first, lead with flash or recon, and swing together rather than feeding isolated duels.",
+      "fix_you": "You were the first retaker twice and died alone once in R16. As KAY/O, wait for a teammate before stepping onto site and open the retake with your flash or recon.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 13,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M1",
+          "round": 16,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M1",
+          "round": 17,
+          "fact": "retake.util_before"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 13,
+        "fact": "retake.arrivals"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "comp_has_controller",
+      "title": "Field a controller for site smokes",
+      "observed": "Our lineup had 0 controllers alongside 3 sentinels (Killjoy, Sage, Vyse), 1 duelist, and 1 initiator, while the enemy fielded 2 controllers.\nAt Champions, Omen alone had a 77% pick rate because teams rely on smokes to block defender angles on hits and retakes; without a controller, we lacked smokes all match.",
+      "fix_team": "Aim for at least 1 controller in agent select instead of stacking 3 sentinels, so site hits and retakes have smokes to isolate angles.",
+      "fix_you": "In solo queue, when teammates lock multiple sentinels and leave controller open, consider filling a smoke agent yourself so the team can execute properly.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": null,
+          "fact": "comp.us"
+        },
+        {
+          "match": "M1",
+          "round": null,
+          "fact": "comp.them"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": null,
+        "fact": "comp.us"
+      },
+      "confidence": "low"
+    }
+  ],
+  "strengths": [
+    {
+      "principle": "postplant_keep_util",
+      "title": "Utility kept for every post-plant",
+      "text": "Our team kept post-plant utility in all 5 planted attack rounds, winning R7, R9, and R11.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 7,
+          "fact": "plant.post_util"
+        },
+        {
+          "match": "M1",
+          "round": 9,
+          "fact": "plant.post_util"
+        },
+        {
+          "match": "M1",
+          "round": 11,
+          "fact": "plant.post_util"
+        }
+      ]
+    },
+    {
+      "principle": "def_setup_cover",
+      "title": "Both sites covered on defense",
+      "text": "Both sites were covered early in all 5 defense rounds, including R13 and R14, even though the team lost the fights.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 13,
+          "fact": "def.empty15"
+        },
+        {
+          "match": "M1",
+          "round": 14,
+          "fact": "def.empty15"
+        }
+      ]
+    }
+  ],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "Stay right behind the first entrant so every attack contact is traded."
+    },
+    {
+      "issue": 1,
+      "text": "Wait outside site on retakes, open with flash or recon, then swing together."
+    },
+    {
+      "issue": 2,
+      "text": "Make sure the team has a controller before locking in."
+    }
+  ]
+}

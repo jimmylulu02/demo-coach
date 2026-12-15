@@ -1,0 +1,20 @@
+[package]
+name = "demo-coach-engine"
+version = "1.0.0-rc.1"
+license = "Apache-2.0"
+edition = "2021"
+rust-version = "1.86"
+
+[dependencies]
+duckdb = { version = "=1.4.5", features = ["bundled", "json", "parquet", "appender-arrow"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+tempfile = "3"
+regex = "1"
+ctrlc = "3"
+# PERF-5b: OS advisory locks (flock / LockFileEx) marking working directories as owned by a running process.
+# 0.13: rustix 1 and windows-sys 0.59, crates the App already builds.
+fs4 = "0.13"
+
+[profile.release]
+strip = "debuginfo"

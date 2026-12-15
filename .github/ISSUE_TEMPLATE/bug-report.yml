@@ -1,0 +1,36 @@
+name: Bug or build problem / 错误或构建问题
+description: Something does not work, or the app does not build from source. 程序出错，或者从源码构建失败。
+title: "Bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public page: please don't include replay files, Riot IDs, account IDs, or folder paths that show your name (including in error messages and screenshots).
+        这是公开页面：请不要附上回放文件、Riot ID、账号 ID，也不要在错误提示或截图里留出能看出你名字的文件夹路径。
+  - type: input
+    id: version
+    attributes:
+      label: Demo Coach version or commit / 版本（或源码提交号）
+      description: Settings → About, or `git rev-parse --short HEAD` when building from source. 设置 → 关于；从源码构建时运行 `git rev-parse --short HEAD`。
+  - type: input
+    id: system
+    attributes:
+      label: System / 系统
+      description: For example Windows 11 23H2, macOS 15.2. 例如 Windows 11 23H2、macOS 15.2。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect? / 发生了什么，本来应该怎样？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 怎么重现
+  - type: textarea
+    id: output
+    attributes:
+      label: Error text or build output / 错误提示或构建输出
+      description: Remove folder paths that show your name. 请删掉能看出你名字的文件夹路径。
+      render: text

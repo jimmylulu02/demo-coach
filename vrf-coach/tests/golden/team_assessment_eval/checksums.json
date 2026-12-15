@@ -1,0 +1,45 @@
+{
+  "01-lotus-zh.input.json": {
+    "M1": "172e761c11d4cd3331854cc0e3c831de581cfda2fc54a64762ae29e1c68b766c"
+  },
+  "02-single-en.input.json": {
+    "M1": "9438ced605d50a3edcb4a2846ec628037e6e11f6f143b2bf0a14614e42f1d328"
+  },
+  "03-nofocus-zh.input.json": {
+    "M1": "06edbb09ae507d886f5ab6f3eebbaf30020a45e0b9b3ad71bd9eba73b9f3611d"
+  },
+  "04-afk-zh.input.json": {
+    "M1": "492313f2357f3a58e935726667696af7a9c66326c1a2f5e8c5373d6407bf6874"
+  },
+  "05-comp-en.input.json": {
+    "M1": "4f05eb588f3e6abaf8aa0968b66eac73a1533aaab199ba3b47a377c66e982ad4"
+  },
+  "06-three-en.input.json": {
+    "M1": "8135e5a0e372d0a7bf8faeddc7ff05db7ee26f668860da38c1551f26d905a9c9",
+    "M2": "61cbc22eecc972ce75b04f92064cc50f79889e65f41632ce6df58f6e3db0098a",
+    "M3": "2b39493bdc4fedfa973385c8611dfb011a086aa2a2b5e1b40449790779dac67e",
+    "all": "329be87a916b358b469fc880c0da2e95c0f7e14a25220023a33a6be180c6e992"
+  },
+  "07-three-zh.input.json": {
+    "M1": "5c1aaecb8af59f52440d1dcee17653af5545be90a3f0f9df671740870f2ee2af",
+    "M2": "f54919c4a14595e2644999c996e5f49a9595dd01550e97411ba7d20d7eff5509",
+    "M3": "57618da5a6ef738fc127b1ab5ed79477654908614a745b88c8fba005000ccc37",
+    "all": "a520dbe744f7deeefc9c49331d34749fef96005e3285d12359c568a5205e2b33"
+  },
+  "08-five-zh.input.json": {
+    "M1": "8135e5a0e372d0a7bf8faeddc7ff05db7ee26f668860da38c1551f26d905a9c9",
+    "M2": "d6d688d3b6d768898e8f2342fa785f6eebac3d3184cf2802b7cb61f25b7b4aec",
+    "M3": "78ed205e02d8c3e1be9aa9cc478a5e7703bf1ead2da13e2518c299e21984dc16",
+    "M4": "8f1c223259345ef8b56ad7ca8f6357e05540a02dfa81588a0f850296e135d39a",
+    "M5": "189930bc039cff058749752ad9366480c522769d0df23a312f4d46e1815490ee",
+    "all": "447921630ce99f06a4dc6e31001aaa7ddc342d90a97e42e4b8120087ec31ac3d"
+  },
+  "09-zero-en.input.json": {
+    "M1": "028c3a6a96720187c00563949850a46bfc7f167adb3acb7571792fc7f0b9365c"
+  },
+  "10-pooled-zh.input.json": {
+    "M1": "06edbb09ae507d886f5ab6f3eebbaf30020a45e0b9b3ad71bd9eba73b9f3611d",
+    "M2": "d976b6a3a83e830231c4476fd5fa5e46668af869a89a246aa22ff71fd40dc9b1",
+    "all": "2453a9f3fe6b09521b57f255e19a22203a1f3c4612c03f55eb76830bae3a478c"
+  }
+}

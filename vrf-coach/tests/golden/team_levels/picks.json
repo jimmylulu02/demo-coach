@@ -1,0 +1,1200 @@
+{
+ "03a473ff": {
+  "Blue": {
+   "cap": 8,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 14,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 17,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 19,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 23,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 8,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 7,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 8,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 11,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 12,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 24,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    }
+   ]
+  }
+ },
+ "1a35fead": {
+  "Blue": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 14,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 17,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 2,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 4,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 5,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "1c6279a5": {
+  "Blue": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "sim"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 14,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 5,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 7,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 12,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "1ec8306c": {
+  "Blue": {
+   "cap": 5,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 10,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 5,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 2,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 4,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "4a1fad2d": {
+  "Blue": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 4,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 10,
+     "why": [
+      "sim"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 14,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 17,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 5,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 7,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 10,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "56562afd": {
+  "Blue": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "sim"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 17,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 8,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 9,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "9cf73d54": {
+  "Blue": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 14,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 19,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 20,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 2,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 8,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 10,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 11,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "b4bb658f": {
+  "Blue": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 10,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 14,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 18,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 2,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 5,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 7,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 10,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "bb7cd1af": {
+  "Blue": {
+   "cap": 8,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 9,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 18,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 21,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 23,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 29,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 8,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 12,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 22,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 28,
+     "why": [
+      "sim"
+     ]
+    },
+    {
+     "r": 29,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 30,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    }
+   ]
+  }
+ },
+ "bfd96ba4": {
+  "Blue": {
+   "cap": 5,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 2,
+     "why": [
+      "fill"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 5,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 4,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 7,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "ddbfe841": {
+  "Blue": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 4,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 17,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 6,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 4,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 11,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "e79d7399": {
+  "Blue": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 5,
+     "why": [
+      "sim"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 17,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 19,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 21,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 3,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 5,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 9,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    }
+   ]
+  }
+ },
+ "f951cd7b": {
+  "Blue": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "sim"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 15,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 17,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 18,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 21,
+     "why": [
+      "bad"
+     ]
+    }
+   ]
+  },
+  "Red": {
+   "cap": 7,
+   "one_side": false,
+   "rounds": [
+    {
+     "r": 1,
+     "why": [
+      "pistol",
+      "bad"
+     ]
+    },
+    {
+     "r": 2,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 6,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 8,
+     "why": [
+      "bad"
+     ]
+    },
+    {
+     "r": 10,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    },
+    {
+     "r": 13,
+     "why": [
+      "pistol"
+     ]
+    },
+    {
+     "r": 16,
+     "why": [
+      "bad",
+      "sim"
+     ]
+    }
+   ]
+  }
+ }
+}

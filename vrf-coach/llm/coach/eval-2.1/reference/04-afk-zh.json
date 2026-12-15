@@ -1,0 +1,137 @@
+{
+ "contract": "2.1",
+ "language": "zh-CN",
+ "summary": "这场裂变峡谷 3 比 13 输了，中间有 3 个回合我方有人挂机，这些回合没有算进来。最该改的是第一个进点的人常常没有技能配合就进去，倒下后也很少被补回；其次是全队一起起枪、一起存钱。",
+ "issues": [
+  {
+   "principle": "entry_not_dry",
+   "title": "技能到了再进点",
+   "observed": "除去挂机的回合，我方有进点的 6 个回合里，4 次进点前没有队友的技能，第一个进点的人自己到进点后 1 秒也没交。\n第 1 回合我方芮娜 1:25 进 B，这回合的烟是在进点之后才交的。\n第 5 回合芮娜 1:32 进 A、第 6 回合 1:28 进 B，技能也都是进点之后才到。\n第 7 回合芮娜 1:20 进 B，整个打点没交技能。",
+   "why": "第一个人什么都没有就冲进去，要一个人对付好几个守点的人，倒下了队友也接不上。",
+   "steps": [
+    "打点前说好谁第一个进、谁给他交技能",
+    "暮蝶先把烟交到进点的路上",
+    "等烟落下、盖可的闪光亮了，芮娜再出去"
+   ],
+   "fix_you": "这场你是全队唯一的控场，队友进点前你交技能 0 次。打点时先把烟交到进点的路上，再让芮娜进。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 5,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 6,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 7,
+     "fact": "entry.dry"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 1,
+    "fact": "entry.dry"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "entry_trade_spacing",
+   "title": "跟紧一点，倒下就补",
+   "observed": "除去挂机的回合，我方进攻倒下 37 次，只有 4 次在 3 秒内被补回。\n第 1、2 回合我方都是 5 人倒下，一个都没补回。\n第 4 回合打 A，对面捷风 1:28 到 1:17 连杀我方 5 人，没有一个被补回。\n第 11 回合我方 5 人倒下，同样没人被补回。",
+   "why": "倒下的人没被补回，人数就一直在掉。第二个人跟得近，才能在第一个人倒下时马上打回来。",
+   "steps": [
+    "进点两人一组，第二个人贴着芮娜走",
+    "芮娜倒下，第二个人马上打同一个位置",
+    "离队友太远就先停在点外等人"
+   ],
+   "fix_you": "这场你进攻倒下 8 次，只有 2 次被补回。交完烟后跟在芮娜身后，她倒下就补。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 2,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 4,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 11,
+     "fact": "round.deaths_traded"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 4,
+    "fact": "round.deaths_traded"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "econ_buy_together",
+   "title": "一起起枪，一起存钱",
+   "observed": "除去挂机的回合，13 个回合里有 3 次是有人起枪、有人存钱：第 4、5、7 回合。",
+   "why": "一半人有长枪、一半人拿手枪，这一回合很难打，下一回合大家的钱也对不上。",
+   "steps": [
+    "购买阶段先看全队的钱再买",
+    "两人以上起不了长枪，就全队一起存",
+    "在聊天里打一句起还是存，让大家跟上"
+   ],
+   "fix_you": "这场统计的 11 个回合里，你单独起枪、单独存钱都是 0 次。继续在购买阶段打字提醒队友，让大家一起起、一起存。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 4,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M1",
+     "round": 5,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M1",
+     "round": 7,
+     "fact": "buy.label"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 4,
+    "fact": "buy.label"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "烟落下、闪光亮了再进点"
+  },
+  {
+   "issue": 1,
+   "text": "第二个人贴着芮娜，倒下马上补"
+  },
+  {
+   "issue": 2,
+   "text": "两人起不了长枪就全队一起存"
+  }
+ ]
+}

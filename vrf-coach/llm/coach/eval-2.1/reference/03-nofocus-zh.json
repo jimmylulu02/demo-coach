@@ -1,0 +1,139 @@
+{
+ "contract": "2.1",
+ "language": "zh-CN",
+ "summary": "这场森寒冬港 13 比 8 赢下，问题集中在进攻：打点常常缺闪光或控制，倒下的人也很少在 3 秒内被补回。防守开局两个点都有人，技能交完马上进点，这两点继续保持。",
+ "issues": [
+  {
+   "principle": "exec_smoke_and_flash",
+   "title": "打点凑齐一烟一闪",
+   "observed": "进攻打点 6 次，4 次没凑齐一颗烟加一颗闪光或控制：缺烟 1 次，缺闪光或控制 3 次。\n第 13 回合手枪局打 A，只交了闪光，没有烟。\n第 16 回合打 B 交了火、侦察、烟和墙，没有闪光或控制。\n第 15、20 回合打点也都缺闪光或控制。",
+   "why": "一颗烟加一颗闪光是打点的底线。少一样，进点的人就得一个人面对好几个角度。",
+   "steps": [
+    "打点前暮蝶先把烟交进点",
+    "K/O 或不死鸟跟一颗闪光或控制",
+    "等烟和闪光都到了再一起进点"
+   ],
+   "fix_you": null,
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "exec.kinds"
+    },
+    {
+     "match": "M1",
+     "round": 15,
+     "fact": "exec.kinds"
+    },
+    {
+     "match": "M1",
+     "round": 16,
+     "fact": "exec.kinds"
+    },
+    {
+     "match": "M1",
+     "round": 20,
+     "fact": "exec.kinds"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 16,
+    "fact": "exec.kinds"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "entry_trade_spacing",
+   "title": "跟紧一点，倒下就补",
+   "observed": "我方进攻倒下 35 次，只有 6 次在 3 秒内被补回，倒下时离最近的队友中位 10.0 米。\n第 13 回合手枪局打 A，我方 5 人倒下，没有一个被补回。\n第 14 回合打 A 也是 5 人倒下，一个都没补回。\n第 16 回合打 B 倒下 5 人只补回 1 次，我方 K/O +0.8 秒倒在 B 点时离最近的队友 10 米。",
+   "why": "倒下的人没被补回，就是白白少一个人。第二个人跟得近，第一个倒下时能马上把对面换掉。",
+   "steps": [
+    "进点时让第二个人贴着第一个人走",
+    "看到第一个人倒下，马上打同一个位置",
+    "让其余人紧跟在后面，别拉散到两条路"
+   ],
+   "fix_you": null,
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 14,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 16,
+     "fact": "round.deaths_traded"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 14,
+    "fact": "round.deaths_traded"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [
+  {
+   "principle": "def_setup_cover",
+   "title": "开局两个点都有人",
+   "observed": "防守 12 回合，每回合开局检查时两个点都有人守，例如第 1 回合 A 点 3 人、B 点 1 人，第 12 回合 A 点 1 人、B 点 2 人。",
+   "why": "开局每个点都有人，对面往哪边来，守点的人就能早点报出来，给队友留出转点的时间。",
+   "keep": [
+    "对面露面或交技能之前，别离开自己的点"
+   ],
+   "you": null,
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 12,
+     "fact": "def.empty15"
+    }
+   ]
+  },
+  {
+   "principle": "exec_chain_tight",
+   "title": "技能交完马上进点",
+   "observed": "有队友技能配合的 4 次进点里，3 次最后一个技能交出后 3 秒内就有人进去，中位 1.7 秒。第 15 回合我方暮蝶的烟交出后 1.6 秒捷风就进了 B，第 20 回合 K/O 的侦察后 1.7 秒捷风进了 A。",
+   "why": "技能刚落地就进去，正好趁它还管用的时候打。",
+   "keep": [
+    "技能落地后马上进点，不要等",
+    "下一步：打点时补上一颗闪光或控制"
+   ],
+   "you": null,
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 15,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 20,
+     "fact": "entry.support_last_s"
+    }
+   ]
+  }
+ ],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "打点前凑齐一颗烟和一颗闪光再进"
+  },
+  {
+   "issue": 1,
+   "text": "第二个人贴着进点的人，倒下马上补"
+  }
+ ]
+}

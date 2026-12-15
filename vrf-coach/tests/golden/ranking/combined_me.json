@@ -1,0 +1,390 @@
+{
+  "scope": "combined",
+  "players": {
+    "me": {
+      "ranked": [
+        {
+          "scope": "combined",
+          "kind": "weak",
+          "rank": 1,
+          "family": "awareness",
+          "severity": 0.22,
+          "s": 0.26,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 48.55,
+          "peer": 43.58,
+          "n_total": 173,
+          "matches": 12,
+          "recurrence": 0.67,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "03a473ff-655f-4f36-8330-1d0260d94bdc",
+            "1a35fead-75bd-4bd7-bc80-cd953d9bb6d7",
+            "1c6279a5-b297-48fe-98ed-52b8cf6115f0",
+            "4a1fad2d-ad03-4c2d-b35b-5db4eed1234c",
+            "56562afd-2418-4ac7-b550-2d2ba909842b",
+            "9cf73d54-80da-494b-a8c6-7f4503319630",
+            "b4bb658f-fbcf-4198-bf1b-123a65bd5d4d",
+            "bb7cd1af-3cef-4259-a051-615968ea103f",
+            "bfd96ba4-1bfe-4b98-ae47-16c47ab26214",
+            "ddbfe841-a639-4176-bb95-0d83383889c7",
+            "e79d7399-4fa9-4428-8a96-015c59c58f67",
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "message_key": "problem.awareness"
+        },
+        {
+          "scope": "combined",
+          "kind": "weak",
+          "rank": 2,
+          "family": "recovery",
+          "severity": 0.14,
+          "s": 0.26,
+          "primary_metric": "aim.recovery_ms",
+          "value": 313.52,
+          "peer": 284.98,
+          "n_total": 159,
+          "matches": 12,
+          "recurrence": 0.75,
+          "supporting": [
+            {
+              "metric_id": "aim.recovery_pct",
+              "value": 40.15,
+              "peer": 40.71,
+              "s": 0.04
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "03a473ff-655f-4f36-8330-1d0260d94bdc",
+            "1a35fead-75bd-4bd7-bc80-cd953d9bb6d7",
+            "1c6279a5-b297-48fe-98ed-52b8cf6115f0",
+            "4a1fad2d-ad03-4c2d-b35b-5db4eed1234c",
+            "56562afd-2418-4ac7-b550-2d2ba909842b",
+            "9cf73d54-80da-494b-a8c6-7f4503319630",
+            "b4bb658f-fbcf-4198-bf1b-123a65bd5d4d",
+            "bb7cd1af-3cef-4259-a051-615968ea103f",
+            "bfd96ba4-1bfe-4b98-ae47-16c47ab26214",
+            "ddbfe841-a639-4176-bb95-0d83383889c7",
+            "e79d7399-4fa9-4428-8a96-015c59c58f67",
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "message_key": "problem.recovery"
+        },
+        {
+          "scope": "combined",
+          "kind": "weak",
+          "rank": 3,
+          "family": "economy",
+          "severity": 0.11,
+          "s": 0.42,
+          "primary_metric": "economy.desync_pct",
+          "value": 3.32,
+          "peer": 1.42,
+          "n_total": 211,
+          "matches": 12,
+          "recurrence": 0.33,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.55
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "03a473ff-655f-4f36-8330-1d0260d94bdc",
+            "1a35fead-75bd-4bd7-bc80-cd953d9bb6d7",
+            "1c6279a5-b297-48fe-98ed-52b8cf6115f0",
+            "4a1fad2d-ad03-4c2d-b35b-5db4eed1234c",
+            "56562afd-2418-4ac7-b550-2d2ba909842b",
+            "9cf73d54-80da-494b-a8c6-7f4503319630",
+            "b4bb658f-fbcf-4198-bf1b-123a65bd5d4d",
+            "bb7cd1af-3cef-4259-a051-615968ea103f",
+            "bfd96ba4-1bfe-4b98-ae47-16c47ab26214",
+            "ddbfe841-a639-4176-bb95-0d83383889c7",
+            "e79d7399-4fa9-4428-8a96-015c59c58f67",
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "message_key": "problem.economy"
+        },
+        {
+          "scope": "combined",
+          "kind": "strength",
+          "rank": 1,
+          "family": "first_shot",
+          "severity": 0.98,
+          "s": -1.22,
+          "primary_metric": "aim.first_bullet_pct.rifle",
+          "value": 41.1,
+          "peer": 26.66,
+          "n_total": 635,
+          "matches": 12,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.precise_hit_pct",
+              "value": 34.06,
+              "peer": 24.16,
+              "s": -0.98
+            },
+            {
+              "metric_id": "aim.flick_hit_pct",
+              "value": 34.41,
+              "peer": 22.91,
+              "s": -0.86
+            },
+            {
+              "metric_id": "aim.first_bullet_pct.sidearm",
+              "value": 31.48,
+              "peer": 31.14,
+              "s": -0.02
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "aim.accuracy.rifle",
+              "value": 26.21
+            },
+            {
+              "metric_id": "aim.accuracy.sidearm",
+              "value": 26.96
+            },
+            {
+              "metric_id": "aim.accuracy.smg",
+              "value": 5.77
+            }
+          ],
+          "match_ids": [
+            "03a473ff-655f-4f36-8330-1d0260d94bdc",
+            "1a35fead-75bd-4bd7-bc80-cd953d9bb6d7",
+            "1c6279a5-b297-48fe-98ed-52b8cf6115f0",
+            "4a1fad2d-ad03-4c2d-b35b-5db4eed1234c",
+            "56562afd-2418-4ac7-b550-2d2ba909842b",
+            "9cf73d54-80da-494b-a8c6-7f4503319630",
+            "b4bb658f-fbcf-4198-bf1b-123a65bd5d4d",
+            "bb7cd1af-3cef-4259-a051-615968ea103f",
+            "bfd96ba4-1bfe-4b98-ae47-16c47ab26214",
+            "ddbfe841-a639-4176-bb95-0d83383889c7",
+            "e79d7399-4fa9-4428-8a96-015c59c58f67",
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "message_key": "problem.first_shot"
+        },
+        {
+          "scope": "combined",
+          "kind": "strength",
+          "rank": 2,
+          "family": "movement",
+          "severity": 0.86,
+          "s": -1.07,
+          "primary_metric": "trigger.moving_first_shot_pct.sidearm",
+          "value": 11.11,
+          "peer": 35.18,
+          "n_total": 54,
+          "matches": 3,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "trigger.moving_first_shot_pct.rifle",
+              "value": 17.82,
+              "peer": 31.51,
+              "s": -0.94
+            },
+            {
+              "metric_id": "trigger.decel_first_shot_pct.sidearm",
+              "value": 9.26,
+              "peer": 12.78,
+              "s": -0.26
+            }
+          ],
+          "context": [
+            {
+              "metric_id": "trigger.moving_hit_pct.rifle",
+              "value": 16.04
+            },
+            {
+              "metric_id": "trigger.settle_ms",
+              "value": 119.75
+            },
+            {
+              "metric_id": "trigger.still_hit_pct.rifle",
+              "value": 46.26
+            }
+          ],
+          "match_ids": [
+            "4a1fad2d-ad03-4c2d-b35b-5db4eed1234c",
+            "56562afd-2418-4ac7-b550-2d2ba909842b",
+            "9cf73d54-80da-494b-a8c6-7f4503319630"
+          ],
+          "excluded_match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "message_key": "problem.movement"
+        },
+        {
+          "scope": "combined",
+          "kind": "strength",
+          "rank": 3,
+          "family": "headshot",
+          "severity": 0.64,
+          "s": -1.06,
+          "primary_metric": "aim.hs_pct",
+          "value": 22.53,
+          "peer": 13.07,
+          "n_total": 697,
+          "matches": 12,
+          "recurrence": 0.0,
+          "supporting": [
+            {
+              "metric_id": "aim.hs_pct.rifle",
+              "value": 22.94,
+              "peer": 15.37,
+              "s": -0.86
+            }
+          ],
+          "context": [],
+          "match_ids": [
+            "03a473ff-655f-4f36-8330-1d0260d94bdc",
+            "1a35fead-75bd-4bd7-bc80-cd953d9bb6d7",
+            "1c6279a5-b297-48fe-98ed-52b8cf6115f0",
+            "4a1fad2d-ad03-4c2d-b35b-5db4eed1234c",
+            "56562afd-2418-4ac7-b550-2d2ba909842b",
+            "9cf73d54-80da-494b-a8c6-7f4503319630",
+            "b4bb658f-fbcf-4198-bf1b-123a65bd5d4d",
+            "bb7cd1af-3cef-4259-a051-615968ea103f",
+            "bfd96ba4-1bfe-4b98-ae47-16c47ab26214",
+            "ddbfe841-a639-4176-bb95-0d83383889c7",
+            "e79d7399-4fa9-4428-8a96-015c59c58f67",
+            "f951cd7b-c0d5-4662-bec3-0ab81e7080f5"
+          ],
+          "excluded_match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "message_key": "problem.headshot"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "combined",
+          "family": "awareness",
+          "match_id": "03a473ff-655f-4f36-8330-1d0260d94bdc",
+          "round_number": 1,
+          "time_ms": 151800,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "combined",
+          "family": "awareness",
+          "match_id": "03a473ff-655f-4f36-8330-1d0260d94bdc",
+          "round_number": 3,
+          "time_ms": 313381,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Waylay"
+        },
+        {
+          "scope": "combined",
+          "family": "awareness",
+          "match_id": "03a473ff-655f-4f36-8330-1d0260d94bdc",
+          "round_number": 4,
+          "time_ms": 399427,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Killjoy"
+        },
+        {
+          "scope": "combined",
+          "family": "awareness",
+          "match_id": "03a473ff-655f-4f36-8330-1d0260d94bdc",
+          "round_number": 5,
+          "time_ms": 501992,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Waylay"
+        },
+        {
+          "scope": "combined",
+          "family": "awareness",
+          "match_id": "03a473ff-655f-4f36-8330-1d0260d94bdc",
+          "round_number": 6,
+          "time_ms": 658329,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Blue Clove"
+        },
+        {
+          "scope": "combined",
+          "family": "economy",
+          "match_id": "b4bb658f-fbcf-4198-bf1b-123a65bd5d4d",
+          "round_number": 9,
+          "time_ms": 933414,
+          "event_type": "solo_buy",
+          "value": 5350.0,
+          "other_player": null
+        },
+        {
+          "scope": "combined",
+          "family": "economy",
+          "match_id": "56562afd-2418-4ac7-b550-2d2ba909842b",
+          "round_number": 5,
+          "time_ms": 576610,
+          "event_type": "solo_buy",
+          "value": 4950.0,
+          "other_player": null
+        },
+        {
+          "scope": "combined",
+          "family": "economy",
+          "match_id": "56562afd-2418-4ac7-b550-2d2ba909842b",
+          "round_number": 7,
+          "time_ms": 788101,
+          "event_type": "solo_buy",
+          "value": 4850.0,
+          "other_player": null
+        },
+        {
+          "scope": "combined",
+          "family": "economy",
+          "match_id": "1a35fead-75bd-4bd7-bc80-cd953d9bb6d7",
+          "round_number": 2,
+          "time_ms": 266456,
+          "event_type": "solo_buy",
+          "value": 3700.0,
+          "other_player": null
+        },
+        {
+          "scope": "combined",
+          "family": "economy",
+          "match_id": "4a1fad2d-ad03-4c2d-b35b-5db4eed1234c",
+          "round_number": 3,
+          "time_ms": 353194,
+          "event_type": "solo_buy",
+          "value": 3550.0,
+          "other_player": null
+        }
+      ],
+      "excluded_match_ids": [
+        "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+      ]
+    }
+  }
+}

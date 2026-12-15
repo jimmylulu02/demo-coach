@@ -1,0 +1,167 @@
+{
+  "contract": "2.0",
+  "language": "en",
+  "summary": "Across these three matches, untraded attack deaths and unflashed entries repeated in every game, alongside split buys in the two losses. Fix attack trade spacing first, then sync flashes with entries and align team buys.",
+  "issues": [
+    {
+      "principle": "entry_trade_spacing",
+      "title": "Tighten spacing to trade attack deaths",
+      "observed": "Across the three matches (excluding 3 AFK rounds in Match 3), only 11 of 85 attack deaths were traded within 3 seconds, with a 13.0 m median teammate distance.\nBoth early entry deaths went untraded, including Match 2 R15 when Phoenix died on A site 1.5 seconds after entering (nearest teammate 18 m).\nIn Match 2 R14 and Match 3 R2 and R4, all 5 attackers died with 0 trades; in Match 3 R4 enemy Jett killed Raze, Clove, Gekko, and Reyna in A Hall between 1:28 and 1:22 untraded.",
+      "fix_team": "Move onto site in pairs: the second player shadows the first entrant closely enough to swing the same angle immediately when contact happens, rather than letting teammates die one by one.",
+      "fix_you": "Across Match 2 (Phoenix) and Match 3 (Clove), you had 13 attack deaths with only 2 traded. When entering first on duelist, check the minimap for a partner; on controller, follow right behind the entry after smoking.",
+      "evidence": [
+        {
+          "match": "M2",
+          "round": 14,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M2",
+          "round": 15,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "match": "M3",
+          "round": 2,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M3",
+          "round": 4,
+          "fact": "round.deaths_traded"
+        }
+      ],
+      "replay": {
+        "match": "M3",
+        "round": 4,
+        "fact": "round.deaths_traded"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_flash_timing",
+      "title": "Pop a teammate flash on entry",
+      "observed": "In 19 of 21 non-AFK site hits across all three matches, the first entrant stepped in without a teammate flash or stun.\nIn Match 1 R19 Jett entered B dry at 1:36 and died 1.7 seconds later; in Match 2 R13 Neon entered B at 1:04 with only Omen's smoke 5.1 seconds earlier; in Match 3 R1 and R6 Reyna entered B dry at 1:25 and 1:28, losing both rounds.\nNote that 10 of those 19 rounds were still won, mostly in Match 1 where the enemy had AFK rounds.",
+      "fix_team": "Assign who flashes for the first entrant before the hit. The initiator or support pops the flash as the entry reaches the doorway, and the entry swings immediately instead of walking in ahead of utility.",
+      "fix_you": "In Match 2 as Phoenix and Match 3 as Clove, hold at the choke and ping before going in first, or coordinate your smoke right before a teammate flashes so the duelist swings behind utility.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 19,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M2",
+          "round": 13,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M3",
+          "round": 1,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M3",
+          "round": 6,
+          "fact": "entry.flash_for"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 19,
+        "fact": "entry.flash_for"
+      },
+      "confidence": "low"
+    },
+    {
+      "principle": "econ_buy_together",
+      "title": "Buy or save as one team",
+      "observed": "Across 52 non-AFK rounds, 11 broke team buy alignment: 6 split buys and 5 economy desync rounds.\nThe cost showed most in the two losses: Match 2 R10 and R12 were lost on split buys, Match 2 R6 had a desync loss, and Match 3 R4 and R7 were both lost on split buys.\nMixed loadouts left the team under-equipped in those rounds.",
+      "fix_team": "Call buy or save early in the buy phase based on whether the team can afford rifles with light shields (3300 credits), so nobody forces rifles while teammates save pistols.",
+      "fix_you": "You had 2 solo buys in Match 2 and 0 in Match 3. Check teammates' credits before buying and type buy or save in chat so your buy matches the team.",
+      "evidence": [
+        {
+          "match": "M2",
+          "round": 6,
+          "fact": "economy.desync"
+        },
+        {
+          "match": "M2",
+          "round": 10,
+          "fact": "buy.label"
+        },
+        {
+          "match": "M2",
+          "round": 12,
+          "fact": "buy.label"
+        },
+        {
+          "match": "M3",
+          "round": 4,
+          "fact": "buy.label"
+        },
+        {
+          "match": "M3",
+          "round": 7,
+          "fact": "buy.label"
+        }
+      ],
+      "replay": {
+        "match": "M2",
+        "round": 10,
+        "fact": "buy.label"
+      },
+      "confidence": "medium"
+    }
+  ],
+  "strengths": [
+    {
+      "principle": "def_setup_cover",
+      "title": "Sites covered on defense starts",
+      "text": "Every site was covered early in 25 of 28 defense rounds across the three matches, including wins in Match 1 R1 and Match 2 R5.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 1,
+          "fact": "def.empty15"
+        },
+        {
+          "match": "M2",
+          "round": 5,
+          "fact": "def.empty15"
+        }
+      ]
+    },
+    {
+      "principle": "exec_chain_tight",
+      "title": "Tight utility chains when supported",
+      "text": "When teammates did support the entry, utility landed within 3 seconds in 8 of 12 hits (1.5 s median), as in Match 1 R18 and Match 2 R15.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 18,
+          "fact": "entry.support_last_s"
+        },
+        {
+          "match": "M2",
+          "round": 15,
+          "fact": "entry.support_last_s"
+        }
+      ]
+    }
+  ],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "Move in pairs on site hits so the second player trades immediately."
+    },
+    {
+      "issue": 1,
+      "text": "Ping at the choke and wait for a teammate flash before swinging."
+    },
+    {
+      "issue": 2,
+      "text": "Check team credits in buy phase and call buy or save together."
+    }
+  ]
+}

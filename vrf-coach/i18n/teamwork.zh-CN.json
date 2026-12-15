@@ -1,0 +1,875 @@
+{
+  "glossary": {
+    "skill": {
+      "term": "技能",
+      "def": "英雄的技能：烟、闪光、控制、火、墙、侦察、陷阱等。全站都叫“技能”。"
+    },
+    "recorded": {
+      "term": "记到",
+      "def": "回放里记录到、并且算进统计的技能效果。“没记到技能”只说明这段时间、这条路上没有这类记录，不等于没人按技能。"
+    },
+    "lane": {
+      "term": "这条路",
+      "def": "打点那一边通往点位的路线和点位本身，统计技能时只看这一边。"
+    },
+    "hit": {
+      "term": "打点",
+      "def": "进攻方集中去一个点；“冲”是很早、很快的打点。"
+    },
+    "entry": {
+      "term": "进点",
+      "def": "进攻方第一个人进到点位的防守区。"
+    },
+    "first_in": {
+      "term": "第一个进点的人",
+      "def": "这次打点里最先进点的我方或对方玩家。"
+    },
+    "dry": {
+      "term": "空手进点",
+      "def": "进点前 15 秒这条路没记到队友的技能，进点的人自己到进点后 1 秒也没记到。"
+    },
+    "trade": {
+      "term": "补枪",
+      "def": "队友倒下后 3 秒内，有人打死了击杀他的那个对手。"
+    },
+    "collapse": {
+      "term": "崩盘",
+      "def": "进攻回合里我们倒下 3 人以上，没有一个在 3 秒内被补回。"
+    },
+    "plant": {
+      "term": "下包",
+      "def": "进攻方把包放下。之后时钟写成“+N.N 秒”，从下包算起。"
+    },
+    "retake": {
+      "term": "回防",
+      "def": "对面下包以后，防守方回到包点。"
+    },
+    "arrive": {
+      "term": "到点",
+      "def": "回防的人回到包点的防守区。"
+    },
+    "anchor": {
+      "term": "已经在点里",
+      "def": "下包那一刻已经在包点里的防守方玩家。"
+    },
+    "clock": {
+      "term": "时间",
+      "def": "下包前是回合倒计时（1:24），下包后是下包后过了多久（+10.8 秒）。"
+    },
+    "simulation": {
+      "term": "模拟",
+      "def": "只改我们自己的等待位置和出发时间，路线都是这回合真实走过的；不模拟对面的反应和结果。"
+    },
+    "cue": {
+      "term": "提示",
+      "def": "在实际回放上加一个时间段、星号或静态补枪位，人和动作都不改，不是模拟。"
+    },
+    "static": {
+      "term": "静态示意",
+      "def": "画在图上的一个参考位置，不动，也不代表一定走得到或一定有用。"
+    },
+    "reference": {
+      "term": "小样本测试参考",
+      "def": "13 场测试比赛（7 排位 + 6 非排位，同一录制者）里同类机会的比例，只决定显示得多显眼，不决定好坏。"
+    },
+    "opportunity": {
+      "term": "机会",
+      "def": "一次可以判断的打点、进点、下包、回防、防守回合或进攻回合。"
+    }
+  },
+  "team_assessment": {
+    "label": {
+      "bad_opportunities": "测试样本里 {{of}} 次机会有 {{n}} 次没做到",
+      "good_opportunities": "测试样本里 {{of}} 次机会有 {{n}} 次做到",
+      "trade_collapse": "测试样本里 {{of}} 个进攻回合有 {{n}} 个崩盘",
+      "cards_full": "卡片已满",
+      "thin": "样本太少，不评",
+      "na": "这场不适用"
+    }
+  },
+  "assessment": {
+    "section": {
+      "bad": "要改的",
+      "bad_list": "也没做到",
+      "good": "做到了",
+      "good_list": "也做到了",
+      "trend": "整场规律",
+      "more": "还有 {{n}} 项"
+    },
+    "label_prefixed": "{{prefix}} · {{label}}",
+    "list_label": "{{row}}（{{label}}）",
+    "ref_grey": "小样本测试参考里一般约 {{expected}} 次",
+    "ref_name": "小样本测试参考（13 场，7 排位 + 6 非排位，同一录制者）",
+    "why": "{{text}}（{{source}} · {{confidence}}）",
+    "source_pair": "{{first}} + {{second}}",
+    "solo_tag": "单排",
+    "thin_line": "样本太少，不评：{{list}}。",
+    "na_line": "这场不适用：{{list}}。",
+    "next": "下一步：{{short}}（这场 {{of}} 次里 {{n}} 次没做到），见“{{section}}”。",
+    "part_head": "你的部分（{{focus}}）",
+    "afk": "另有 {{afk}} 个回合我们有人挂机，没算。",
+    "unsupported_map": "这张地图没有点位数据，算不出团队配合。",
+    "duplicate_agent": "这场有同队重复英雄，算不出团队配合。",
+    "verb": {
+      "rush": "冲",
+      "hit": "打"
+    },
+    "list": {
+      "sep": "、",
+      "and": "和",
+      "or": "或"
+    },
+    "clock_plus": "+{{s}} 秒",
+    "item": {
+      "arrival": "{{who}} {{t}}",
+      "site_count": "{{site}} {{n}} 人",
+      "death_first": "{{who}} {{t}} 倒在{{place}}（最近的队友 {{mate_m}} 米）",
+      "death": "{{who}} {{t}} 倒在{{place}}（{{mate_m}} 米）",
+      "death_nomate": "{{who}} {{t}} 倒在{{place}}",
+      "death_noplace": "{{who}} {{t}} 倒下"
+    },
+    "round": {
+      "exec_plain": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}。",
+      "exec_none": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}，这段时间这条路没记到技能。",
+      "exec_none_window": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}，打点前 8 秒到后 10 秒这条路没记到技能。",
+      "exec_kinds": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}，记到{{kinds}}。",
+      "exec_kinds_late": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}，记到{{kinds}}，但都在进点之后。",
+      "exec_kinds_missing": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}，记到{{kinds}}，没记到{{missing}}。",
+      "exec_kinds_missing_both": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}，记到{{kinds}}，没记到烟，也没记到闪光或控制。",
+      "exec_players": "第 {{r}} 回合 {{clock}} {{verb}} {{site}}，{{players}} 个人交了{{kinds}}。",
+      "support_one": "{{who}}在进点前 {{s}} 秒交了{{kind}}。",
+      "support_people": "{{people}}在进点前交了{{kinds}}，最早 {{first_s}} 秒，最晚 {{last_s}} 秒。",
+      "support_span": "队友的技能最早在进点前 {{first_s}} 秒，最晚 {{last_s}} 秒。",
+      "support_last": "队友最后一件技能在进点前 {{last_s}} 秒。",
+      "support_last_one": "{{who}}的{{kind}}是最后一件，在进点前 {{last_s}} 秒。",
+      "dry_mates": "进点前 15 秒 {{site}} 点没记到队友的技能。",
+      "dry_flash_late": "队友的闪光或控制在进点后 1 秒内才到。",
+      "late_kinds": "记到了{{kinds}}，但都在进点之后。",
+      "entry": "{{who}} {{clock}} 第一个进点。",
+      "entry_died": "{{who}} {{clock}} 第一个进点，{{died_s}} 秒后倒下。",
+      "flash_none": "第 {{r}} 回合{{who}} {{clock}} 进 {{site}}，这段时间这条路没记到队友的闪光或控制。",
+      "flash_yes": "第 {{r}} 回合{{who}} {{clock}} 进 {{site}}，这段时间这条路记到了队友的闪光或控制。",
+      "plant": "第 {{r}} 回合 {{clock}} 在 {{site}} 下包。",
+      "plant_anchors": "第 {{r}} 回合 {{clock}} 在 {{site}} 下包，对面{{who}}已经在点里。",
+      "them_arrivals": "对面{{seq}}先后到点。",
+      "them_arrivals_plain": "对面{{seq}}到点。",
+      "them_arrival_one": "对面{{who}} {{t}}到点。",
+      "post_none": "下包后到回合结束没记到我们的技能。",
+      "post_yes": "下包后到回合结束记到了我们的技能。",
+      "retake_head": "第 {{r}} 回合对面 {{clock}} 在 {{site}} 下包，我们 {{alive}} 人活着。",
+      "retake_head_anchors": "第 {{r}} 回合对面 {{clock}} 在 {{site}} 下包，我们 {{alive}} 人活着，{{who}}已经在点里。",
+      "retake_head_anchors_n": "第 {{r}} 回合对面 {{clock}} 在 {{site}} 下包，我们 {{n}} 人已经在点里。",
+      "retake_arrivals": "{{seq}}先后到点，每人隔 {{gap}} 秒。",
+      "retake_arrivals_uneven": "{{seq}}到点。",
+      "retake_one": "{{who}} {{t}}到点。",
+      "retake_no_util": "到点前 {{site}} 点没记到我们的技能。",
+      "retake_util": "到点前 {{site}} 点记到了我们的技能。",
+      "retake_alone_second": "第一个人在第二个人到之前就倒下了。",
+      "retake_alone_nosecond": "之后没有第二个人到点，{{who}}倒下了。",
+      "retake_alone_no_util": "到点前 {{site}} 点没记到我们的技能，{{who}}倒下时还没有第二个人到点。",
+      "retake_last_no_util": "到点前 {{site}} 点没记到我们的技能，{{who}} {{t}}到点后倒下了。",
+      "retake_last_died": "{{who}} {{t}}到点后倒下了。",
+      "retake_defused": "包拆下了。",
+      "retake_not_defused": "包没拆下。",
+      "setup": "第 {{r}} 回合 15 秒时 {{at15}}。",
+      "setup_hit": "第 {{r}} 回合 15 秒时 {{at15}}；对面 {{clock}} {{verb}} {{site}}。",
+      "setup_hit_plant": "第 {{r}} 回合 15 秒时 {{at15}}；对面 {{clock}} {{verb}} {{site}}，{{plant}} 下包。",
+      "deaths": "第 {{r}} 回合 {{deaths}}，没有一个被补回。",
+      "deaths_more": "第 {{r}} 回合 {{deaths}}，另有 {{more}} 人倒下，没有一个被补回。",
+      "rotate": "第 {{r}} 回合{{who}} {{left}} 离开 {{from}} 点去 {{to}}，离开前 1 秒回放里那边记到 {{seen}} 个对手；对面 {{exec}} 打 {{site}}。",
+      "econ_split": "第 {{r}} 回合我们一半人起枪、一半人存钱。",
+      "econ_desync": "第 {{r}} 回合是{{buy}}，但有人单独起枪或单独存钱。",
+      "econ_good": "第 {{r}} 回合是{{buy}}，全队买法一致，没有人单独起枪或单独存钱。",
+      "comp": "{{matches}}没有控场英雄。"
+    },
+    "buy": {
+      "pistol": "手枪局",
+      "eco": "经济局",
+      "full": "长枪局",
+      "split": "一半起一半存",
+      "partial": "半起",
+      "overtime": "加时"
+    },
+    "p": {
+      "exec_smoke_and_flash": {
+        "bad": {
+          "title": "打点带上烟和闪光",
+          "what1": "{{of}} 次打点，{{n}} 次没带齐：没记到烟 {{no_smoke}} 次，没记到闪光或控制 {{no_flash}} 次。看的是每次打点前 8 秒到后 10 秒、打的那条路。",
+          "step_no_smoker": "这场阵容里没人能交烟：选人时先留一个控场位。",
+          "step_smoker": "打点前说好谁交烟：这场{{agents}}有烟。",
+          "step_flash_both": "说好谁交闪光或控制：{{flash}}有闪光，{{stun}}有控制。",
+          "step_flash_only": "说好谁交闪光：这场{{flash}}有闪光。",
+          "step_stun_only": "说好谁交控制：这场{{stun}}有控制。",
+          "step_flash_none": "这场阵容里没有闪光和控制：进点前先用烟把角度封住。",
+          "step_go": "闪光或控制在进点的人露头时起效，他跟着出去，第二个人贴着跟。",
+          "part": "这场你 {{in_support}} 次在队友进点前交了技能。下一场打点前先说一声你交哪件。",
+          "part_early": "这场你 {{in_support}} 次在队友进点前交了技能，第 {{r}} 回合早了 {{s}} 秒。下一场把技能留到进点前 3 秒内。",
+          "limit": "只看打点前后这条路记到哪几种技能，不知道烟和闪光落在哪、挡住了什么。",
+          "list": "{{short}}：{{of}} 次打点，{{n}} 次没带齐"
+        },
+        "good": {
+          "title": "打点带上了烟和闪光",
+          "what1": "{{of}} 次打点，{{n}} 次同时记到烟和闪光（或控制）。看的是每次打点前 8 秒到后 10 秒、打的那条路。",
+          "keep1": "每次打点前继续说好谁交烟、谁交闪光。",
+          "part": "这场 {{of}} 次打点里，你在队友进点前交技能 {{in_support}} 次。下一场打点前说一声你交哪件。",
+          "limit": "只看打点前后这条路记到哪几种技能，不知道烟和闪光落在哪、挡住了什么。",
+          "list": "{{short}}：{{of}} 次打点，{{n}} 次带齐"
+        }
+      },
+      "entry_not_dry": {
+        "bad": {
+          "title": "等技能起效再进点",
+          "what1": "{{of}} 次有人第一个进点，{{n}} 次是空手进点：进点前 15 秒这条路没记到队友的技能，进点的人自己到进点后 1 秒也没记到。",
+          "step_hold": "第一个进点的人停在点外最后一个掩体后，先别露头。",
+          "step_who": "打点前说好谁先交技能：这场{{agents}}有烟。",
+          "step_who_any": "打点前说好谁先交技能，先交的那件落在进点的路上。",
+          "step_go": "技能起效以后再出去，后面的人贴着跟。",
+          "part": "{{of}} 次进点里，你在队友进点前交技能 {{in_support}} 次，自己第一个进点 {{first_entry}} 次，其中空手 {{first_dry}} 次。",
+          "part_tip": "下一场先把技能交在进点的路上，再让队友进。",
+          "limit": "只看进点前 15 秒队友、进点后 1 秒内进点的人自己有没有记到技能，不知道技能落在哪、挡住了什么。",
+          "list": "{{short}}：{{of}} 次进点，{{n}} 次空手"
+        },
+        "good": {
+          "title": "没有空手进点",
+          "what1": "{{of}} 次有人第一个进点，{{n}} 次都不是空手：进点前 15 秒记到队友的技能，或者进点的人自己到进点后 1 秒内记到了技能。",
+          "keep1": "保持先交技能、再进点。",
+          "part": "你第一个进点 {{first_entry}} 次，其中空手 {{first_dry}} 次。",
+          "limit": "只看有没有记到技能，不看交得好不好；进点的人自己的技能也算（这场 {{self_only}} 次进点只有他自己的）。",
+          "list": "{{short}}：{{of}} 次进点，{{n}} 次不是空手"
+        }
+      },
+      "exec_chain_tight": {
+        "bad": {
+          "title": "技能交完马上进点",
+          "what1": "{{of}} 次进点前有队友的技能，{{n}} 次最后一件离进点超过 3 秒。",
+          "step_plan": "打点前说好顺序：先交技能，交完就进。",
+          "step_window": "队友的最后一件技能在进点前 3 秒内交出。",
+          "step_go": "技能一落，第一个进点的人马上出去，第二个人贴着跟。",
+          "part": "这场你 {{in_support}} 次在队友进点前交了技能，你自己第一个进点 {{first_entry}} 次。下一场交完就喊进。",
+          "limit": "只看最后一件队友技能离进点多久，不知道技能落在哪、有没有起作用。",
+          "list": "{{short}}：{{of}} 次进点，{{n}} 次隔太久"
+        },
+        "good": {
+          "title": "技能和进点连上了",
+          "what1": "{{of}} 次进点前有队友的技能，{{n}} 次最后一件在进点前 3 秒内。",
+          "keep1": "保持交完技能就进。",
+          "part": "这场你 {{in_support}} 次在队友进点前交了技能。",
+          "limit": "只看最后一件队友技能离进点多久，不知道技能落在哪、有没有起作用。",
+          "list": "{{short}}：{{of}} 次进点，{{n}} 次连上"
+        }
+      },
+      "entry_flash_timing": {
+        "bad": {
+          "title": "闪光一亮就进点",
+          "what1": "{{of}} 次进点，{{n}} 次在进点前 2 秒到后 1 秒，这条路没记到队友的闪光或控制。",
+          "trend": "{{short}}：{{of}} 次进点里 {{n}} 次，进点前 2 秒到后 1 秒这条路没记到队友的闪光或控制。",
+          "step_timing": "闪光或控制在进点的人到拐角时交，一亮就出。",
+          "step_hold": "没有闪光时，进点的人先停在边上等，别自己先露头。",
+          "part": "你第一个进点 {{first_entry}} 次，其中 {{first_dry}} 次这段时间没记到队友的闪光或控制。",
+          "limit": "只看这段时间这条路有没有记到队友的闪光或控制，不知道闪到了谁。",
+          "list": "{{short}}：{{of}} 次进点，{{n}} 次没跟上"
+        },
+        "good": {
+          "title": "闪光一亮就进了点",
+          "what1": "{{of}} 次进点，{{n}} 次在进点前 2 秒到后 1 秒，这条路记到了队友的闪光或控制。",
+          "trend": "{{short}}：{{of}} 次进点里 {{n}} 次，进点前 2 秒到后 1 秒这条路记到了队友的闪光或控制。",
+          "keep1": "保持闪光一亮就出。",
+          "part": "你第一个进点 {{first_entry}} 次。",
+          "limit": "只看这段时间这条路有没有记到队友的闪光或控制，不知道闪到了谁。",
+          "list": "{{short}}：{{of}} 次进点，{{n}} 次跟上"
+        }
+      },
+      "entry_trade_spacing": {
+        "bad": {
+          "title": "跟近一点，倒下就补",
+          "what1": "{{of}} 次进攻，{{n}} 次我们倒下 3 人以上，没有一个在 3 秒内被补回。",
+          "what2": "按回合判定，{{of}} 次里 {{not_done}} 次至少有一人倒下没被补回。进攻倒下 {{deaths}} 次，3 秒内补回 {{traded}} 次。",
+          "what2_entry": "第一个进点的人倒下 {{entry_died}} 次，被补回 {{entry_traded}} 次。",
+          "step_order": "打点前说好谁第二个跟、跟在谁后面。",
+          "step_trade": "前面的人一倒，后面的人马上打这个对手。",
+          "step_spacing": "如果第二个人离得太远，下回合跟近一点，别分两条路各走各的。",
+          "part": "进攻里你倒下 {{deaths}} 次，3 秒内被补回 {{traded}} 次；你 {{first_entry}} 次第一个进点。进去前看一眼小地图，确认身后有人跟着。",
+          "limit": "崩盘只说明没补上枪，不说明一定站得太远。",
+          "limit_example": "崩盘只说明没补上枪，不说明一定站得太远：第 {{r}} 回合{{who}}倒下时最近的队友只有 {{mate_m}} 米。",
+          "list": "{{short}}：{{of}} 次进攻，{{n}} 次崩盘"
+        }
+      },
+      "postplant_keep_util": {
+        "bad": {
+          "title": "下包后留一件技能",
+          "what1": "{{of}} 次下包，{{n}} 次从下包到回合结束没记到我们的技能。",
+          "step_plan": "下包前说好谁留一件技能，{{who}}都能留。",
+          "step_plan_any": "下包前说好谁留一件技能到下包后再交。",
+          "step_spread": "下包后散开，站到能盯住包的位置。",
+          "step_use": "听到对面来拆包，再交留下的那件。",
+          "part": "你下包时还活着的 {{of_n}} 次里，下包后你交技能 {{n}} 次。下一场下包前先留一件。",
+          "limit": "只看下包后有没有记到我们的技能，不知道交在哪、有没有用上；下包后交的也不一定是特意留的。",
+          "list": "{{short}}：{{of}} 次下包，{{n}} 次没留"
+        },
+        "good": {
+          "title": "下包后留了技能",
+          "what1": "{{of}} 次下包，{{n}} 次从下包到回合结束记到了我们的技能。",
+          "keep1": "下包前继续说好谁留技能。",
+          "part": "你下包时还活着的 {{of_n}} 次里，下包后你交技能 {{n}} 次。",
+          "limit": "只看下包后有没有记到我们的技能，不知道交在哪、有没有用上；下包后交的也不一定是特意留的。",
+          "list": "{{short}}：{{of}} 次下包，{{n}} 次留了"
+        }
+      },
+      "def_setup_cover": {
+        "bad": {
+          "title": "别把一个点完全空出来",
+          "what1": "{{of}} 次防守，{{empty}} 次开局 15 秒时有点空着（没有我们的人，也没记到我们的技能），其中 {{n}} 次对面打的正是空着的点。",
+          "step_each": "{{map}}有 {{sites}} 个点，开局每个点至少留一个人或一件技能。",
+          "step_stack": "要堆点时，先说好谁盯空出来的点：这场{{agents}}有侦察或陷阱。",
+          "step_stack_any": "要堆一个点时，先说好谁盯空出来的点。",
+          "step_fill": "开局后看一眼小地图，哪个点没人就有人补过去。",
+          "part": "{{of_n}} 次对面打点时你活着，你在被打的点交技能 {{n}} 次（对面打点前后 10 秒内）。",
+          "limit": "“空着”只看开局 15 秒那一刻的人和技能，不知道之后有没有人补过去，也听不到语音。",
+          "list": "{{short}}：{{of}} 次防守，{{n}} 次被打空点"
+        },
+        "good": {
+          "title": "开局每个点都有人",
+          "what1": "{{of}} 次防守，{{n}} 次开局 15 秒时每个点都有我们的人，或者记到了我们的技能。",
+          "keep1": "保持开局每个点都有人。",
+          "part": "{{of_n}} 次对面打点时你活着，你在被打的点交技能 {{n}} 次（对面打点前后 10 秒内）。",
+          "limit": "“有人”只看开局 15 秒那一刻，不知道站位好不好、交火时谁先发现谁。",
+          "list": "{{short}}：{{of}} 次防守，{{n}} 次都有人"
+        }
+      },
+      "def_rotate_on_signals": {
+        "bad": {
+          "title": "等信号清楚了再转点",
+          "what1": "{{of}} 次防守，{{n}} 次有人离开了后来被打的点：离开前 1 秒那边记到的对手不到 2 个，前 10 秒那边也没记到对面的技能。",
+          "step_wait": "离开自己的点前，先确认那边至少有 2 个对手，或对面在那边交了技能。",
+          "step_call": "要转点时先说一声，留下的人知道这边少了一个。",
+          "part": "这场你提前离点 {{left}} 次，其中 {{left_bad}} 次信号不够。",
+          "limit": "“记到的对手”只是回放里那条路上的人数，不代表你当时知道。",
+          "list": "{{short}}：{{of}} 次防守，{{n}} 次转早了"
+        }
+      },
+      "retake_together": {
+        "bad": {
+          "title": "回防先集合，再一起进",
+          "what1": "对面下包 {{plants}} 次，{{of}} 次有人到点，{{n}} 次没做到：{{no_util}} 次到点前包点没记到我们的技能，{{alone}} 次第一个人在第二人到前倒下。拆下包 {{defused}} 次。",
+          "step_wait": "下包后先停在点外，等队友到齐。",
+          "step_util": "进点前先往包点交技能。",
+          "step_go": "一起进；已经在点里的人先藏好拖时间，别单独打。",
+          "budget": "第 {{r}} 回合：{{go}} 集合，按直线、跑步速度到包约 {{transit}} 秒，全拆 7 秒，45 秒里约剩 {{spare}} 秒。这只是估计，不代表一定拆得下。",
+          "part": "这场你回防到点 {{arrived}} 次，{{first}} 次第一个到，其中 {{alone}} 次在第二个人到之前倒下。下一场先停在点外，等第二个人。",
+          "limit": "等的位置取每人自己走过的点；路程是直线估计；不知道谁身上还有什么技能，也没有墙体数据。",
+          "list": "{{short}}：{{of}} 次回防，{{n}} 次没做到"
+        },
+        "good": {
+          "title": "回防一起进了点",
+          "what1": "{{of}} 次回防有人到点，{{n}} 次做到了：到点前包点记到我们的技能，第一个人也没在第二个人到之前倒下。",
+          "keep1": "保持先集合、先交技能，再一起进。",
+          "part": "这场你回防到点 {{arrived}} 次，{{first}} 次第一个到。",
+          "limit": "只查到点前包点有没有记到我们的技能、第一个人有没有先倒下，不知道当时谁身上还有什么技能。",
+          "list": "{{short}}：{{of}} 次回防，{{n}} 次做到"
+        }
+      },
+      "econ_buy_together": {
+        "bad": {
+          "title": "一起起枪，一起存钱",
+          "what1": "{{of}} 个回合，{{n}} 次买法没对齐：{{split}} 次一半人起枪、一半人存钱，{{desync}} 次有人单独起枪或单独存钱。",
+          "step_check": "购买阶段先看队友的钱，再决定这回合起还是存。",
+          "step_call": "钱不够全队起枪时，全队一起存，下回合一起起。",
+          "part": "这场 {{rounds}} 个回合里，你单独起枪 {{solo_buy}} 次，单独存钱 {{solo_save}} 次。",
+          "limit": "只看每个人这回合买了什么，不知道队友在语音里怎么商量。",
+          "list": "{{short}}：{{of}} 个回合，{{n}} 次没对齐"
+        },
+        "good": {
+          "title": "全队一起起枪、一起存钱",
+          "what1": "{{of}} 个回合，{{n}} 次全队一起长枪或一起存钱。",
+          "keep1": "保持买之前先看队友的钱。",
+          "part": "这场 {{rounds}} 个回合里，你单独起枪 {{solo_buy}} 次，单独存钱 {{solo_save}} 次。",
+          "limit": "只看每个人这回合买了什么，不知道队友在语音里怎么商量。",
+          "list": "{{short}}：{{of}} 个回合，{{n}} 次对齐"
+        }
+      },
+      "comp_has_controller": {
+        "bad": {
+          "title": "阵容里留一个控场",
+          "what1": "这场阵容里没有控场英雄，打点时没人能交烟。",
+          "what1_pooled": "{{k}} 场里 {{n}} 场阵容里没有控场英雄。",
+          "step_pick": "选人时先留一个控场位。",
+          "step_fill": "没人选控场时，可以自己补上。",
+          "limit": "只看阵容里有没有控场英雄，不看他交烟交得好不好。",
+          "list": "{{short}}：{{k}} 场里 {{n}} 场没有"
+        }
+      }
+    },
+    "head": {
+      "what": "发生了什么",
+      "why": "为什么重要",
+      "fix": "正确做法",
+      "keep": "继续这样做",
+      "limit": "限制",
+      "budget": "时间账"
+    },
+    "all_good": "这场没有要改的团队问题，做得很好。",
+    "all_good_merged": "这几场没有要改的团队问题，做得很好。"
+  },
+  "replay": {
+    "clock_plus": "+{{s}} 秒",
+    "list": {
+      "sep": "、",
+      "and": "和"
+    },
+    "kind": {
+      "smoke": "烟",
+      "flash": "闪光",
+      "stun": "控制",
+      "molly": "火",
+      "wall": "墙",
+      "recon": "侦察",
+      "trap": "陷阱"
+    },
+    "result": {
+      "defuse": "拆包",
+      "detonate": "爆包",
+      "elim_won": "全歼对面",
+      "elim_lost": "我们被全歼",
+      "time": "时间到"
+    },
+    "buy": {
+      "pistol": "手枪局",
+      "eco": "经济局",
+      "full": "长枪",
+      "split": "一半起一半存",
+      "partial": "半起",
+      "overtime": "加时"
+    },
+    "moment": {
+      "first_blood_us": "{{clock}} {{killer}}在{{place}}击杀{{victim}}，首杀是我们。",
+      "first_blood_us_noplace": "{{clock}} {{killer}}击杀{{victim}}，首杀是我们。",
+      "first_blood_them": "{{clock}} {{victim}}在{{place}}被{{killer}}击杀，我们先倒一个。",
+      "first_blood_them_noplace": "{{clock}} {{victim}}被{{killer}}击杀，我们先倒一个。",
+      "untraded_tail": "3 秒内没人补回。",
+      "untraded_tail_mate": "3 秒内没人补回，最近的队友在 {{mate_m}} 米外。",
+      "exec_us": "{{clock}} 我们打 {{site}} 点。",
+      "exec_them": "{{clock}} 对面打 {{site}} 点。",
+      "exec_kinds_us": "打点前 8 秒到后 10 秒，这条路记到我们的{{kinds}}。",
+      "exec_kinds_them": "打点前 8 秒到后 10 秒，这条路记到对面的{{kinds}}。",
+      "exec_kinds_none": "打点前 8 秒到后 10 秒，这条路没记到技能。",
+      "entry_us": "{{clock}} {{who}}第一个进 {{site}} 点。",
+      "entry_them": "{{clock}} 对面{{who}}第一个进 {{site}} 点。",
+      "entry_merged_us": "{{clock}} 我们打 {{site}} 点，{{who}}第一个进点。",
+      "entry_merged_them": "{{clock}} 对面打 {{site}} 点，{{who}}第一个进点。",
+      "entry_dry": "进点前 15 秒 {{site}} 点没记到队友的技能，{{who}}自己到进点后 1 秒也没记到。",
+      "entry_died": "进点 {{s}} 秒后倒下。",
+      "entry_died_traded": "进点 {{s}} 秒后倒下，3 秒内被补回。",
+      "entry_kill_at": "进点那一刻拿到击杀。",
+      "entry_kill_after": "进点后 {{s}} 秒拿到击杀。",
+      "entry_kill_before": "进点前 {{s}} 秒拿到击杀。",
+      "plant_us": "{{clock}} 我们在 {{site}} 下包，这时 {{a_us}} 对 {{a_them}}。",
+      "plant_them": "{{clock}} 对面在 {{site}} 下包，这时我们 {{a_us}} 人、对面 {{a_them}} 人。",
+      "untraded": "{{clock}} {{victim}}在{{place}}倒下，3 秒内没人补回。",
+      "untraded_noplace": "{{clock}} {{victim}}倒下，3 秒内没人补回。",
+      "mate": "最近的队友在 {{mate_m}} 米外。",
+      "trade_kill": "{{clock}} {{killer}}打死{{victim}}，3 秒内补回了倒下的{{avenged}}。",
+      "left_early": "{{clock}} {{who}}离开 {{from}} 点去 {{to}}，{{arr}} 到。",
+      "left_seen": "离开前 1 秒，回放里 {{to}} 那边记到 {{seen}} 个对手。",
+      "left_util_yes": "前 10 秒那边记到了对面的技能。",
+      "left_util_no": "前 10 秒那边没记到对面的技能。",
+      "setup15": "开局 15 秒，{{lanes}} 点没有我们的人。",
+      "arrival": "{{clock}} {{who}}第一个回到 {{site}} 点。",
+      "arrival_util_none": "下包后到这时，{{site}} 点没记到我们的技能。",
+      "arrival_util_yes": "下包后到这时，{{site}} 点记到了我们的技能。",
+      "arrival_util_unknown": "下包后到这时，{{site}} 点的技能没有记录可查。",
+      "arrival_died_second": "{{who}} {{died}} 倒下，那时第二个人还没到（{{second}} 到）。",
+      "arrival_died_nosecond": "{{who}} {{died}} 倒下，之后没有第二个人到点。",
+      "clutch_us": "{{clock}} 我们只剩{{who}}一个人，对面还有 {{n_opp}} 人。",
+      "clutch_them": "{{clock}} 对面只剩{{who}}一个人，我们还有 {{n_opp}} 人。",
+      "end_won": "回合结束：{{result}}，这回合赢了。",
+      "end_lost": "回合结束：{{result}}，这回合输了。",
+      "end_defuse_us": "{{clock}} 我们拆掉了包，这回合赢了。",
+      "end_defuse_them": "{{clock}} 对面拆掉了包，这回合输了。",
+      "end_explode_won": "{{clock}} 包爆了，这回合赢了。",
+      "end_explode_lost": "{{clock}} 包爆了，这回合输了。",
+      "death": "{{clock}} {{victim}}倒下。",
+      "anchor_death": "{{clock}} 已在点里的{{victim}}倒下。",
+      "kill_exec_after": "{{clock}} 进点后 {{s}} 秒，{{victim}}被{{killer}}击杀。",
+      "kill_exec_before": "{{clock}} 进点前 {{s}} 秒，{{victim}}被{{killer}}击杀。",
+      "kill_exec_at": "{{clock}} 进点那一刻，{{victim}}被{{killer}}击杀。",
+      "kill_exec_entrant_after": "{{clock}} 进点后 {{s}} 秒，第一个进点的{{victim}}被{{killer}}击杀。",
+      "kill_exec_entrant_before": "{{clock}} 进点前 {{s}} 秒，第一个进点的{{victim}}被{{killer}}击杀。",
+      "kill_exec_entrant_at": "{{clock}} 进点那一刻，第一个进点的{{victim}}被{{killer}}击杀。",
+      "arrival_n": "{{clock}} {{who}}到点。",
+      "util_after": "{{clock}} {{who}}在 {{site}} 交了{{kind}}，进点后 {{s}} 秒。",
+      "util_before": "{{clock}} {{who}}在 {{site}} 交了{{kind}}，进点前 {{s}} 秒。",
+      "util_at": "{{clock}} {{who}}在 {{site}} 交了{{kind}}，正好在进点那一刻。",
+      "untraded3": "{{clock}} 3 秒过去，没人打死{{killer}}，这次倒下没补回。",
+      "death_trade": "{{clock}} {{victim}}在{{place}}倒下，最近的队友{{near}}在 {{mate_m}} 米外。",
+      "death_trade_noplace": "{{clock}} {{victim}}倒下。"
+    },
+    "fix": {
+      "sim_from": "从这里开始是模拟。",
+      "sim_from_example": "从这里开始是模拟，这是按规则的一个例子。",
+      "hold_trade": "{{near}}停在虚线圈旁等。这是本人 {{s}} 秒前走过的位置，离补枪位 {{d_m}} 米。",
+      "death_fix_trade": "假设这样站：{{victim}}倒下那一刻，{{near}}离倒地点约 {{z_m}} 米，比实际近 {{gain_m}} 米。",
+      "trade_limit": "只表示站得更近。能不能打到凶手、补没补上，都不模拟。",
+      "hold_retake": "{{who}}停在虚线圈等。这是本人到点前 {{s}} 秒、还在点外的位置。",
+      "go": "假设先到的人在点外等：{{go}} 人齐了，一起进。",
+      "go_anchor": "已经在点里的人先藏好拖时间，别单独打。",
+      "go_util": "等的这 {{delay}} 秒里先往包点交技能（图上不画技能位置）。",
+      "go_alone": "这样第一个人不会在第二个人到之前先进点。",
+      "together": "{{clock}} {{n}} 人一起到点。",
+      "budget": "时间估计：{{go}} 集合，按直线、跑步速度到包约 {{transit}} 秒（没算绕路、走路、被拦），全拆 7 秒，45 秒里约剩 {{spare}} 秒。",
+      "budget_limit": "这只是估计，不代表一定拆得下。",
+      "could_group_ok": "{{go}}：最后一个人{{who}}到了点外。假设先到的人在点外等，这时可以一起进。",
+      "could_group_short": "{{go}} 才能等齐。按直线、跑步速度估计只剩约 {{spare}} 秒，不到拆包要留的 3 秒余量。",
+      "could_group_late": "{{go}} 才能等齐。按直线、跑步速度估计，已经来不及拆包。",
+      "smoke_hold": "{{who}}在门口等。这是本人进点前 {{s}} 秒走过的位置。",
+      "smoke_ring": "队里的烟位这时交烟。虚线圈是这回合打死我们的人当时站的位置（事后从回放里找到），不是烟的落点。",
+      "entry_fix": "{{s}} 秒后{{who}}沿原路进点。",
+      "flash_star": "露头那一刻给闪光或控制（星号只表示时机，不是落点）。",
+      "entry_stop": "只画到进点，之后的对枪不模拟。",
+      "band_exec": "提示（不是模拟）：进点前 3 秒。",
+      "band_smoke": "烟要在这段时间里、进点之前交出。",
+      "band_no_smoker": "这场阵容里没有能交烟的英雄，要有烟得先补阵容。",
+      "ring_no_smoker": "虚线圈是这回合打死我们的人当时站的位置（事后从回放里找到），只标出危险来自哪里。",
+      "band_nopos": "这回合没有可核实的击杀位置，图上不画烟。",
+      "band_flash": "闪光或控制跟着进点交出。",
+      "entry_exec": "{{who}}按原来的时间进点。",
+      "only_smoke": "闪光或控制已经记到了，这回合只缺烟。",
+      "band_generic_flash": "提示（不是模拟）：进点前 2 秒到后 1 秒是该交闪光或控制的时间段。",
+      "band_generic_chain": "提示（不是模拟）：进点前 3 秒是该交技能的时间段。",
+      "ghost": "补枪位（静态示意，不是模拟）：倒下的人自己 1.5 秒前站过的位置，比最近的队友近 2 米以上。",
+      "hold_rotate": "{{who}}留在 {{from}} 点不走，位置用本人离开那一刻站的地方（{{clock}}）。",
+      "exec_rotate": "{{clock}} 对面打 {{site}} 点。假设留下，这时{{who}}还在 {{from}} 点。",
+      "rotate_stop": "只画到这一刻，守不守得住不模拟。"
+    },
+    "reason": {
+      "not_on_track": "这回合模拟不了：补枪位不在{{trader}}自己走过的路上，{{trader}}离它最近 {{d}} 米。右边是实际回放，叠了静态补枪位。",
+      "hold_before_window": "这回合模拟不了：{{trader}}最后一次到补枪位是在倒下前 {{s}} 秒，早于这段的开头（倒下前 5 秒）。右边是实际回放，叠了静态补枪位。",
+      "track_gap": "这回合模拟不了：要用的那段路线缺帧，或者中途有人倒下。右边是实际回放。",
+      "no_correction": "这回合模拟不了：倒下的人倒下前 1.5 秒基本没动或没有位置采样，或者图上找不到比最近的队友近 2 米以上的补枪位，只给文字。",
+      "check_failed": "这回合的模拟没通过核对，右边只给提示或文字。",
+      "anchor_rejected": "这一段的关键事件没通过来源核对，不画图。",
+      "script_invalid": "这回合的模拟时间不合播放规则，右边只给提示或文字。",
+      "no_time_change": "这回合模拟不了“一起进”：先到的人和最后一个人几乎同时到点，等齐也改不了到点的时间。",
+      "no_util_change": "这回合模拟不了“一起进”：判坏的原因是到点前包点没记到我们的技能；推迟到点以后，回放里到那时包点也没记到我们的技能，模拟改不了这一点，所以只给按规则的建议。",
+      "no_correction_nosample": "这回合模拟不了“一起进”：等待位置没有采样。",
+      "no_correction_short": "这回合模拟不了“一起进”：等齐后余量不到 3 秒。",
+      "no_correction_late": "这回合模拟不了“一起进”：等齐后已经来不及拆包。",
+      "scene_dropped": "这回合的回防数据没通过核对，只给文字。"
+    },
+    "pane": {
+      "postplant_keep_util": {
+        "what": "下包后到回合结束，没记到我们的技能。",
+        "fix": "下包前说好谁留一件技能，下包后再交。"
+      },
+      "econ_buy_together": {
+        "what": "这回合我们是{{buy}}，买法没对齐。",
+        "fix": "购买阶段先看队友的钱，一起起枪或者一起存。"
+      },
+      "def_setup_cover": {
+        "what": "开局 15 秒 {{lanes}} 点没有我们的人，也没记到我们的技能，对面后来打的正是这里。",
+        "fix": "开局先说好谁盯哪个点；要故意放空一个点，提前说。"
+      },
+      "def_rotate_on_signals": {
+        "what": "有人在规则的信号出现前离开了自己的点：离开前 1 秒回放里那边记到的对手不到 2 个，前 10 秒那边也没记到对面的技能。",
+        "fix": "按规则：那边记到至少 2 个对手，或者记到对面的技能，再离开自己的点。"
+      },
+      "rotate_what": "{{left}} {{who}}离开 {{from}} 点去 {{to}}。离开前 1 秒回放里那边记到 {{seen}} 个对手，前 10 秒那边没记到对面的技能。{{exec}} 对面打 {{site}} 点。",
+      "retake_one": "下包后我们 {{alive}} 人活着，只有 {{n}} 人回到点里，没有“一起”可画。",
+      "retake_one_who": "下包后我们 {{alive}} 人活着，只有{{who}} {{t}} 回到点里，没有“一起”可画。",
+      "retake_last_who": "下包后我们只剩 1 人活着：{{who}} {{t}} 回到点里。",
+      "retake_last": "下包后我们只剩 1 人活着，没有人回到点里。",
+      "retake_one_fix": "回防先在点外集合，等最后一个人到位再一起进；人不够时别一个一个送。",
+      "retake_last_fix_none": "只剩 1 人时没有队友可等，这一条没有要改的做法。",
+      "retake_seq": "下包后我们 {{alive}} 人活着，回防到点时间：{{seq}}。",
+      "retake_lone": "第一个到点的人倒下时，还没有第二个人到点。",
+      "retake_no_util": "下包后到第一个人到点，包点没记到我们的技能。",
+      "retake_fix": "回防先在点外集合，等最后一个人到位再一起进。",
+      "retake_fix_util": "回防先在点外集合，等最后一个人到位再一起进；进点前先往包点交技能。",
+      "retake_fix_util_only": "进点前先往包点交技能。",
+      "entry_trade_spacing": {
+        "what": "这回合我们倒下 3 人以上，没有一个在 3 秒内被补回。",
+        "fix": "第二个人跟近一点，听到交火就补。没有墙体数据，具体角度不知道。"
+      },
+      "exec_smoke_and_flash": {
+        "what": "打点前 8 秒到后 10 秒，这条路没同时记到烟和闪光（或控制）。",
+        "fix": "进点前 3 秒内让队里的烟位先交烟，闪光或控制跟着进点交。",
+        "fix_no_smoker": "这场阵容里没人能交烟：选人时先留一个控场位；闪光或控制跟着进点交。"
+      },
+      "entry_not_dry": {
+        "what": "进点前 15 秒 {{site}} 点没记到队友的技能，第一个进点的人自己到进点后 1 秒也没记到。",
+        "fix": "进点前先让队友交一件技能，再进。"
+      },
+      "chain_what": "队友最后一件技能在进点前 {{s}} 秒，离进点超过 3 秒。",
+      "chain_what_unknown": "队友的技能和进点隔得太久，超过 3 秒。",
+      "chain_fix": "技能在进点前 3 秒内交完，交完马上进。",
+      "entry_flash_timing": {
+        "what": "进点前 2 秒到后 1 秒，这条路没记到队友的闪光或控制。",
+        "fix": "闪光或控制跟着第一个进点的人露头时交。"
+      },
+      "star_note": "星号只表示时机，不是落点。"
+    },
+    "state": {
+      "sim_label": "模拟：只改等待位置和时机，路线都是这回合真实走过的；不模拟对面的反应和结果",
+      "cue_ghost_label": "右边是实际回放加一个静态补枪位，不是模拟",
+      "cue_timing_label": "右边是实际回放加时机提示（时间段），人和动作都没改",
+      "cue_timing_star_label": "右边是实际回放加时机提示（时间段、星号），人和动作都没改",
+      "text_label": "这回合只给文字",
+      "corner_same": "和左边一样 · {{s}} 秒后模拟开始",
+      "corner_running": "模拟中",
+      "corner_done": "模拟到这里为止",
+      "sim_note": "淡色、不动的是对面（{{clock}} 时的真实位置）和没被调整的队友；“模拟开始”之前和左边完全一样。",
+      "sim_note_kill": "淡色、不动的是对面（{{clock}} 时的真实位置；击杀者{{killer}}标的是击杀时 {{kill_clock}} 的位置）和没被调整的队友；“模拟开始”之前和左边完全一样。",
+      "more_title": "这回合还有",
+      "more_open": "看这条",
+      "cue_word_star": "星号",
+      "cue_word_window": "时间段",
+      "cue_word_ghost": "补枪位"
+    },
+    "proof": {
+      "head_element": "元素",
+      "head_real": "来自这回合的真实数据",
+      "head_unknown": "没有模拟 / 不知道",
+      "hold": {
+        "element": "停的位置",
+        "real": "这个人这回合真的站过这里（本人的一帧，{{clock}}）",
+        "unknown": "站在这里会不会被打；能发现谁"
+      },
+      "go_retake": {
+        "element": "出发时间",
+        "real": "按规则该什么时候走：等最后一个人到点外",
+        "unknown": "照这个时间走结果会怎样"
+      },
+      "go_exec": {
+        "element": "出发时间",
+        "real": "按规则该什么时候走：烟交出后 2 秒",
+        "unknown": "照这个时间走结果会怎样"
+      },
+      "go_exec_no_smoker": {
+        "element": "出发时间",
+        "real": "按规则该什么时候走：停下 2 秒后进点",
+        "unknown": "照这个时间走结果会怎样"
+      },
+      "route": {
+        "element": "停之后的路线",
+        "real": "每一步都是本人这回合录下的路、录下的速度",
+        "unknown": "路上会不会被打；对面会怎么反应"
+      },
+      "stay": {
+        "element": "一直停着",
+        "real": "模拟里这个人不再走，停在本人这一帧的位置",
+        "unknown": "留下来守不守得住；对面会不会换打法"
+      },
+      "stay_trade": {
+        "element": "一直停着",
+        "real": "模拟里补枪的人停在本人这一帧的位置，不再往前走",
+        "unknown": "站在这里能不能打到凶手、补不补得上"
+      },
+      "enemy": {
+        "element": "对面的淡色标记",
+        "real": "对面在 {{clock}} 真实站在哪",
+        "unknown": "对面会一直留在那里"
+      },
+      "enemy_kill": {
+        "element": "凶手位置（击杀时）",
+        "real": "{{killer}}在击杀那一刻（{{clock}}）真实站在哪",
+        "unknown": "凶手会一直留在那里"
+      },
+      "enemy_snap": {
+        "element": "对面快照标记",
+        "real": "{{who}}在 {{clock}} 真实站在哪",
+        "unknown": "对面会一直留在那里"
+      },
+      "ring": {
+        "element": "虚线圈（危险位置）",
+        "real": "这回合打死我们的人当时站的位置（事后从回放里找到）",
+        "unknown": "烟的落点；对面会不会换位置"
+      },
+      "ring_no_smoker": {
+        "element": "虚线圈（危险位置）",
+        "real": "这回合打死我们的人当时站的位置（事后从回放里找到）",
+        "unknown": "对面会不会换位置"
+      },
+      "star": {
+        "element": "星号",
+        "real": "闪光或控制的时机：第一个进点的人露头那一刻",
+        "unknown": "落点；闪到了谁"
+      },
+      "ref_plant": {
+        "element": "虚线三角（下包）",
+        "real": "实际下包的位置和时间（{{clock}}，在模拟开始之后）",
+        "unknown": "模拟里的包不跟着它动；下包以后的事不模拟"
+      },
+      "end": {
+        "element": "停在改正时刻后 1.5 秒",
+        "real": "模拟在这一刻停住",
+        "unknown": "结果：补没补上、拆没拆下、对枪谁赢"
+      },
+      "ghost": {
+        "element": "虚线圈（补枪位）",
+        "real": "倒下的人自己 1.5 秒前站过这里，比最近的队友近 2 米以上",
+        "unknown": "站在这里能不能打到凶手、补不补得上"
+      },
+      "same": {
+        "element": "右边的人和动作",
+        "real": "和左边完全一样，是实际回放",
+        "unknown": "换个站位或时机以后，对面会怎么反应"
+      },
+      "band": {
+        "element": "时间段",
+        "real": "技能该在哪段时间交",
+        "unknown": "这时候交了是不是一定有用"
+      }
+    },
+    "summary": {
+      "attack": "我方进攻",
+      "defense": "我方防守",
+      "exec_us": "打 {{site}} 点",
+      "exec_us_kinds": "打 {{site}} 点，记到{{kinds}}",
+      "exec_us_none": "打 {{site}} 点，打点前后这条路没记到技能",
+      "exec_them": "对面打 {{site}} 点",
+      "fb_us": "首杀是我们",
+      "fb_them": "我们先倒一个",
+      "plant_us": "我们下了包",
+      "plant_them": "对面下了包",
+      "res": {
+        "defuse_us": "我们拆了包",
+        "defuse_them": "对面拆了包",
+        "detonate_won": "包爆了，我们赢了",
+        "detonate_lost": "包爆了，我们输了",
+        "elim_won": "我们全歼对面",
+        "elim_lost": "我们被全歼",
+        "time_won": "时间到，我们赢了",
+        "time_lost": "时间到，我们输了"
+      },
+      "line": "{{parts}}。",
+      "sep": "，",
+      "fix": "要改：{{title}}。",
+      "none": "没有明确要改的。",
+      "na": "这回合没有评估。"
+    },
+    "card": {
+      "none_title": "这回合没有明确要改的",
+      "none_what": "本地规则在这回合没有查出问题。",
+      "none_note": "不代表这回合打得完美：数据里没有墙体和语音，规则只查得到这几条。",
+      "none_left": "左边照常看实际回放和关键时刻。",
+      "none_left_noreplay": "左边只有文字（这回合没有回放数据）。",
+      "na_title": "这回合没有评估",
+      "na_what": "本地规则在这回合没有可以评估的内容（比如没有打点、没有下包），右边不给结论。",
+      "na_tag": "未评",
+      "text_head_what": "这回合",
+      "text_head_fix": "应该怎么做",
+      "text_head_why": "为什么只给文字"
+    },
+    "read": {
+      "missing": "这场比赛还没有生成回合复盘数据。重新导入这场回放后再看。",
+      "old": "这场比赛的回合复盘数据是旧版本，重新导入后才能看。",
+      "unsupported": "这张地图还不支持回合复盘（没有小地图校准）。",
+      "broken_row": "第 {{r}} 回合的回合复盘数据损坏，这一回合打不开；其他回合不受影响。",
+      "duplicate_agent": "这场比赛同一边有不止一名玩家用了同一个英雄，分不清是谁，所以这场不显示回合复盘。",
+      "no_round": "这场比赛没有第 {{r}} 回合的回合复盘数据。"
+    },
+    "tracks": {
+      "no_replay": "这回合的回放数据缺失：左边只列关键时刻，右边给静态示意图或文字。",
+      "no_frames": "这回合的回放没有位置数据：左边只列关键时刻，右边给静态示意图或文字。",
+      "no_table": "这场比赛的回放位置数据缺失：左边只列关键时刻，右边给静态示意图或文字。",
+      "fb_kill_marker": "这条改正里击杀者的位置核对不上，所以右边不播放模拟，改给静态示意图或文字；左边照常播放。",
+      "fb_no_position": "这条模拟要用的路线缺位置数据，所以右边不播放模拟，改给静态示意图或文字；左边照常播放。",
+      "static_note": "静态示意图：只画这回合存下来的位置，不会动。"
+    },
+    "static": {
+      "title_trade": "补枪距离 · 第 {{r}} 回合（示意）",
+      "title_retake": "一起回防 · 第 {{r}} 回合（示意）",
+      "title_exec": "打点带烟带闪光 · 第 {{r}} 回合（示意）",
+      "p_actual": "实际：",
+      "p_fix": "改法：",
+      "p_budget": "时间账（估计）：",
+      "p_limit": "示意：",
+      "legend_us": "我方",
+      "legend_them": "对方",
+      "legend_dead": "倒下",
+      "legend_fix": "改正（虚线）",
+      "legend_trail": "最近几秒的路线",
+      "legend_star": "闪光时机（不是落点）",
+      "legend_util": "已交的技能",
+      "t_actual": "{{victim}} {{clock}} 倒在{{place}}，最近的队友{{near}}在 {{m}} 米外；3 秒内没人打死{{killer}}。这回合我们倒下 {{us}} 人，补回 {{traded}} 人。",
+      "t_actual_entry": "第一个进点的{{victim}} {{clock}} 倒在{{place}}，最近的队友{{near}}在 {{m}} 米外；3 秒内没人打死{{killer}}。这回合我们倒下 {{us}} 人，补回 {{traded}} 人。",
+      "t_fix_ghost": "假设第二个人跟得更近：站到虚线圈（{{victim}} {{gs}} 秒前自己走过的位置，离倒地点约 {{g}} 米）。",
+      "t_fix_still": "{{victim}}倒下前 {{gs}} 秒基本没动，图上没有可借的位置。最近的队友要站在能接上这个角度的地方，听到交火就补。",
+      "t_fix_nosample": "{{victim}}倒下前 {{gs}} 秒没有可用的位置采样，图上不画补枪位。",
+      "t_fix_close": "图上找不到比{{near}}当时的位置明显更好（近 2 米以上）的补枪位，所以不画补枪位。",
+      "t_lim_ghost": "虚线圈取自{{victim}}自己站过的位置，不是凭空画的点；没有墙体数据，不代表从那里能打到{{killer}}，也不代表队友一定走得到。",
+      "t_lim_actual": "只画实际站位；没有墙体数据，不知道谁能发现谁。",
+      "t_l_ghost": "补枪位",
+      "t_l_victim": "{{victim}} 倒下",
+      "t_l_killer": "击杀者 {{killer}}",
+      "t_l_near": "{{near}} · {{m}} 米",
+      "t_mode_ghost": "图上的改正：补枪位（倒下的人自己走过的点）",
+      "mode_actual": "图上没有改正位置",
+      "r_actual": "{{site}} 点 {{clock}} 下包，我们 {{alive}} 人活着。回防：{{arrivals}}先后到点，前后隔 {{gaps}} 秒。",
+      "r_actual_plain": "{{site}} 点 {{clock}} 下包，我们 {{alive}} 人活着。回防：{{arrivals}}到点。",
+      "r_actual_anchors": "下包时 {{site}} 点已有 {{n}} 人（{{who}}）。",
+      "r_actual_no_util": "下包后到第一个人到点，包点没记到我们的技能。",
+      "r_actual_util": "下包后到第一个人到点，包点记到了我们的技能。",
+      "r_actual_result": "结果：{{result}}。",
+      "r_fix": "各自停在虚线圈（自己到点前 1 秒、还没进点的位置），等最后一个人到位（{{go}}）再一起进。",
+      "r_fix_anchor": "已在点里的人先藏好拖时间，别单独打。",
+      "r_fix_util": "进点前先往包点交技能。",
+      "r_budget": "{{go}} 集合，到包约 {{transit}} 秒（直线、跑步速度，没算绕路、走路、被拦），全拆 7 秒：45 秒里约剩 {{spare}} 秒。这只是时间账，不代表一定拆得下。",
+      "r_fix_late": "等最后一个人到位要到 {{go}}，按估计已经来不及拆包：这回合不能等齐，图上不画等的位置。",
+      "r_fix_short": "等最后一个人到位要到 {{go}}，按估计只剩约 {{spare}} 秒，不到拆包要留的 3 秒余量，图上不画等的位置。",
+      "r_fix_nosample": "等待位置没有采样：{{who}}到点前 1 到 3 秒没有自己可用的位置（活着、在点外），图上不画等的位置，也不算时间账。",
+      "r_lim": "等的位置取每人自己走过的点；路程是直线估计；不知道当时谁身上还有什么技能，也没有墙体数据。",
+      "r_l_spike": "包",
+      "r_l_arr": "{{who}} {{t}}",
+      "r_l_wait": "{{who}} 等",
+      "r_l_anchor": "{{who}}（已在 {{site}} 点）",
+      "r_l_dead": "{{who}} {{t}} 倒下",
+      "r_mode_fix": "图上的改正：每人的等待位置（自己走过的点）和一起进的时刻",
+      "r_t_go": "一起进 {{go}}",
+      "r_t_transit": "路程（估计）",
+      "r_t_defuse": "拆包 7 秒",
+      "r_t_end": "45 秒",
+      "e_actual_none": "{{clock}} 打 {{site}} 点，打点前 8 秒到后 10 秒这条路没记到技能；{{entrant}} {{eclock}} 第一个进点。",
+      "e_actual_kinds": "{{clock}} 打 {{site}} 点，打点前 8 秒到后 10 秒这条路记到{{have}}，没记到{{missing}}；{{entrant}} {{eclock}} 第一个进点。",
+      "e_died": "{{entrant}}进点 {{d}} 秒后倒下。",
+      "e_fix_smoke_ring": "进点前 3 秒内让队里的烟位先交烟；虚线圈标出这回合危险来自哪里。",
+      "e_fix_smoke_plain": "进点前 3 秒内让队里的烟位先交烟；这回合没有可核实的击杀位置，图上不画烟的位置。",
+      "e_fix_no_smoke": "队里没有能交烟的英雄：先补阵容。",
+      "e_fix_no_smoke_ring": "队里没有能交烟的英雄：先补阵容；虚线圈标出这回合危险来自哪里。",
+      "e_fix_flash": "第一个进点的人露头那一刻给闪光或控制（星号只表示时机，不是落点）。",
+      "e_lim_ring": "虚线圈是这回合打死我们的人当时站的位置（事后从回放里找到），不代表烟一定该落在这里，也不代表能挡住哪条线；圈的大小是示意半径。",
+      "e_lim_ring_no_smoke": "虚线圈是这回合打死我们的人当时站的位置（事后从回放里找到），只标出危险来自哪里；圈的大小是示意半径。",
+      "e_lim_timing": "图上只改时机，不改位置；没有墙体数据。",
+      "e_l_entrant": "{{who}} 进点",
+      "e_l_dead": "{{who}} 倒下",
+      "e_l_killer": "击杀者 {{who}}",
+      "e_l_ring": "击杀位置（事后找到）",
+      "e_l_star": "闪光时机",
+      "e_mode": "图上的改正：{{items}}",
+      "e_mode_ring": "烟的参考位置（事后找到的击杀位置）",
+      "e_mode_ring_no_smoke": "危险位置（事后找到的击杀位置）",
+      "e_mode_star": "闪光时机",
+      "e_mode_band": "技能时间段",
+      "e_t_band": "烟和闪光应在这 3 秒内",
+      "e_t_band_no_smoke": "技能应在这 3 秒内",
+      "e_t_entry": "进点",
+      "tl_dead": "{{who}} 倒下",
+      "tl_in": "{{who}} 到点"
+    },
+    "overlay": {
+      "ghost": "补枪位",
+      "ring": "危险来自这里（事后从回放里找到）",
+      "hold_exec": "等烟",
+      "hold_exec_no_smoker": "门口等",
+      "star": "闪光时机",
+      "hold_rotate": "留在点里",
+      "ghost_cue": "补枪位（静态示意，不是模拟）"
+    },
+    "head": {
+      "moments": "这回合的关键时刻",
+      "left": "左边：实际回放",
+      "right": "右边",
+      "proof": "哪些是真的",
+      "summary": "这回合"
+    }
+  }
+}

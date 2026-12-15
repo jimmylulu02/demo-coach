@@ -1,0 +1,28 @@
+{
+  "Blue": [
+    {"principle": "exec_smoke_and_flash", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "entry_not_dry", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "exec_chain_tight", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "entry_flash_timing", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "entry_trade_spacing", "verdict": "thin", "tier": null, "placement": null, "rounds": []},
+    {"principle": "postplant_keep_util", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "def_setup_cover", "verdict": "bad", "tier": "A", "placement": "card", "rounds": [3, 10, 12]},
+    {"principle": "def_rotate_on_signals", "verdict": "none", "tier": null, "placement": null, "rounds": []},
+    {"principle": "retake_together", "verdict": "thin", "tier": null, "placement": null, "rounds": []},
+    {"principle": "econ_buy_together", "verdict": "bad", "tier": "A", "placement": "card", "rounds": [2, 4, 9, 10]},
+    {"principle": "comp_has_controller", "verdict": "none", "tier": null, "placement": null, "rounds": []}
+  ],
+  "Red": [
+    {"principle": "exec_smoke_and_flash", "verdict": "bad", "tier": "A", "placement": "card", "rounds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]},
+    {"principle": "entry_not_dry", "verdict": "bad", "tier": "A", "placement": "card", "rounds": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]},
+    {"principle": "exec_chain_tight", "verdict": "thin", "tier": null, "placement": null, "rounds": []},
+    {"principle": "entry_flash_timing", "verdict": "bad", "tier": "B", "placement": "trend", "rounds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]},
+    {"principle": "entry_trade_spacing", "verdict": "none", "tier": null, "placement": null, "rounds": []},
+    {"principle": "postplant_keep_util", "verdict": "bad", "tier": "A", "placement": "card", "rounds": [1, 2, 3, 4, 6, 7, 8, 12]},
+    {"principle": "def_setup_cover", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "def_rotate_on_signals", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "retake_together", "verdict": "na", "tier": null, "placement": null, "rounds": []},
+    {"principle": "econ_buy_together", "verdict": "bad", "tier": "B", "placement": "list", "rounds": [2, 3, 5]},
+    {"principle": "comp_has_controller", "verdict": "none", "tier": null, "placement": null, "rounds": []}
+  ]
+}

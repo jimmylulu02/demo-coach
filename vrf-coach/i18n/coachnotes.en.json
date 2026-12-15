@@ -1,0 +1,1070 @@
+{
+ "version": "td3-copy-2026-12-06",
+ "status": "draft",
+ "language": "en",
+ "tiers": {
+  "T1": "official rules and patch notes, pro match data, stats-site definitions",
+  "T2": "named professional coaches, pro players and IGLs, official casters, Riot VCT content with pros",
+  "T3": "named club guides, esports media, educational creators (2 independent outlets to stand alone)",
+  "C": "commercial coaching sites (count only next to T1/T2 or when 2+ independent outlets agree)"
+ },
+ "sources": {
+  "S1": {
+   "title": "Map Control in Valorant: Defaults, Site Executes, and Rotations",
+   "url": "https://metabot.gg/en/valorant/guides/valorant-map-control-defaults-executes",
+   "outlet": "MetaBot",
+   "tier": "C"
+  },
+  "S2": {
+   "title": "Spike Plant, Defuse, and Post-Plant",
+   "url": "https://metabot.gg/en/valorant/guides/valorant-spike-plant-defuse-postplant",
+   "outlet": "MetaBot",
+   "tier": "C"
+  },
+  "S3": {
+   "title": "The Art of Defaulting in VALORANT",
+   "url": "https://dignitas.gg/articles/the-art-of-defaulting-in-valorant",
+   "outlet": "Dignitas",
+   "tier": "T3"
+  },
+  "S4": {
+   "title": "A Guide on Creating, Taking, and Controlling Space",
+   "url": "https://dignitas.gg/articles/a-guide-on-creating-taking-and-controlling-space-in-valorant",
+   "outlet": "Dignitas",
+   "tier": "T3"
+  },
+  "S5": {
+   "title": "How to Execute Sites in Valorant 2026: Basic Attack Setups",
+   "url": "https://boosteria.org/guides/execute-sites-valorant-2026-basic-attack-setups",
+   "outlet": "Boosteria",
+   "tier": "C"
+  },
+  "S6": {
+   "title": "Valorant Utility Fundamentals",
+   "url": "https://boosteria.org/guides/valorant-utility-fundamentals-smokes-flashes-info",
+   "outlet": "Boosteria",
+   "tier": "C"
+  },
+  "S7": {
+   "title": "Defense Guide: Strong Site Setups, Rotations, and Information Control",
+   "url": "https://boostroom.com/blog/defense-guide-strong-site-setups-rotations-and-information-control",
+   "outlet": "BoostRoom",
+   "tier": "C"
+  },
+  "S8": {
+   "title": "Attack Side Guide: Building a Default That Creates Free Picks",
+   "url": "https://boostroom.com/blog/attack-side-guide-building-a-default-that-creates-free-picks",
+   "outlet": "BoostRoom",
+   "tier": "C"
+  },
+  "S9": {
+   "title": "Retake Guide: How to Re-take Sites with Teamplay",
+   "url": "https://boostroom.com/blog/retake-guide-how-to-re-take-sites-with-teamplay-even-in-solo-queue",
+   "outlet": "BoostRoom",
+   "tier": "C"
+  },
+  "S10": {
+   "title": "Post-Plant Guide",
+   "url": "https://boostroom.com/blog/post-plant-guide-best-positioning-timing-and-utility-to-secure-the-round",
+   "outlet": "BoostRoom",
+   "tier": "C"
+  },
+  "S11": {
+   "title": "Playing Post Plant in Valorant",
+   "url": "https://dignitas.gg/articles/playing-post-plant-in-valorant-strategies-and-tips",
+   "outlet": "Dignitas",
+   "tier": "T3"
+  },
+  "S12": {
+   "title": "How Anchoring Can Help You Win Matches",
+   "url": "https://dignitas.gg/articles/how-anchoring-can-help-you-win-matches-in-valorant",
+   "outlet": "Dignitas",
+   "tier": "T3"
+  },
+  "S13": {
+   "title": "Snake Your Way to Radiant: Lurking ft. Theia",
+   "url": "https://dignitas.gg/articles/snake-your-way-to-radiant-a-guide-to-lurking-ft-theia",
+   "outlet": "Dignitas",
+   "tier": "T3"
+  },
+  "S14": {
+   "title": "How to Lurk in Valorant",
+   "url": "https://tracker.gg/valorant/articles/how-to-lurk-in-valorant",
+   "outlet": "Tracker",
+   "tier": "T3"
+  },
+  "S15": {
+   "title": "How to Play Defenders in VALORANT",
+   "url": "https://www.hotspawn.com/valorant/guide/how-to-play-defenders-in-valorant-2025",
+   "outlet": "Hotspawn",
+   "tier": "T3"
+  },
+  "S16": {
+   "title": "You're Holding the Wrong Angle",
+   "url": "https://dignitas.gg/articles/youre-holding-the-wrong-angle-a-valorant-guide",
+   "outlet": "Dignitas",
+   "tier": "T3"
+  },
+  "S17": {
+   "title": "Defending the Most Commonly Pushed Angles",
+   "url": "https://dignitas.gg/articles/defending-the-most-commonly-pushed-angles-in-valorant",
+   "outlet": "Dignitas",
+   "tier": "T3"
+  },
+  "S18": {
+   "title": "Valorant Economy Guide: The System Pro Teams Use (Bonkar)",
+   "url": "https://www.goaching.gg/valorant-guides/economy-tracking",
+   "outlet": "Bonkar",
+   "tier": "T2"
+  },
+  "S19": {
+   "title": "VALORANT Economy Guide",
+   "url": "https://boosteria.org/guides/valorant-economy-guide-buy-force-bonus-full-save",
+   "outlet": "Boosteria",
+   "tier": "C"
+  },
+  "S20": {
+   "title": "Valorant Economy Guide",
+   "url": "https://expcarry.com/valorant-economy-guide",
+   "outlet": "ExpCarry",
+   "tier": "C"
+  },
+  "S21": {
+   "title": "VLR.gg player rating explained",
+   "url": "https://www.vlr.gg/160667/vlr-gg-player-rating-explained",
+   "outlet": "VLR.gg",
+   "tier": "T1"
+  },
+  "S22": {
+   "title": "RIB.gg player stats",
+   "url": "https://rib.gg/player-stats",
+   "outlet": "RIB.gg",
+   "tier": "T1"
+  },
+  "S23": {
+   "title": "Professor Sliggy and the Class",
+   "url": "https://teamliquid.com/news/2021/04/06/professor-sliggy-and-the-class",
+   "outlet": "Sliggy",
+   "tier": "T2"
+  },
+  "S24": {
+   "title": "看懂比赛，玩好《无畏契约》——战术决策篇",
+   "url": "https://www.gcores.com/articles/166930",
+   "outlet": "Official caster",
+   "tier": "T2"
+  },
+  "S25": {
+   "title": "看懂比赛，玩好《无畏契约》——英雄位置篇",
+   "url": "https://www.gcores.com/articles/166931",
+   "outlet": "Official caster",
+   "tier": "T2"
+  },
+  "S26": {
+   "title": "How to IGL Like a Pro",
+   "url": "https://estnn.com/how-to-igl-like-a-pro-valorant-in-game-leading-guide",
+   "outlet": "ESTNN",
+   "tier": "T3"
+  },
+  "S27": {
+   "title": "AMA about coaching in VCT (identity not verified)",
+   "url": "https://www.vlr.gg/post/5637132/ama-about-coaching-in-vct",
+   "outlet": "VLR AMA",
+   "tier": "T3"
+  },
+  "S30": {
+   "title": "VALORANT Lotus Map Guide",
+   "url": "https://esportnow.gg/valorant/news/valorant-lotus-map-guide-best-agents-how-to-win-in-2026",
+   "outlet": "EsportNow",
+   "tier": "T3"
+  },
+  "S31": {
+   "title": "How To Retake in Valorant",
+   "url": "https://estnn.com/how-to-retake-in-valorant",
+   "outlet": "ESTNN",
+   "tier": "T3"
+  },
+  "S32": {
+   "title": "The 2-1-2 Defensive Setup",
+   "url": "https://note.com/sitne/n/n4cd3717aad95",
+   "outlet": "note.com sitne",
+   "tier": "T3"
+  },
+  "S33": {
+   "title": "Valorant Champions 2026: agent pick rates",
+   "url": "https://www.vlr.gg/event/agents/2766/valorant-champions-2026",
+   "outlet": "VLR.gg",
+   "tier": "T1"
+  },
+  "R1": {
+   "title": "Interview: How NRG Bonkar transformed the team into contenders (NRG head coach)",
+   "url": "https://www.thespike.gg/valorant/news/interview-how-nrg-bonkar-transformed-the-team-into-contenders/6833",
+   "outlet": "Bonkar",
+   "tier": "T2"
+  },
+  "R2": {
+   "title": "mCe talks comp changes, strategy creation, and the impact of Cloud9's newest players (Cloud9 head coach)",
+   "url": "https://esports.gg/news/valorant/mce-comp-changes-strategy-creation-impact-of-cloud9-newest-players",
+   "outlet": "mCe",
+   "tier": "T2"
+  },
+  "R3": {
+   "title": "NRG coach Chet on technical issues and more from VCT Americas Week 1",
+   "url": "https://esports.gg/news/valorant/nrg-coach-chet-technical-issues-vct-americas/",
+   "outlet": "Chet",
+   "tier": "T2"
+  },
+  "R4": {
+   "title": "VIT coach Faded comments on the team adapting to meta shifts at VALORANT Masters Bangkok",
+   "url": "https://esports.gg/news/valorant/vit-coach-faded-comments-on-the-team-adapting-to-meta-shifts-at-valorant-masters-bangkok",
+   "outlet": "Faded",
+   "tier": "T2"
+  },
+  "R5": {
+   "title": "\"It's not harder, but it is more complicated\" - IGLing from CS to Valorant (FNS, steel, ShahZaM, jcStani)",
+   "url": "https://www.vlr.gg/7658/its-not-harder-but-it-is-more-complicated-igling-from-cs-to-valorant",
+   "outlet": "NA IGLs (VLR feature)",
+   "tier": "T2"
+  },
+  "R6": {
+   "title": "How To Retake Site Every Single Time | DECODED (Sentinels, ShahZaM)",
+   "url": "https://www.youtube.com/watch?v=SS-ALyROUTQ",
+   "outlet": "Riot VCT",
+   "tier": "T2"
+  },
+  "R7": {
+   "title": "VALORANT Tips You NEED For Better Teamplay | DECODED (Envy, Victor and mummAy)",
+   "url": "https://www.youtube.com/watch?v=1TxAgKMc7ew",
+   "outlet": "Riot VCT",
+   "tier": "T2"
+  },
+  "R8": {
+   "title": "Gain Map Control Like A VALORANT Pro | DECODED (100 Thieves, Asuna)",
+   "url": "https://www.youtube.com/watch?v=l7bzDmdc42w",
+   "outlet": "Riot VCT",
+   "tier": "T2"
+  },
+  "R9": {
+   "title": "Epic Teamwork To Win Every Match | DECODED (NUTURN, Lakia and Suggest)",
+   "url": "https://www.youtube.com/watch?v=CCF0ZHn9SNM",
+   "outlet": "Riot VCT",
+   "tier": "T2"
+  },
+  "R10": {
+   "title": "Top VALORANT Coaches Share Best Tips To Improve | On The Spot (potter, bzkA, alecks, eMIL, d00mbr0s, Chet)",
+   "url": "https://www.youtube.com/watch?v=nLddYBJjYSU",
+   "outlet": "Riot VCT",
+   "tier": "T2"
+  },
+  "R11": {
+   "title": "VALORANT Patch Notes 0.50 (credit cap 9,000)",
+   "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-0-50/",
+   "outlet": "Riot patch notes",
+   "tier": "T1"
+  },
+  "R12": {
+   "title": "How to be a better shotcaller in VALORANT",
+   "url": "https://www.redbull.com/au-en/igl-valorant-tips-guide",
+   "outlet": "Red Bull",
+   "tier": "T3"
+  },
+  "R13": {
+   "title": "These map hacks will help you dominate VALORANT's battlegrounds",
+   "url": "https://www.redbull.com/us-en/valorant-map-strategy-tips",
+   "outlet": "Red Bull",
+   "tier": "T3"
+  },
+  "R14": {
+   "title": "How To Play Attacker Bind Like a PRO! - Pro VALORANT IGL Tips & Tricks (FNS)",
+   "url": "https://www.youtube.com/watch?v=d9flXe_3OmM",
+   "outlet": "FNS",
+   "tier": "T2"
+  },
+  "R15": {
+   "title": "The ULTIMATE Guide to Attack on Haven! - Pro VALORANT IGL Tips & Tricks (FNS)",
+   "url": "https://www.youtube.com/watch?v=Zq32hr73BYo",
+   "outlet": "FNS",
+   "tier": "T2"
+  },
+  "R16": {
+   "title": "The Most Common Problem With Lurking (Woohoojin)",
+   "url": "https://www.youtube.com/watch?v=J8wO-mv3kyk",
+   "outlet": "Woohoojin",
+   "tier": "T3"
+  },
+  "R17": {
+   "title": "You play too much retake, this is why (Woohoojin)",
+   "url": "https://www.youtube.com/watch?v=BMQfMUqX7Wc",
+   "outlet": "Woohoojin",
+   "tier": "T3"
+  },
+  "R18": {
+   "title": "How to actually IGL, from a Pro Coach (Fellowship Esports; coach not named)",
+   "url": "https://www.youtube.com/watch?v=6zfMSrA_WB0",
+   "outlet": "Fellowship Esports",
+   "tier": "T3"
+  },
+  "R19": {
+   "title": "The Complete VALORANT Economy Guide (2026): The nAts Mindset #18 (Team Liquid)",
+   "url": "https://www.youtube.com/watch?v=7CO3o7DHWw4",
+   "outlet": "nAts",
+   "tier": "T2"
+  },
+  "R20": {
+   "title": "How to Think 10 Steps Ahead in VALORANT: The nAts Mindset #15 (Team Liquid)",
+   "url": "https://www.youtube.com/watch?v=bLBVvm7Hnsk",
+   "outlet": "nAts",
+   "tier": "T2"
+  },
+  "R21": {
+   "title": "VCT Coach Breaks Down the VALORANT Economy (Bonkar, NRG head coach)",
+   "url": "https://www.youtube.com/watch?v=nn1svoLim5s",
+   "outlet": "Bonkar",
+   "tier": "T2"
+  }
+ },
+ "notes": {
+  "A1": {
+   "concept": "A1",
+   "agree": "strong",
+   "sources": [
+    "S3",
+    "S8",
+    "S24",
+    "S1",
+    "R14",
+    "R15",
+    "R5"
+   ],
+   "tier": "T2",
+   "outlets": 6,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Spread out first so every lane has a player or a utility on it; a default takes space, gathers information and pulls rotations, then you pick a site.",
+   "solo_queue_note": "In solo queue with no caller, keep at least one player toward each site instead of all five in one lane."
+  },
+  "A2": {
+   "concept": "A2",
+   "agree": "strong",
+   "sources": [
+    "S1",
+    "S3",
+    "S8",
+    "S4",
+    "R13"
+   ],
+   "tier": "T3",
+   "outlets": 4,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": false,
+   "rule_of_thumb": false,
+   "text": "Take cheap middle ground early; both sites get faster to hit afterwards.",
+   "solo_queue_note": "One player with a recon or a smoke is enough for mid; losing two players there costs more."
+  },
+  "A3": {
+   "concept": "A3",
+   "agree": "medium",
+   "sources": [
+    "S1",
+    "S8",
+    "S24",
+    "R14",
+    "R3",
+    "R5"
+   ],
+   "tier": "T2",
+   "outlets": 6,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": true,
+   "rule_of_thumb": true,
+   "text": "Set a moment in the default to decide; waiting too long leaves too little time to hit (sources differ, about 1:10 to 0:40). Once the default has done its job, move on (leave a player, fake or hit) instead of just waiting.",
+   "solo_queue_note": "If nobody calls and half the round is gone, go with the side most of your team is on."
+  },
+  "A4": {
+   "concept": "A4",
+   "agree": "strong",
+   "sources": [
+    "S1",
+    "S5",
+    "S6",
+    "R15",
+    "R7"
+   ],
+   "tier": "T2",
+   "outlets": 4,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Smoke the long angles, flash the first close corner, send the first player in on the flash and follow with two traders.",
+   "solo_queue_note": "Say \"flashing\" before you throw it so teammates know when to go."
+  },
+  "A5": {
+   "concept": "A5",
+   "agree": "strong",
+   "sources": [
+    "S1",
+    "S5",
+    "R15"
+   ],
+   "tier": "T2",
+   "outlets": 3,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Hit a site with at least one smoke and one flash; the smoke covers what the first player in cannot clear alone.",
+   "solo_queue_note": "Without a controller, use walls, recon or flashes instead; do not walk in empty-handed."
+  },
+  "A6": {
+   "concept": "A6",
+   "agree": "medium",
+   "sources": [
+    "S1",
+    "S5",
+    "S6",
+    "R7"
+   ],
+   "tier": "T2",
+   "outlets": 3,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": true,
+   "rule_of_thumb": true,
+   "text": "Utility, entry and trade work best within two or three seconds; an early smoke is fading by the time anyone goes in.",
+   "solo_queue_note": "Move when a teammate's utility lands, not after it fades."
+  },
+  "A7": {
+   "concept": "A7",
+   "agree": "medium",
+   "sources": [
+    "S5",
+    "S8",
+    "S4",
+    "S25"
+   ],
+   "tier": "T2",
+   "outlets": 4,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": false,
+   "rule_of_thumb": false,
+   "text": "The opener goes first, a trader follows close, and the spike carrier waits for the first danger to clear.",
+   "solo_queue_note": "If you carry the spike, let a duelist go first and enter second or third."
+  },
+  "A8": {
+   "concept": "A8",
+   "agree": "strong",
+   "sources": [
+    "S7",
+    "S8",
+    "S9",
+    "S21",
+    "S22",
+    "S1",
+    "R21",
+    "R16",
+    "R6"
+   ],
+   "tier": "T1",
+   "outlets": 7,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": true,
+   "text": "Stay close enough to trade within about a second; stats sites count a trade when the killer dies within 3 s (some use 5 s). If your teammate is already dead before you can swing, it is a duel, not a trade.",
+   "solo_queue_note": "With a teammate you do not know, stay a few metres behind so you can swing the moment they fall."
+  },
+  "A9": {
+   "concept": "A9",
+   "agree": "strong",
+   "sources": [
+    "S8",
+    "S15",
+    "S5",
+    "R6",
+    "R21"
+   ],
+   "tier": "T2",
+   "outlets": 5,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Watch contested angles in pairs; do not take the first fight alone.",
+   "solo_queue_note": "Pair up with the nearest teammate instead of scouting alone."
+  },
+  "A11": {
+   "concept": "A11",
+   "agree": "strong",
+   "sources": [
+    "S1",
+    "S13",
+    "S14",
+    "S3",
+    "R16",
+    "R20",
+    "R14",
+    "R13"
+   ],
+   "tier": "T2",
+   "outlets": 7,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Lurk with one player and keep the team's timing: coaches usually want the lurker moving when the team makes contact elsewhere, since a passive lurk achieves little. The job is information and slowing or catching rotators, not only kills. One media guide says pros rarely lurk on some maps (e.g. Lotus).",
+   "solo_queue_note": "Always call while lurking; ranked defenders often coordinate less, so a lurk can be a bit bolder than in pro play."
+  },
+  "A12": {
+   "concept": "A12",
+   "agree": "strong",
+   "sources": [
+    "S1",
+    "S24",
+    "R15",
+    "R14"
+   ],
+   "tier": "T2",
+   "outlets": 3,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "A fake usually needs to look real for the first two seconds, to pull defenders over before the real hit elsewhere; sometimes a little utility or a tap on the spike is enough before you go back.",
+   "solo_queue_note": "Do not fake on your own; teammates will likely take it as real and follow."
+  },
+  "A14": {
+   "concept": "A14",
+   "agree": "strong",
+   "sources": [
+    "S2",
+    "S11",
+    "S10",
+    "S5",
+    "R9",
+    "R21"
+   ],
+   "tier": "T2",
+   "outlets": 6,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "After the plant, leave the spike, cover different entrances and stay hidden until the defuse starts. If the retakers have ultimates, keep one player outside the site to support with utility instead of everyone sitting on site.",
+   "solo_queue_note": "After planting, hide where you can see the spike instead of hunting for kills."
+  },
+  "A15": {
+   "concept": "A15",
+   "agree": "strong",
+   "sources": [
+    "S2",
+    "S10",
+    "S6",
+    "S23",
+    "R8",
+    "R14"
+   ],
+   "tier": "T2",
+   "outlets": 6,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Keep one utility for the defuse (if you are about to die, throw the molly on the spike first), but do not save every molly for after the plant: unless your ultimates can take the site, the entry needs them too.",
+   "solo_queue_note": "If your utility can stop a defuse (molly, concuss), hold it after the plant."
+  },
+  "D1": {
+   "concept": "D1",
+   "agree": "strong",
+   "sources": [
+    "S7",
+    "S12",
+    "S32",
+    "S24"
+   ],
+   "tier": "T2",
+   "outlets": 4,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": false,
+   "rule_of_thumb": false,
+   "text": "Two-site maps usually start 2-1-2; three-site maps still keep someone on the far site. A thin side should be a choice.",
+   "solo_queue_note": "Check the minimap at the start and fill whichever site is empty."
+  },
+  "D2": {
+   "concept": "D2",
+   "agree": "strong",
+   "sources": [
+    "S7",
+    "S15",
+    "S11",
+    "S17",
+    "R21"
+   ],
+   "tier": "T2",
+   "outlets": 4,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": true,
+   "text": "A crossfire is two players watching one entrance from different directions so the second trades within about a second; two at one door is not one.",
+   "solo_queue_note": "Holding a site with a teammate, do not stand next to them; take a spot that sees the same door from the side."
+  },
+  "D4": {
+   "concept": "D4",
+   "agree": "medium",
+   "sources": [
+    "S7",
+    "S15",
+    "S16"
+   ],
+   "tier": "T3",
+   "outlets": 3,
+   "use": true,
+   "confidence": "low",
+   "pro_backed": false,
+   "rule_of_thumb": false,
+   "text": "Stacking is a read; unless you know where the spike is, do not empty the other site, and do not repeat the same stack.",
+   "solo_queue_note": "If your teammates stack one site, stay on the empty one to delay and call."
+  },
+  "D5": {
+   "concept": "D5",
+   "agree": "strong",
+   "sources": [
+    "S7",
+    "S15",
+    "S17",
+    "S8"
+   ],
+   "tier": "T3",
+   "outlets": 3,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": false,
+   "rule_of_thumb": false,
+   "text": "Defenders may go out for information only with a trade or a way back; take one kill and fall back. An early death often gives the attack a free lane.",
+   "solo_queue_note": "Only push out with a teammate behind you; otherwise hold and let the attack move first."
+  },
+  "D6": {
+   "concept": "D6",
+   "agree": "strong",
+   "sources": [
+    "S12",
+    "S15",
+    "S7"
+   ],
+   "tier": "T3",
+   "outlets": 3,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": false,
+   "rule_of_thumb": true,
+   "text": "An anchor's job is to delay, call and stay alive; holding about 10 seconds and trading one player is a good result.",
+   "solo_queue_note": "Holding alone, delay with utility first, then fall back where you survive and call the numbers."
+  },
+  "D7": {
+   "concept": "D7",
+   "agree": "strong",
+   "sources": [
+    "S7",
+    "S12",
+    "S30",
+    "S24",
+    "R6",
+    "R9",
+    "R20",
+    "R21"
+   ],
+   "tier": "T2",
+   "outlets": 7,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Rotate as a team on two or more hard signals (spike seen, three players' utility, the anchor pushed off); one footstep should not pull three players. While you wait, drift toward that side to save a second or two.",
+   "solo_queue_note": "When a teammate calls B, ask how many; if the minimap shows three or more on one side, the other side is thin."
+  },
+  "D8": {
+   "concept": "D8",
+   "agree": "strong",
+   "sources": [
+    "S15",
+    "S24",
+    "S7",
+    "R6",
+    "R17"
+   ],
+   "tier": "T2",
+   "outlets": 5,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Short on players, site or utility, you can give the site up, stay alive and retake with the team; if you give it up, commit to the retake instead of half-holding.",
+   "solo_queue_note": "Facing a full execute alone, fall back toward the retake route and wait."
+  },
+  "D9": {
+   "concept": "D9",
+   "agree": "strong",
+   "sources": [
+    "S7",
+    "S9",
+    "S6",
+    "S31",
+    "S24",
+    "R6",
+    "R17"
+   ],
+   "tier": "T2",
+   "outlets": 6,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Group up, use utility, then go in on a count; trickling in one by one tends to lose the retake. While holding, do not spend all your utility; keep some for the retake.",
+   "solo_queue_note": "Say \"go together\" and wait for the last player before the retake."
+  },
+  "D11": {
+   "concept": "D11",
+   "agree": "strong",
+   "sources": [
+    "S2",
+    "S9",
+    "S11"
+   ],
+   "tier": "T3",
+   "outlets": 3,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": false,
+   "rule_of_thumb": true,
+   "text": "The spike blows after 45 s; a full defuse takes 7 s, half 3.5 s. Under about 8 s there is usually only time for a half; under about 4 s with the site not clear, players usually save (rules of thumb).",
+   "solo_queue_note": "On the way to a retake, check the spike timer and count the seconds you will have."
+  },
+  "D12": {
+   "concept": "D12",
+   "agree": "strong",
+   "sources": [
+    "S15",
+    "S16",
+    "S7",
+    "S26",
+    "R2",
+    "R20"
+   ],
+   "tier": "T2",
+   "outlets": 6,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Change positions and angles every few rounds so the attack cannot read a pattern.",
+   "solo_queue_note": "If you die in the same spot a few rounds running, move."
+  },
+  "E1": {
+   "concept": "E1",
+   "agree": "strong",
+   "sources": [
+    "S18",
+    "S19",
+    "S20",
+    "R21",
+    "R19",
+    "R12"
+   ],
+   "tier": "T2",
+   "outlets": 5,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Buy together and save together; a split buy, or spending a little every round, turns into a buy-then-broke cycle.",
+   "solo_queue_note": "Check your teammates' money at the start; if most save, save with them."
+  },
+  "E2": {
+   "concept": "E2",
+   "agree": "medium",
+   "sources": [
+    "S18",
+    "R19",
+    "R21",
+    "R11"
+   ],
+   "tier": "T1",
+   "outlets": 3,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": true,
+   "rule_of_thumb": true,
+   "text": "Rifle plus light armour (about 3,300) and rifle plus heavy armour (about 3,900) are the usual buy lines; after a lost pistol round pro teams usually save fully. When money is tight, nAts buys full utility and light armour before heavy; Bonkar warns light armour loses badly to SMGs and the Outlaw. Credits cap at 9,000.",
+   "solo_queue_note": "If you can afford it, ask whether a teammate needs a drop; in ranked a pistol after a lost pistol round is no disaster, but do not half-buy twice in a row."
+  },
+  "E3": {
+   "concept": "E3",
+   "agree": "medium",
+   "sources": [
+    "S18",
+    "R19"
+   ],
+   "tier": "T2",
+   "outlets": 2,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "After winning the pistol and the second round, round three is a bonus round: play the guns you kept and do not throw them away. The losing side should buy its best guns and take fewer risks so it does not hand over weapons.",
+   "solo_queue_note": "After winning round two, check the gun you already have before spending on round three."
+  },
+  "E4": {
+   "concept": "E4",
+   "agree": "strong",
+   "sources": [
+    "S18",
+    "S26",
+    "R20"
+   ],
+   "tier": "T2",
+   "outlets": 3,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "At the start of each round check the enemy's money, saved weapons and ultimates to judge whether they can buy and how they will play.",
+   "solo_queue_note": "Open the scoreboard at the start to see the enemy's weapons; against an eco, do not rush into close range."
+  },
+  "M3": {
+   "concept": "M3",
+   "agree": "strong",
+   "sources": [
+    "S8",
+    "S13",
+    "S24",
+    "R6",
+    "R18"
+   ],
+   "tier": "T2",
+   "outlets": 5,
+   "use": true,
+   "confidence": "high",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "After an early kill, stop taking solo duels; bring the spike in and decide quickly. Do not trade away the man advantage for more kills.",
+   "solo_queue_note": "When a teammate calls one down, push together."
+  },
+  "M5": {
+   "concept": "M5",
+   "agree": "medium",
+   "sources": [
+    "S23",
+    "S25",
+    "S33",
+    "R4"
+   ],
+   "tier": "T1",
+   "outlets": 4,
+   "use": true,
+   "confidence": "medium",
+   "pro_backed": true,
+   "rule_of_thumb": false,
+   "text": "Know how your composition wins and where it is weak; nearly every pro map has a controller.",
+   "solo_queue_note": "If nobody picks a controller, ask who can switch."
+  }
+ },
+ "excluded": {
+  "A10": {
+   "concept": "A10",
+   "agree": "weak",
+   "sources": [
+    "S8"
+   ],
+   "use": false,
+   "why": "one commercial source; needs cover data the replay does not have"
+  },
+  "A13": {
+   "concept": "A13",
+   "agree": "medium",
+   "sources": [
+    "S2",
+    "S24",
+    "S11"
+   ],
+   "use": false,
+   "why": "open versus hidden plant needs cover data the replay does not have"
+  },
+  "D3": {
+   "concept": "D3",
+   "agree": "weak",
+   "sources": [
+    "S7"
+   ],
+   "use": false,
+   "why": "sources disagree (flash risk versus a deliberate double hold); App only reminds when it happens"
+  },
+  "D10": {
+   "concept": "D10",
+   "agree": "weak",
+   "sources": [
+    "S9"
+   ],
+   "use": false,
+   "why": "one commercial source; clearing order needs map geometry"
+  },
+  "M1": {
+   "concept": "M1",
+   "agree": "strong",
+   "sources": [
+    "S23",
+    "S26",
+    "R1",
+    "R5",
+    "R12",
+    "R18",
+    "R10"
+   ],
+   "use": false,
+   "why": "communication and a simple pre-round plan: pro-backed after TD-R, but the replay has no voice data"
+  },
+  "M2": {
+   "concept": "M2",
+   "agree": "medium",
+   "sources": [
+    "S26",
+    "S27",
+    "S23",
+    "R2",
+    "R4",
+    "R20"
+   ],
+   "use": false,
+   "why": "reading opponents is cross-round cause and effect (TACTICS.md 6); TD-R pro sources agree but it stays out"
+  },
+  "M4": {
+   "concept": "M4",
+   "agree": "weak",
+   "sources": [
+    "S24"
+   ],
+   "use": false,
+   "why": "examples only, no rule (a nAts clutch episode exists but was not read in TD-R)"
+  }
+ },
+ "changes": [
+  {
+   "concept": "A1",
+   "sources": [
+    "R14",
+    "R15"
+   ],
+   "what": "Added what a default is for (space, information, pulling rotations), as in both FNS guides."
+  },
+  {
+   "concept": "A3",
+   "sources": [
+    "R14",
+    "R3"
+   ],
+   "what": "Added \"move on once the default has done its job\": FNS leaves a player, fakes or switches; Chet says hoping the default wins the round is not enough."
+  },
+  {
+   "concept": "A8",
+   "sources": [
+    "R16"
+   ],
+   "what": "Added \"if your teammate is already dead before you can swing, it is a duel\": Woohoojin's point."
+  },
+  {
+   "concept": "A11",
+   "sources": [
+    "R16",
+    "R20",
+    "R13"
+   ],
+   "what": "Was only \"move once the defense is pulled away\". Now: move when the team makes contact, a passive lurk is wasted (Woohoojin); slowing rotations counts, not only kills (nAts); some maps barely see lurks in pro play (Red Bull); the solo line now says ranked lurks can be bolder (Woohoojin)."
+  },
+  {
+   "concept": "A12",
+   "sources": [
+    "R15"
+   ],
+   "what": "Added that a little utility or a tap on the spike can be the fake (FNS, Haven)."
+  },
+  {
+   "concept": "A14",
+   "sources": [
+    "R9"
+   ],
+   "what": "Added \"if the retakers have ultimates, keep one player outside the site\": NUTURN in DECODED."
+  },
+  {
+   "concept": "A15",
+   "sources": [
+    "R14",
+    "R8"
+   ],
+   "what": "The counterpoint came only from Sliggy; FNS adds the condition (hold mollies for post-plant only when ultimates make the hit safe). Asuna adds \"if you are about to die, molly the spike first\"."
+  },
+  {
+   "concept": "D7",
+   "sources": [
+    "R21",
+    "R20"
+   ],
+   "what": "Added \"drift toward that side while you wait\" (Bonkar: saves 1.5-2.5 s); the solo line now counts players on the minimap (nAts)."
+  },
+  {
+   "concept": "D8",
+   "sources": [
+    "R6"
+   ],
+   "what": "Added \"if you give it up, commit\": ShahZaM says you cannot half-hold and half-retake."
+  },
+  {
+   "concept": "D9",
+   "sources": [
+    "R17"
+   ],
+   "what": "Added \"keep some utility for the retake\": Woohoojin's VOD review."
+  },
+  {
+   "concept": "E1",
+   "sources": [
+    "R21"
+   ],
+   "what": "Added the buy-then-broke cycle from small buys: Bonkar's economy review."
+  },
+  {
+   "concept": "E2",
+   "sources": [
+    "R19",
+    "R21",
+    "R11"
+   ],
+   "what": "The two pros differ: nAts buys full utility and light armour first, Bonkar warns light armour loses to SMGs and the Outlaw; both are shown. \"Usually save after a lost pistol\" is now \"pro teams usually save fully\", and the solo line says a ranked pistol is no disaster but do not half-buy twice (Bonkar). Added the official 9,000 cap."
+  },
+  {
+   "concept": "E3",
+   "sources": [
+    "R19"
+   ],
+   "what": "New (was excluded with one source): nAts also covers the bonus round, the two pros agree, and the replay shows both teams' weapons and money in round three."
+  },
+  {
+   "concept": "E4",
+   "sources": [
+    "R20"
+   ],
+   "what": "Added ultimates: nAts checks money and ultimates on the scoreboard every round."
+  },
+  {
+   "concept": "M3",
+   "sources": [
+    "R6"
+   ],
+   "what": "Added \"do not trade away the man advantage for kills\": ShahZaM's point."
+  }
+ ]
+}

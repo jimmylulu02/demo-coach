@@ -1,0 +1,12 @@
+{
+  "identifier": "main",
+  "description": "Local main window, events and native file/folder picker",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    "dialog:allow-save"
+  ]
+}

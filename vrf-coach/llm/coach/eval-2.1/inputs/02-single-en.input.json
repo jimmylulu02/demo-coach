@@ -1,0 +1,4716 @@
+{
+ "contract": "2.1",
+ "language": "en",
+ "catalog_version": "2026-12-03.1",
+ "matches": [
+  {
+   "match": "M1",
+   "map": "Bind",
+   "queue": "unrated",
+   "rounds_played": 19,
+   "score": {
+    "us": 6,
+    "them": 13
+   },
+   "first_side_us": "defense",
+   "overtime": false,
+   "flags": [],
+   "players": [
+    {
+     "player": "us:Jett",
+     "name": "Jett",
+     "role": "duelist"
+    },
+    {
+     "player": "us:KAY/O",
+     "name": "KAY/O",
+     "role": "initiator"
+    },
+    {
+     "player": "us:Omen",
+     "name": "Omen",
+     "role": "controller"
+    },
+    {
+     "player": "us:Reyna",
+     "name": "Reyna",
+     "role": "duelist"
+    },
+    {
+     "player": "us:Sage",
+     "name": "Sage",
+     "role": "sentinel"
+    },
+    {
+     "player": "them:Gekko",
+     "name": "Gekko",
+     "role": "initiator"
+    },
+    {
+     "player": "them:Omen",
+     "name": "Omen",
+     "role": "controller"
+    },
+    {
+     "player": "them:Phoenix",
+     "name": "Phoenix",
+     "role": "duelist"
+    },
+    {
+     "player": "them:Sage",
+     "name": "Sage",
+     "role": "sentinel"
+    },
+    {
+     "player": "them:Viper",
+     "name": "Viper",
+     "role": "controller"
+    }
+   ],
+   "focus": {
+    "player": "us:Sage",
+    "facts": [
+     {
+      "key": "att_entry_first2",
+      "side": "attack",
+      "n": 1,
+      "of_n": 7
+     },
+     {
+      "key": "att_exec_util",
+      "side": "attack",
+      "n": 0,
+      "of_n": 7
+     },
+     {
+      "key": "att_postplant_util",
+      "side": "attack",
+      "n": 0,
+      "of_n": 4
+     },
+     {
+      "key": "att_util_live",
+      "side": "attack",
+      "n": 6,
+      "of_n": 7
+     },
+     {
+      "key": "def_rotate_to_hit",
+      "side": "defense",
+      "n": 2,
+      "of_n": 6
+     },
+     {
+      "key": "def_setup_on_hit",
+      "side": "defense",
+      "n": 0,
+      "of_n": 10
+     },
+     {
+      "key": "def_util_on_hit",
+      "side": "defense",
+      "n": 4,
+      "of_n": 10
+     }
+    ],
+    "economy": {
+     "rounds": 17,
+     "solo_buy": 1,
+     "solo_save": 0
+    }
+   },
+   "rounds": [
+    {
+     "r": 1,
+     "side": "defense",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "pistol",
+      "them": "pistol"
+     },
+     "desync": {
+      "us": null,
+      "them": null
+     },
+     "exec": {
+      "team": "them",
+      "site": "A",
+      "class": "rush",
+      "clock": "1:31",
+      "fake_site": null,
+      "kinds": [
+       "molly"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "them:Omen",
+        "clock": "1:31"
+       },
+       {
+        "who": "them:Phoenix",
+        "clock": "1:28"
+       },
+       {
+        "who": "them:Gekko",
+        "clock": "1:28"
+       },
+       {
+        "who": "them:Viper",
+        "clock": "1:28"
+       }
+      ],
+      "entry": {
+       "who": "them:Omen",
+       "role": "controller",
+       "clock": "1:31",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": true,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 2.7,
+       "mate_m": 20,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": null,
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 3,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 2,
+      "util": true,
+      "left_early": []
+     },
+     "retake": null,
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 0,
+      "them": 3,
+      "them_traded_3s": 2
+     },
+     "kills": [
+      {
+       "t": "1:20",
+       "killer": "us:Jett",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 10
+      },
+      {
+       "t": "1:20",
+       "killer": "them:Viper",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 6
+      },
+      {
+       "t": "1:19",
+       "killer": "them:Sage",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 25
+      },
+      {
+       "t": "1:16",
+       "killer": "us:Jett",
+       "victim": "them:Phoenix",
+       "traded_3s": true,
+       "place": "A Bath",
+       "mate_m": 5
+      },
+      {
+       "t": "1:15",
+       "killer": "them:Gekko",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 27
+      },
+      {
+       "t": "1:00",
+       "killer": "them:Viper",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 50
+      },
+      {
+       "t": "1:00",
+       "killer": "us:Omen",
+       "victim": "them:Sage",
+       "traded_3s": true,
+       "place": "A Bath",
+       "mate_m": 2
+      },
+      {
+       "t": "1:00",
+       "killer": "them:Gekko",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 2,
+     "side": "defense",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "eco",
+      "them": "partial"
+     },
+     "desync": {
+      "us": true,
+      "them": true
+     },
+     "exec": {
+      "team": "them",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:27",
+      "fake_site": null,
+      "kinds": [],
+      "util_players": 0,
+      "entrants": [
+       {
+        "who": "them:Phoenix",
+        "clock": "1:29"
+       },
+       {
+        "who": "them:Sage",
+        "clock": "1:19"
+       },
+       {
+        "who": "them:Gekko",
+        "clock": "1:18"
+       }
+      ],
+      "entry": {
+       "who": "them:Phoenix",
+       "role": "duelist",
+       "clock": "1:29",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": true,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 10.0,
+       "mate_m": 18,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "B",
+      "clock": "1:00",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 2,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 2,
+      "util": true,
+      "left_early": []
+     },
+     "retake": {
+      "team": "us",
+      "alive": 2,
+      "anchors": 2,
+      "anchor_players": [
+       "us:Jett",
+       "us:Omen"
+      ],
+      "arrivals": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+     },
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 1,
+      "them": 3,
+      "them_traded_3s": 3
+     },
+     "kills": [
+      {
+       "t": "1:31",
+       "killer": "them:Viper",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Link",
+       "mate_m": 47
+      },
+      {
+       "t": "1:20",
+       "killer": "them:Omen",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 11
+      },
+      {
+       "t": "1:12",
+       "killer": "us:KAY/O",
+       "victim": "them:Sage",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 12
+      },
+      {
+       "t": "1:10",
+       "killer": "them:Omen",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 49
+      },
+      {
+       "t": "+15.2",
+       "killer": "us:Jett",
+       "victim": "them:Omen",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 15
+      },
+      {
+       "t": "+17.5",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": true,
+       "place": "B Window",
+       "mate_m": 19
+      },
+      {
+       "t": "+19.9",
+       "killer": "us:Omen",
+       "victim": "them:Phoenix",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 30
+      },
+      {
+       "t": "+21.9",
+       "killer": "them:Gekko",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "B Garden",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 3,
+     "side": "defense",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "partial"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "A",
+      "class": "rush",
+      "clock": "1:23",
+      "fake_site": null,
+      "kinds": [
+       "smoke"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "them:Omen",
+        "clock": "1:17"
+       },
+       {
+        "who": "them:Phoenix",
+        "clock": "1:17"
+       },
+       {
+        "who": "them:Sage",
+        "clock": "1:17"
+       }
+      ],
+      "entry": {
+       "who": "them:Omen",
+       "role": "controller",
+       "clock": "1:17",
+       "support_s": 13.5,
+       "support_last_s": 13.5,
+       "support_kinds": [
+        "molly"
+       ],
+       "support_by": [
+        "them:Viper"
+       ],
+       "dry": false,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 0.4,
+       "mate_m": 5,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "A",
+      "clock": "0:37",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 2,
+       "B": 1,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 1,
+      "util": true,
+      "left_early": []
+     },
+     "retake": {
+      "team": "us",
+      "alive": 1,
+      "anchors": 1,
+      "anchor_players": [
+       "us:KAY/O"
+      ],
+      "arrivals": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+     },
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 0,
+      "them": 2,
+      "them_traded_3s": 2
+     },
+     "kills": [
+      {
+       "t": "1:29",
+       "killer": "us:Jett",
+       "victim": "them:Viper",
+       "traded_3s": true,
+       "place": "A Lobby",
+       "mate_m": 2
+      },
+      {
+       "t": "1:28",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 11
+      },
+      {
+       "t": "1:25",
+       "killer": "us:Reyna",
+       "victim": "them:Gekko",
+       "traded_3s": true,
+       "place": "A Lobby",
+       "mate_m": 14
+      },
+      {
+       "t": "1:23",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 29
+      },
+      {
+       "t": "1:21",
+       "killer": "them:Phoenix",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 66
+      },
+      {
+       "t": "1:04",
+       "killer": "them:Omen",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 12
+      },
+      {
+       "t": "+18.5",
+       "killer": "them:Phoenix",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 4,
+     "side": "defense",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": null,
+     "plant": null,
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 2,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": null,
+      "util": null,
+      "left_early": null
+     },
+     "retake": null,
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 0,
+      "them": 2,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:38",
+       "killer": "us:Jett",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "B Link",
+       "mate_m": 21
+      },
+      {
+       "t": "1:31",
+       "killer": "us:Jett",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "B Link",
+       "mate_m": 14
+      },
+      {
+       "t": "1:26",
+       "killer": "them:Gekko",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "B Link",
+       "mate_m": 14
+      },
+      {
+       "t": "1:23",
+       "killer": "them:Omen",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Short",
+       "mate_m": 11
+      },
+      {
+       "t": "1:22",
+       "killer": "them:Gekko",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "B Fountain",
+       "mate_m": 44
+      },
+      {
+       "t": "1:21",
+       "killer": "them:Omen",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "A Short",
+       "mate_m": 34
+      },
+      {
+       "t": "1:09",
+       "killer": "them:Phoenix",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "A Link",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 5,
+     "side": "defense",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "full",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:34",
+      "fake_site": null,
+      "kinds": [],
+      "util_players": 0,
+      "entrants": [
+       {
+        "who": "them:Phoenix",
+        "clock": "1:35"
+       },
+       {
+        "who": "them:Sage",
+        "clock": "1:34"
+       },
+       {
+        "who": "them:Viper",
+        "clock": "1:32"
+       },
+       {
+        "who": "them:Omen",
+        "clock": "1:28"
+       }
+      ],
+      "entry": {
+       "who": "them:Phoenix",
+       "role": "duelist",
+       "clock": "1:35",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": true,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 1.1,
+       "mate_m": 7,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "B",
+      "clock": "1:12",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 3,
+       "B": 1,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 1,
+      "util": false,
+      "left_early": []
+     },
+     "retake": {
+      "team": "us",
+      "alive": 3,
+      "anchors": 0,
+      "anchor_players": [],
+      "arrivals": [
+       {
+        "who": "us:Sage",
+        "t": "+13.8"
+       }
+      ],
+      "util_before": false,
+      "first_alone": true,
+      "defused": false
+     },
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 0,
+      "them": 2,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:37",
+       "killer": "them:Phoenix",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": 40
+      },
+      {
+       "t": "1:30",
+       "killer": "us:KAY/O",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": 9
+      },
+      {
+       "t": "1:24",
+       "killer": "them:Sage",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "B Hall",
+       "mate_m": 63
+      },
+      {
+       "t": "1:17",
+       "killer": "us:Reyna",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "A Link",
+       "mate_m": 47
+      },
+      {
+       "t": "+12.3",
+       "killer": "them:Sage",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "B Short",
+       "mate_m": 6
+      },
+      {
+       "t": "+23.7",
+       "killer": "them:Viper",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "B Long",
+       "mate_m": 27
+      },
+      {
+       "t": "+37.4",
+       "killer": "them:Viper",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 6,
+     "side": "defense",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "B",
+      "class": "default",
+      "clock": "0:45",
+      "fake_site": null,
+      "kinds": [],
+      "util_players": 0,
+      "entrants": [
+       {
+        "who": "them:Phoenix",
+        "clock": "0:46"
+       },
+       {
+        "who": "them:Sage",
+        "clock": "0:43"
+       }
+      ],
+      "entry": {
+       "who": "them:Phoenix",
+       "role": "duelist",
+       "clock": "0:46",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": true,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 2.6,
+       "mate_m": 16,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "B",
+      "clock": "0:32",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 1,
+       "B": 3,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 0,
+      "util": false,
+      "left_early": [
+       {
+        "who": "us:KAY/O",
+        "from": "B",
+        "to": "A",
+        "left": "1:29",
+        "arrived": "1:23",
+        "attackers_seen": 5,
+        "att_util_there": true
+       },
+       {
+        "who": "us:Sage",
+        "from": "B",
+        "to": "A",
+        "left": "1:22",
+        "arrived": "1:16",
+        "attackers_seen": 4,
+        "att_util_there": true
+       }
+      ]
+     },
+     "retake": {
+      "team": "us",
+      "alive": 2,
+      "anchors": 0,
+      "anchor_players": [],
+      "arrivals": [
+       {
+        "who": "us:Sage",
+        "t": "+16.5"
+       }
+      ],
+      "util_before": false,
+      "first_alone": true,
+      "defused": false
+     },
+     "deaths": {
+      "us": 6,
+      "us_traded_3s": 0,
+      "them": 4,
+      "them_traded_3s": 2
+     },
+     "kills": [
+      {
+       "t": "1:35",
+       "killer": "us:Reyna",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 6
+      },
+      {
+       "t": "1:25",
+       "killer": "us:Reyna",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 5
+      },
+      {
+       "t": "1:21",
+       "killer": "us:Omen",
+       "victim": "them:Gekko",
+       "traded_3s": true,
+       "place": "A Lobby",
+       "mate_m": 14
+      },
+      {
+       "t": "1:19",
+       "killer": "them:Viper",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 49
+      },
+      {
+       "t": "1:10",
+       "killer": "us:Jett",
+       "victim": "them:Viper",
+       "traded_3s": true,
+       "place": "A Short",
+       "mate_m": 6
+      },
+      {
+       "t": "1:08",
+       "killer": "them:Sage",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A Short",
+       "mate_m": 33
+      },
+      {
+       "t": "1:08",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 40
+      },
+      {
+       "t": "+5.0",
+       "killer": "them:Phoenix",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "Defender side Spawn",
+       "mate_m": 61
+      },
+      {
+       "t": "+29.0",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 2
+      },
+      {
+       "t": "+29.6",
+       "killer": "them:Phoenix",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 7,
+     "side": "defense",
+     "won": true,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "A",
+      "class": "rush",
+      "clock": "1:21",
+      "fake_site": null,
+      "kinds": [
+       "molly",
+       "smoke"
+      ],
+      "util_players": 2,
+      "entrants": [
+       {
+        "who": "them:Gekko",
+        "clock": "1:26"
+       },
+       {
+        "who": "them:Phoenix",
+        "clock": "1:16"
+       },
+       {
+        "who": "them:Viper",
+        "clock": "1:12"
+       }
+      ],
+      "entry": {
+       "who": "them:Gekko",
+       "role": "initiator",
+       "clock": "1:26",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": true,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 9.7,
+       "mate_m": 14,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": null,
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 2,
+       "B": 3,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 2,
+      "util": false,
+      "left_early": []
+     },
+     "retake": null,
+     "deaths": {
+      "us": 4,
+      "us_traded_3s": 0,
+      "them": 5,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:36",
+       "killer": "us:Reyna",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 2
+      },
+      {
+       "t": "1:10",
+       "killer": "them:Gekko",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 33
+      },
+      {
+       "t": "0:57",
+       "killer": "us:Jett",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "A Cubby",
+       "mate_m": 38
+      },
+      {
+       "t": "0:54",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Lamps",
+       "mate_m": 24
+      },
+      {
+       "t": "0:42",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 12
+      },
+      {
+       "t": "0:39",
+       "killer": "us:Omen",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 11
+      },
+      {
+       "t": "0:35",
+       "killer": "them:Gekko",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 38
+      },
+      {
+       "t": "0:29",
+       "killer": "us:Sage",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 30
+      },
+      {
+       "t": "0:24",
+       "killer": "us:Sage",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 8,
+     "side": "defense",
+     "won": true,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "split",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": null,
+     "plant": null,
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 1,
+       "B": 3,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": null,
+      "util": null,
+      "left_early": null
+     },
+     "retake": null,
+     "deaths": {
+      "us": 3,
+      "us_traded_3s": 1,
+      "them": 5,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:35",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 4
+      },
+      {
+       "t": "1:32",
+       "killer": "us:Jett",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 5
+      },
+      {
+       "t": "1:28",
+       "killer": "us:Jett",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 1
+      },
+      {
+       "t": "1:17",
+       "killer": "us:Jett",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 4
+      },
+      {
+       "t": "1:08",
+       "killer": "them:Gekko",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 33
+      },
+      {
+       "t": "0:59",
+       "killer": "us:Sage",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 25
+      },
+      {
+       "t": "0:37",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": true,
+       "place": "A Lobby",
+       "mate_m": 22
+      },
+      {
+       "t": "0:37",
+       "killer": "us:Sage",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "Attacker side Cave",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 9,
+     "side": "defense",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "full",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:31",
+      "fake_site": null,
+      "kinds": [
+       "smoke"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "them:Phoenix",
+        "clock": "1:32"
+       },
+       {
+        "who": "them:Sage",
+        "clock": "1:28"
+       },
+       {
+        "who": "them:Omen",
+        "clock": "1:27"
+       },
+       {
+        "who": "them:Gekko",
+        "clock": "1:24"
+       }
+      ],
+      "entry": {
+       "who": "them:Phoenix",
+       "role": "duelist",
+       "clock": "1:32",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": true,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 4.1,
+       "mate_m": 18,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "B",
+      "clock": "1:10",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 1,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 2,
+      "util": true,
+      "left_early": []
+     },
+     "retake": {
+      "team": "us",
+      "alive": 1,
+      "anchors": 0,
+      "anchor_players": [],
+      "arrivals": [
+       {
+        "who": "us:KAY/O",
+        "t": "+1.7"
+       }
+      ],
+      "util_before": false,
+      "first_alone": true,
+      "defused": false
+     },
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 0,
+      "them": 0,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:35",
+       "killer": "them:Phoenix",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "B Exit",
+       "mate_m": 28
+      },
+      {
+       "t": "1:27",
+       "killer": "them:Viper",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A Short",
+       "mate_m": 43
+      },
+      {
+       "t": "1:18",
+       "killer": "them:Sage",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 13
+      },
+      {
+       "t": "1:14",
+       "killer": "them:Omen",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 57
+      },
+      {
+       "t": "+4.7",
+       "killer": "them:Gekko",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "B Exit",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 10,
+     "side": "defense",
+     "won": false,
+     "result": "detonate",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "split",
+      "them": "full"
+     },
+     "desync": {
+      "us": true,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "B",
+      "class": "default",
+      "clock": "0:44",
+      "fake_site": "A",
+      "kinds": [
+       "molly"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "them:Sage",
+        "clock": "0:44"
+       },
+       {
+        "who": "them:Omen",
+        "clock": "0:35"
+       },
+       {
+        "who": "them:Phoenix",
+        "clock": null
+       }
+      ],
+      "entry": {
+       "who": "them:Sage",
+       "role": "sentinel",
+       "clock": "0:44",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": true,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 9.1,
+       "mate_m": 14,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "B",
+      "clock": "0:32",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 1,
+       "B": 4,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 0,
+      "util": false,
+      "left_early": [
+       {
+        "who": "us:KAY/O",
+        "from": "B",
+        "to": "A",
+        "left": "1:18",
+        "arrived": "1:12",
+        "attackers_seen": 4,
+        "att_util_there": false
+       },
+       {
+        "who": "us:Sage",
+        "from": "B",
+        "to": "A",
+        "left": "1:10",
+        "arrived": "1:04",
+        "attackers_seen": 4,
+        "att_util_there": false
+       }
+      ]
+     },
+     "retake": {
+      "team": "us",
+      "alive": 3,
+      "anchors": 0,
+      "anchor_players": [],
+      "arrivals": [
+       {
+        "who": "us:Jett",
+        "t": "+12.1"
+       },
+       {
+        "who": "us:Sage",
+        "t": "+12.1"
+       }
+      ],
+      "util_before": false,
+      "first_alone": false,
+      "defused": false
+     },
+     "deaths": {
+      "us": 4,
+      "us_traded_3s": 1,
+      "them": 5,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:19",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Exit",
+       "mate_m": 42
+      },
+      {
+       "t": "1:07",
+       "killer": "them:Phoenix",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "Attacker side Cave",
+       "mate_m": 75
+      },
+      {
+       "t": "0:49",
+       "killer": "us:Sage",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "A Cubby",
+       "mate_m": 15
+      },
+      {
+       "t": "+8.2",
+       "killer": "them:Phoenix",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "Defender side Spawn",
+       "mate_m": 45
+      },
+      {
+       "t": "+21.0",
+       "killer": "us:Sage",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": 9
+      },
+      {
+       "t": "+24.7",
+       "killer": "us:Sage",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 7
+      },
+      {
+       "t": "+26.4",
+       "killer": "them:Sage",
+       "victim": "us:Jett",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 4
+      },
+      {
+       "t": "+26.7",
+       "killer": "us:Sage",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 31
+      },
+      {
+       "t": "+38.8",
+       "killer": "us:Sage",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 11,
+     "side": "defense",
+     "won": false,
+     "result": "detonate",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "A",
+      "class": "rush",
+      "clock": "1:34",
+      "fake_site": null,
+      "kinds": [
+       "smoke"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "them:Omen",
+        "clock": "1:28"
+       },
+       {
+        "who": "them:Gekko",
+        "clock": "1:27"
+       },
+       {
+        "who": "them:Sage",
+        "clock": "1:22"
+       },
+       {
+        "who": "them:Phoenix",
+        "clock": "1:22"
+       },
+       {
+        "who": "them:Viper",
+        "clock": "1:20"
+       }
+      ],
+      "entry": {
+       "who": "them:Omen",
+       "role": "controller",
+       "clock": "1:28",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": false,
+       "self_only": true,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 0.7,
+       "mate_m": 7,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "A",
+      "clock": "0:52",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 1,
+       "B": 0,
+       "C": null
+      },
+      "empty15": [
+       "B"
+      ],
+      "on_site": 1,
+      "util": true,
+      "left_early": []
+     },
+     "retake": {
+      "team": "us",
+      "alive": 1,
+      "anchors": 0,
+      "anchor_players": [],
+      "arrivals": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+     },
+     "deaths": {
+      "us": 4,
+      "us_traded_3s": 1,
+      "them": 2,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:37",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 36
+      },
+      {
+       "t": "1:28",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Short",
+       "mate_m": 49
+      },
+      {
+       "t": "1:13",
+       "killer": "them:Omen",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 20
+      },
+      {
+       "t": "1:13",
+       "killer": "them:Phoenix",
+       "victim": "us:KAY/O",
+       "traded_3s": true,
+       "place": "A Lamps",
+       "mate_m": 5
+      },
+      {
+       "t": "1:11",
+       "killer": "us:Sage",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "A Lamps",
+       "mate_m": 25
+      },
+      {
+       "t": "+43.1",
+       "killer": "us:Sage",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": 81
+      }
+     ]
+    },
+    {
+     "r": 12,
+     "side": "defense",
+     "won": false,
+     "result": "detonate",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "full"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "them",
+      "site": "A",
+      "class": "default",
+      "clock": "1:05",
+      "fake_site": null,
+      "kinds": [
+       "flash",
+       "smoke",
+       "stun"
+      ],
+      "util_players": 2,
+      "entrants": [
+       {
+        "who": "them:Phoenix",
+        "clock": "1:00"
+       },
+       {
+        "who": "them:Sage",
+        "clock": "0:56"
+       },
+       {
+        "who": "them:Omen",
+        "clock": "0:55"
+       }
+      ],
+      "entry": {
+       "who": "them:Phoenix",
+       "role": "duelist",
+       "clock": "1:00",
+       "support_s": 10.6,
+       "support_last_s": 4.9,
+       "support_kinds": [
+        "flash",
+        "smoke",
+        "stun"
+       ],
+       "support_by": [
+        "them:Gekko",
+        "them:Omen"
+       ],
+       "dry": false,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 3.9,
+       "mate_m": 14,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "them",
+      "site": "A",
+      "clock": "0:39",
+      "post_util": true
+     },
+     "def": {
+      "team": "us",
+      "at15": {
+       "A": 3,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 3,
+      "util": true,
+      "left_early": []
+     },
+     "retake": {
+      "team": "us",
+      "alive": 3,
+      "anchors": 3,
+      "anchor_players": [
+       "us:Jett",
+       "us:KAY/O",
+       "us:Omen"
+      ],
+      "arrivals": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+     },
+     "deaths": {
+      "us": 4,
+      "us_traded_3s": 0,
+      "them": 5,
+      "them_traded_3s": 1
+     },
+     "kills": [
+      {
+       "t": "1:16",
+       "killer": "us:Reyna",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "A Lobby",
+       "mate_m": 3
+      },
+      {
+       "t": "1:11",
+       "killer": "them:Sage",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 42
+      },
+      {
+       "t": "0:54",
+       "killer": "us:Omen",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "A Cubby",
+       "mate_m": 8
+      },
+      {
+       "t": "0:46",
+       "killer": "them:Omen",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 16
+      },
+      {
+       "t": "+2.8",
+       "killer": "us:KAY/O",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "A Lamps",
+       "mate_m": 6
+      },
+      {
+       "t": "+2.8",
+       "killer": "us:Omen",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "A Teleporter",
+       "mate_m": 6
+      },
+      {
+       "t": "+7.9",
+       "killer": "us:Omen",
+       "victim": "them:Omen",
+       "traded_3s": true,
+       "place": "A Teleporter",
+       "mate_m": 10
+      },
+      {
+       "t": "+9.9",
+       "killer": "them:Phoenix",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 20
+      },
+      {
+       "t": "+12.2",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A Tower",
+       "mate_m": 26
+      }
+     ]
+    },
+    {
+     "r": 13,
+     "side": "attack",
+     "won": true,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "pistol",
+      "them": "pistol"
+     },
+     "desync": {
+      "us": null,
+      "them": null
+     },
+     "exec": {
+      "team": "us",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:26",
+      "fake_site": null,
+      "kinds": [
+       "smoke"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "us:Omen",
+        "clock": "1:27"
+       },
+       {
+        "who": "us:Jett",
+        "clock": "1:27"
+       },
+       {
+        "who": "us:KAY/O",
+        "clock": "1:24"
+       },
+       {
+        "who": "us:Sage",
+        "clock": "1:24"
+       }
+      ],
+      "entry": {
+       "who": "us:Omen",
+       "role": "controller",
+       "clock": "1:27",
+       "support_s": 8.2,
+       "support_last_s": 8.2,
+       "support_kinds": [
+        "recon"
+       ],
+       "support_by": [
+        "us:KAY/O"
+       ],
+       "dry": false,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 0.5,
+       "mate_m": 1,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": true
+      }
+     },
+     "plant": {
+      "team": "us",
+      "site": "B",
+      "clock": "1:03",
+      "post_util": false
+     },
+     "def": {
+      "team": "them",
+      "at15": {
+       "A": 1,
+       "B": 1,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 2,
+      "util": false,
+      "left_early": []
+     },
+     "retake": {
+      "team": "them",
+      "alive": 2,
+      "anchors": 2,
+      "anchor_players": [
+       "them:Omen",
+       "them:Viper"
+      ],
+      "arrivals": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+     },
+     "deaths": {
+      "us": 2,
+      "us_traded_3s": 0,
+      "them": 5,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:36",
+       "killer": "them:Sage",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "B Short",
+       "mate_m": 24
+      },
+      {
+       "t": "1:28",
+       "killer": "us:Omen",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "B Garden",
+       "mate_m": 20
+      },
+      {
+       "t": "1:26",
+       "killer": "us:Omen",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 27
+      },
+      {
+       "t": "1:20",
+       "killer": "them:Sage",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "B Elbow",
+       "mate_m": 9
+      },
+      {
+       "t": "1:11",
+       "killer": "us:Sage",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 27
+      },
+      {
+       "t": "+1.5",
+       "killer": "us:Sage",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "B Hall",
+       "mate_m": 37
+      },
+      {
+       "t": "+7.6",
+       "killer": "us:Sage",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 14,
+     "side": "attack",
+     "won": true,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "eco"
+     },
+     "desync": {
+      "us": false,
+      "them": true
+     },
+     "exec": {
+      "team": "us",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:28",
+      "fake_site": null,
+      "kinds": [],
+      "util_players": 0,
+      "entrants": [
+       {
+        "who": "us:Omen",
+        "clock": "1:29"
+       },
+       {
+        "who": "us:KAY/O",
+        "clock": "1:25"
+       },
+       {
+        "who": "us:Sage",
+        "clock": "1:23"
+       },
+       {
+        "who": "us:Reyna",
+        "clock": "1:22"
+       },
+       {
+        "who": "us:Jett",
+        "clock": "1:21"
+       }
+      ],
+      "entry": {
+       "who": "us:Omen",
+       "role": "controller",
+       "clock": "1:29",
+       "support_s": 10.3,
+       "support_last_s": 10.3,
+       "support_kinds": [
+        "flash"
+       ],
+       "support_by": [
+        "us:KAY/O"
+       ],
+       "dry": false,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 4.8,
+       "mate_m": 33,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "us",
+      "site": "B",
+      "clock": "0:53",
+      "post_util": false
+     },
+     "def": {
+      "team": "them",
+      "at15": {
+       "A": 3,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 2,
+      "util": true,
+      "left_early": []
+     },
+     "retake": {
+      "team": "them",
+      "alive": 3,
+      "anchors": 3,
+      "anchor_players": [
+       "them:Phoenix",
+       "them:Sage",
+       "them:Viper"
+      ],
+      "arrivals": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+     },
+     "deaths": {
+      "us": 1,
+      "us_traded_3s": 1,
+      "them": 5,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:11",
+       "killer": "us:Reyna",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "B Elbow",
+       "mate_m": 40
+      },
+      {
+       "t": "0:55",
+       "killer": "us:Jett",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "B Elbow",
+       "mate_m": 14
+      },
+      {
+       "t": "+0.3",
+       "killer": "them:Sage",
+       "victim": "us:Omen",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 16
+      },
+      {
+       "t": "+1.6",
+       "killer": "us:Reyna",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "B Elbow",
+       "mate_m": 11
+      },
+      {
+       "t": "+3.2",
+       "killer": "us:Sage",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 29
+      },
+      {
+       "t": "+6.4",
+       "killer": "us:Jett",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "B Hall",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 15,
+     "side": "attack",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "full",
+      "them": "partial"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "us",
+      "site": "A",
+      "class": "rush",
+      "clock": "1:38",
+      "fake_site": null,
+      "kinds": [
+       "flash",
+       "smoke"
+      ],
+      "util_players": 2,
+      "entrants": [
+       {
+        "who": "us:Omen",
+        "clock": "1:36"
+       },
+       {
+        "who": "us:Reyna",
+        "clock": "1:30"
+       },
+       {
+        "who": "us:Jett",
+        "clock": "1:28"
+       },
+       {
+        "who": "us:Sage",
+        "clock": "1:27"
+       }
+      ],
+      "entry": {
+       "who": "us:Omen",
+       "role": "controller",
+       "clock": "1:36",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": false,
+       "self_only": true,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 5.9,
+       "mate_m": 29,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": null,
+     "def": {
+      "team": "them",
+      "at15": {
+       "A": 3,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 3,
+      "util": true,
+      "left_early": []
+     },
+     "retake": null,
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 0,
+      "them": 3,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:13",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 18
+      },
+      {
+       "t": "1:10",
+       "killer": "us:Omen",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 37
+      },
+      {
+       "t": "1:08",
+       "killer": "them:Viper",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "A Lamps",
+       "mate_m": 4
+      },
+      {
+       "t": "1:06",
+       "killer": "them:Viper",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "A Teleporter",
+       "mate_m": 12
+      },
+      {
+       "t": "1:05",
+       "killer": "us:Omen",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "A Tower",
+       "mate_m": 18
+      },
+      {
+       "t": "0:59",
+       "killer": "them:Phoenix",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 17
+      },
+      {
+       "t": "0:57",
+       "killer": "us:Jett",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "A Cubby",
+       "mate_m": 29
+      },
+      {
+       "t": "0:43",
+       "killer": "them:Sage",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 16,
+     "side": "attack",
+     "won": true,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "split",
+      "them": "partial"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "us",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:31",
+      "fake_site": null,
+      "kinds": [
+       "smoke"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "us:Omen",
+        "clock": "1:27"
+       },
+       {
+        "who": "us:Reyna",
+        "clock": "1:26"
+       },
+       {
+        "who": "us:Jett",
+        "clock": "1:25"
+       },
+       {
+        "who": "us:KAY/O",
+        "clock": "1:25"
+       },
+       {
+        "who": "us:Sage",
+        "clock": "1:24"
+       }
+      ],
+      "entry": {
+       "who": "us:Omen",
+       "role": "controller",
+       "clock": "1:27",
+       "support_s": null,
+       "support_last_s": null,
+       "support_kinds": [],
+       "support_by": [],
+       "dry": false,
+       "self_only": true,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 0.8,
+       "mate_m": 4,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "us",
+      "site": "B",
+      "clock": "1:05",
+      "post_util": true
+     },
+     "def": {
+      "team": "them",
+      "at15": {
+       "A": 3,
+       "B": 1,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 1,
+      "util": false,
+      "left_early": []
+     },
+     "retake": {
+      "team": "them",
+      "alive": 5,
+      "anchors": 3,
+      "anchor_players": [
+       "them:Gekko",
+       "them:Omen",
+       "them:Viper"
+      ],
+      "arrivals": [
+       {
+        "who": "them:Sage",
+        "t": "+14.6"
+       }
+      ],
+      "util_before": false,
+      "first_alone": true,
+      "defused": false
+     },
+     "deaths": {
+      "us": 3,
+      "us_traded_3s": 1,
+      "them": 5,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:11",
+       "killer": "them:Gekko",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "B Elbow",
+       "mate_m": 15
+      },
+      {
+       "t": "+0.7",
+       "killer": "us:Omen",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "B Hall",
+       "mate_m": 16
+      },
+      {
+       "t": "+6.1",
+       "killer": "them:Gekko",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 14
+      },
+      {
+       "t": "+8.9",
+       "killer": "us:Reyna",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "Defender side Spawn",
+       "mate_m": 53
+      },
+      {
+       "t": "+12.5",
+       "killer": "us:Omen",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 22
+      },
+      {
+       "t": "+13.1",
+       "killer": "us:Omen",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "B Elbow",
+       "mate_m": 49
+      },
+      {
+       "t": "+28.5",
+       "killer": "them:Sage",
+       "victim": "us:KAY/O",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 15
+      },
+      {
+       "t": "+29.0",
+       "killer": "us:Reyna",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 17,
+     "side": "attack",
+     "won": true,
+     "result": "detonate",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "partial"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "us",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:29",
+      "fake_site": null,
+      "kinds": [
+       "flash",
+       "smoke"
+      ],
+      "util_players": 2,
+      "entrants": [
+       {
+        "who": "us:Omen",
+        "clock": "1:24"
+       },
+       {
+        "who": "us:KAY/O",
+        "clock": "1:23"
+       },
+       {
+        "who": "us:Reyna",
+        "clock": "1:21"
+       },
+       {
+        "who": "us:Sage",
+        "clock": "1:19"
+       },
+       {
+        "who": "us:Jett",
+        "clock": "1:17"
+       }
+      ],
+      "entry": {
+       "who": "us:Omen",
+       "role": "controller",
+       "clock": "1:24",
+       "support_s": 6.8,
+       "support_last_s": 6.8,
+       "support_kinds": [
+        "flash"
+       ],
+       "support_by": [
+        "us:KAY/O"
+       ],
+       "dry": false,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 1.4,
+       "mate_m": 5,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": {
+      "team": "us",
+      "site": "B",
+      "clock": "0:58",
+      "post_util": true
+     },
+     "def": {
+      "team": "them",
+      "at15": {
+       "A": 3,
+       "B": 2,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 2,
+      "util": true,
+      "left_early": []
+     },
+     "retake": {
+      "team": "them",
+      "alive": 4,
+      "anchors": 4,
+      "anchor_players": [
+       "them:Gekko",
+       "them:Omen",
+       "them:Phoenix",
+       "them:Sage"
+      ],
+      "arrivals": [],
+      "util_before": null,
+      "first_alone": null,
+      "defused": false
+     },
+     "deaths": {
+      "us": 3,
+      "us_traded_3s": 1,
+      "them": 4,
+      "them_traded_3s": 0
+     },
+     "kills": [
+      {
+       "t": "1:05",
+       "killer": "us:Omen",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 16
+      },
+      {
+       "t": "+0.7",
+       "killer": "us:Reyna",
+       "victim": "them:Gekko",
+       "traded_3s": false,
+       "place": "B Hall",
+       "mate_m": 55
+      },
+      {
+       "t": "+1.8",
+       "killer": "them:Sage",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 10
+      },
+      {
+       "t": "+9.3",
+       "killer": "us:Omen",
+       "victim": "them:Omen",
+       "traded_3s": false,
+       "place": "B Long",
+       "mate_m": 8
+      },
+      {
+       "t": "+32.4",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 11
+      },
+      {
+       "t": "+32.8",
+       "killer": "them:Sage",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "B Elbow",
+       "mate_m": 14
+      },
+      {
+       "t": "+33.9",
+       "killer": "us:Omen",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 9
+      }
+     ]
+    },
+    {
+     "r": 18,
+     "side": "attack",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "full",
+      "them": "partial"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "us",
+      "site": "A",
+      "class": "rush",
+      "clock": "1:38",
+      "fake_site": null,
+      "kinds": [
+       "flash",
+       "smoke"
+      ],
+      "util_players": 2,
+      "entrants": [
+       {
+        "who": "us:Sage",
+        "clock": "1:33"
+       },
+       {
+        "who": "us:KAY/O",
+        "clock": "1:32"
+       },
+       {
+        "who": "us:Jett",
+        "clock": "1:31"
+       },
+       {
+        "who": "us:Omen",
+        "clock": "1:30"
+       },
+       {
+        "who": "us:Reyna",
+        "clock": "1:23"
+       }
+      ],
+      "entry": {
+       "who": "us:Sage",
+       "role": "sentinel",
+       "clock": "1:33",
+       "support_s": 5.1,
+       "support_last_s": 3.7,
+       "support_kinds": [
+        "flash",
+        "smoke"
+       ],
+       "support_by": [
+        "us:Omen",
+        "us:Reyna"
+       ],
+       "dry": false,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 0.4,
+       "mate_m": 2,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": null,
+     "def": {
+      "team": "them",
+      "at15": {
+       "A": 4,
+       "B": 0,
+       "C": null
+      },
+      "empty15": [
+       "B"
+      ],
+      "on_site": 4,
+      "util": true,
+      "left_early": []
+     },
+     "retake": null,
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 0,
+      "them": 3,
+      "them_traded_3s": 1
+     },
+     "kills": [
+      {
+       "t": "1:35",
+       "killer": "us:Reyna",
+       "victim": "them:Sage",
+       "traded_3s": false,
+       "place": "A Lamps",
+       "mate_m": 3
+      },
+      {
+       "t": "1:13",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "A Short",
+       "mate_m": 32
+      },
+      {
+       "t": "1:08",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 6
+      },
+      {
+       "t": "1:07",
+       "killer": "them:Phoenix",
+       "victim": "us:Sage",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": 5
+      },
+      {
+       "t": "0:59",
+       "killer": "us:Omen",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "A site",
+       "mate_m": 11
+      },
+      {
+       "t": "0:57",
+       "killer": "us:Omen",
+       "victim": "them:Gekko",
+       "traded_3s": true,
+       "place": "A site",
+       "mate_m": 19
+      },
+      {
+       "t": "0:55",
+       "killer": "them:Phoenix",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "A Lamps",
+       "mate_m": 42
+      },
+      {
+       "t": "0:47",
+       "killer": "them:Phoenix",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "A Bath",
+       "mate_m": null
+      }
+     ]
+    },
+    {
+     "r": 19,
+     "side": "attack",
+     "won": false,
+     "result": "elimination",
+     "afk": {
+      "us": false,
+      "them": false
+     },
+     "buy": {
+      "us": "partial",
+      "them": "partial"
+     },
+     "desync": {
+      "us": false,
+      "them": false
+     },
+     "exec": {
+      "team": "us",
+      "site": "B",
+      "class": "rush",
+      "clock": "1:38",
+      "fake_site": null,
+      "kinds": [
+       "smoke"
+      ],
+      "util_players": 1,
+      "entrants": [
+       {
+        "who": "us:Jett",
+        "clock": "1:35"
+       },
+       {
+        "who": "us:Omen",
+        "clock": "1:34"
+       },
+       {
+        "who": "us:Sage",
+        "clock": "1:34"
+       },
+       {
+        "who": "us:KAY/O",
+        "clock": "1:34"
+       },
+       {
+        "who": "us:Reyna",
+        "clock": "1:33"
+       }
+      ],
+      "entry": {
+       "who": "us:Jett",
+       "role": "duelist",
+       "clock": "1:35",
+       "support_s": 2.9,
+       "support_last_s": 2.9,
+       "support_kinds": [
+        "smoke"
+       ],
+       "support_by": [
+        "us:Omen"
+       ],
+       "dry": false,
+       "self_only": false,
+       "flash_for": false,
+       "self_flash": false,
+       "second_s": 1.0,
+       "mate_m": 5,
+       "died_s": null,
+       "traded_3s": null,
+       "traded_5s": null,
+       "kill": false
+      }
+     },
+     "plant": null,
+     "def": {
+      "team": "them",
+      "at15": {
+       "A": 2,
+       "B": 3,
+       "C": null
+      },
+      "empty15": [],
+      "on_site": 3,
+      "util": true,
+      "left_early": []
+     },
+     "retake": null,
+     "deaths": {
+      "us": 5,
+      "us_traded_3s": 1,
+      "them": 4,
+      "them_traded_3s": 2
+     },
+     "kills": [
+      {
+       "t": "1:27",
+       "killer": "them:Phoenix",
+       "victim": "us:Jett",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 8
+      },
+      {
+       "t": "1:20",
+       "killer": "them:Phoenix",
+       "victim": "us:Reyna",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": 3
+      },
+      {
+       "t": "1:15",
+       "killer": "them:Viper",
+       "victim": "us:KAY/O",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": 5
+      },
+      {
+       "t": "1:04",
+       "killer": "them:Phoenix",
+       "victim": "us:Sage",
+       "traded_3s": true,
+       "place": "B site",
+       "mate_m": 5
+      },
+      {
+       "t": "1:04",
+       "killer": "us:Omen",
+       "victim": "them:Phoenix",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 11
+      },
+      {
+       "t": "1:03",
+       "killer": "us:Omen",
+       "victim": "them:Viper",
+       "traded_3s": false,
+       "place": "B site",
+       "mate_m": 29
+      },
+      {
+       "t": "0:59",
+       "killer": "us:Omen",
+       "victim": "them:Sage",
+       "traded_3s": true,
+       "place": "B Window",
+       "mate_m": 1
+      },
+      {
+       "t": "0:59",
+       "killer": "us:Omen",
+       "victim": "them:Omen",
+       "traded_3s": true,
+       "place": "B Window",
+       "mate_m": 2
+      },
+      {
+       "t": "0:58",
+       "killer": "them:Gekko",
+       "victim": "us:Omen",
+       "traded_3s": false,
+       "place": "B Window",
+       "mate_m": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "catalog": [
+  {
+   "id": "exec_smoke_and_flash",
+   "topic": "execute",
+   "short": "Smoke and flash the hit",
+   "text": "A site hit usually needs at least one smoke and one flash or stun to cover the angles the first player in cannot clear alone. Walking in on aim alone hands the defenders a duel they have already set up.",
+   "solo_queue_note": null,
+   "scope": "both",
+   "sides": [
+    "attack"
+   ],
+   "roles": [
+    "controller",
+    "initiator",
+    "duelist"
+   ],
+   "confidence": "medium",
+   "source_kinds": [
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "exec.kinds",
+     "polarity": "not_done",
+     "when": {
+      "any": [
+       {
+        "op": "lacks",
+        "value": "smoke"
+       },
+       {
+        "op": "lacks_all",
+        "value": [
+         "flash",
+         "stun"
+        ]
+       }
+      ]
+     },
+     "only_if": []
+    },
+    {
+     "key": "exec.kinds",
+     "polarity": "done",
+     "when": {
+      "all": [
+       {
+        "op": "contains",
+        "value": "smoke"
+       },
+       {
+        "op": "contains_any",
+        "value": [
+         "flash",
+         "stun"
+        ]
+       }
+      ]
+     },
+     "only_if": []
+    },
+    {
+     "key": "exec.util_players",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "smoke_and_flash_per_hit",
+     "value": 1,
+     "unit": "smoke_and_flash_each",
+     "kind": "coaching_rule_of_thumb",
+     "fact": "exec.kinds"
+    }
+   ],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "entry_not_dry",
+   "topic": "entry",
+   "short": "No dry entries",
+   "text": "The first player in waits until the smoke is up and the flash has popped. Going before the utility works is no better than peeking with nothing at all.",
+   "solo_queue_note": "In solo queue, say the trigger before the hit, such as “I go when the smoke lands”, so teammates know when to follow.",
+   "scope": "both",
+   "sides": [
+    "attack"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "medium",
+   "source_kinds": [
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "entry.dry",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": true
+     },
+     "only_if": []
+    },
+    {
+     "key": "entry.dry",
+     "polarity": "done",
+     "when": {
+      "op": "eq",
+      "value": false
+     },
+     "only_if": []
+    },
+    {
+     "key": "entry.self_only",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "entry.support_s",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "exec_chain_tight",
+   "topic": "execute",
+   "short": "One tight chain",
+   "text": "Utility, entry and trade should land as one chain within two or three seconds. Utility thrown long before anyone moves gives the defenders time to recover.",
+   "solo_queue_note": null,
+   "scope": "both",
+   "sides": [
+    "attack"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "low",
+   "source_kinds": [
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "entry.support_last_s",
+     "polarity": "not_done",
+     "when": {
+      "op": "gt",
+      "value": 3
+     },
+     "only_if": []
+    },
+    {
+     "key": "entry.support_last_s",
+     "polarity": "done",
+     "when": {
+      "op": "le",
+      "value": 3
+     },
+     "only_if": []
+    },
+    {
+     "key": "entry.support_s",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "entry.second_s",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "chain_window_s",
+     "value": 3,
+     "unit": "s",
+     "kind": "coaching_rule_of_thumb",
+     "fact": "entry.support_last_s"
+    }
+   ],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "entry_flash_timing",
+   "topic": "entry",
+   "short": "Swing on the flash",
+   "text": "A teammate's flash should pop as the entry reaches the corner or doorway, and the entry swings the moment it pops. A beat late and the flash is wasted.",
+   "solo_queue_note": "Without voice, the entry can hold at the edge until the flash comes, or ping before going in.",
+   "scope": "both",
+   "sides": [
+    "attack"
+   ],
+   "roles": [
+    "duelist",
+    "initiator"
+   ],
+   "confidence": "medium",
+   "source_kinds": [
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "entry.flash_for",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": false
+     },
+     "only_if": []
+    },
+    {
+     "key": "entry.flash_for",
+     "polarity": "done",
+     "when": {
+      "op": "eq",
+      "value": true
+     },
+     "only_if": []
+    },
+    {
+     "key": "entry.self_flash",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "entry.role",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "entry_trade_spacing",
+   "topic": "trade",
+   "short": "Close enough to trade",
+   "text": "The second and third players stay close enough to re-peek the angle that killed the entry straight away. If the entry dies and nobody trades, the hit has failed; a trade here means the killer dies within 3 seconds.",
+   "solo_queue_note": null,
+   "scope": "both",
+   "sides": [
+    "attack"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "medium",
+   "source_kinds": [
+    "definition",
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "entry.traded_3s",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": false
+     },
+     "only_if": [
+      {
+       "key": "entry.died_s",
+       "op": "present"
+      }
+     ]
+    },
+    {
+     "key": "entry.traded_3s",
+     "polarity": "done",
+     "when": {
+      "op": "eq",
+      "value": true
+     },
+     "only_if": [
+      {
+       "key": "entry.died_s",
+       "op": "present"
+      }
+     ]
+    },
+    {
+     "key": "round.deaths_traded",
+     "polarity": "not_done",
+     "when": {
+      "field": "us_traded_3s",
+      "op": "lt_field",
+      "value": "us"
+     },
+     "only_if": []
+    },
+    {
+     "key": "entry.traded_5s",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "entry.second_s",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "entry.mate_m",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "death_context.nearest_teammate_m",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "trade_window_s",
+     "value": 3,
+     "unit": "s",
+     "kind": "definition",
+     "fact": "entry.traded_3s"
+    },
+    {
+     "id": "trade_window_kast_s",
+     "value": 5,
+     "unit": "s",
+     "kind": "definition",
+     "fact": "entry.traded_5s"
+    }
+   ],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "postplant_keep_util",
+   "topic": "post_plant",
+   "short": "Keep utility after the plant",
+   "text": "Hold at least one piece of utility after the plant to stop the defuse. Used then, it is worth far more than the same piece thrown earlier.",
+   "solo_queue_note": null,
+   "scope": "both",
+   "sides": [
+    "attack"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "medium",
+   "source_kinds": [
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "plant.post_util",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": false
+     },
+     "only_if": []
+    },
+    {
+     "key": "plant.post_util",
+     "polarity": "done",
+     "when": {
+      "op": "eq",
+      "value": true
+     },
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "utility_kept_after_plant",
+     "value": 1,
+     "unit": "utility_piece",
+     "kind": "coaching_rule_of_thumb",
+     "fact": "plant.post_util"
+    }
+   ],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "def_setup_cover",
+   "topic": "defense_setup",
+   "short": "Every site covered",
+   "text": "A default defense keeps a player or utility on every site; on two-site maps that is often two, one in mid, two. Leaving a site completely empty should be a read you are sure of, not a habit.",
+   "solo_queue_note": "In solo queue, check the minimap at the start of the round and fill whichever site has nobody.",
+   "scope": "both",
+   "sides": [
+    "defense"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "low",
+   "source_kinds": [
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "def.empty15",
+     "polarity": "not_done",
+     "when": {
+      "op": "contains_value_of",
+      "value": "exec.site"
+     },
+     "only_if": []
+    },
+    {
+     "key": "def.empty15",
+     "polarity": "done",
+     "when": {
+      "op": "empty"
+     },
+     "only_if": []
+    },
+    {
+     "key": "def.at15",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "def.on_site",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "def.util",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "def_rotate_on_signals",
+   "topic": "rotation",
+   "short": "Rotate on clear signs",
+   "text": "Leaving your site because one or two attackers showed elsewhere hands them a numbers advantage. Rotate once the hit is clear: several attackers seen, utility going down, the spike heard dropping.",
+   "solo_queue_note": "Solo, you rarely know what teammates saw; check the minimap or ask before you leave.",
+   "scope": "both",
+   "sides": [
+    "defense"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "low",
+   "source_kinds": [
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "def.left_early",
+     "polarity": "not_done",
+     "when": {
+      "all": [
+       {
+        "field": "attackers_seen",
+        "op": "le",
+        "value": 1
+       },
+       {
+        "field": "att_util_there",
+        "op": "eq",
+        "value": false
+       }
+      ]
+     },
+     "only_if": []
+    },
+    {
+     "key": "def.left_early",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "commitment_signs",
+     "value": 2,
+     "unit": "signals",
+     "kind": "coaching_rule_of_thumb",
+     "fact": "def.left_early"
+    },
+    {
+     "id": "attackers_with_utility",
+     "value": 3,
+     "unit": "attackers",
+     "kind": "coaching_rule_of_thumb",
+     "fact": "def.left_early"
+    }
+   ],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "retake_together",
+   "topic": "retake",
+   "short": "Retake together",
+   "text": "On a retake, gather, use utility first and then go in together; trickling in one by one is how retakes are lost. The spike runs 45 seconds and a full defuse takes 7, so there is time to wait for the others.",
+   "solo_queue_note": "Without voice, watch the minimap until teammates arrive and go in behind the first piece of utility.",
+   "scope": "both",
+   "sides": [
+    "defense"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "medium",
+   "source_kinds": [
+    "coaching_guide",
+    "game_rule"
+   ],
+   "facts": [
+    {
+     "key": "retake.util_before",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": false
+     },
+     "only_if": [
+      {
+       "key": "retake.arrivals",
+       "op": "present"
+      }
+     ]
+    },
+    {
+     "key": "retake.util_before",
+     "polarity": "done",
+     "when": {
+      "op": "eq",
+      "value": true
+     },
+     "only_if": [
+      {
+       "key": "retake.arrivals",
+       "op": "present"
+      }
+     ]
+    },
+    {
+     "key": "retake.first_alone",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": true
+     },
+     "only_if": [
+      {
+       "key": "retake.arrivals",
+       "op": "present"
+      }
+     ]
+    },
+    {
+     "key": "retake.first_alone",
+     "polarity": "done",
+     "when": {
+      "op": "eq",
+      "value": false
+     },
+     "only_if": [
+      {
+       "key": "retake.arrivals",
+       "op": "present"
+      }
+     ]
+    },
+    {
+     "key": "retake.arrivals",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "retake.anchors",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    },
+    {
+     "key": "retake.defused",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "spike_timer_s",
+     "value": 45,
+     "unit": "s",
+     "kind": "game_rule",
+     "fact": null
+    },
+    {
+     "id": "defuse_full_s",
+     "value": 7,
+     "unit": "s",
+     "kind": "game_rule",
+     "fact": null
+    }
+   ],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "econ_buy_together",
+   "topic": "economy",
+   "short": "Buy together",
+   "text": "The team buys, saves or forces together. When some buy and others save, this round is weak and the next round's money is broken as well.",
+   "solo_queue_note": "In solo queue, type “save” or “buy” in the buy phase, or check teammates' credits before deciding.",
+   "scope": "both",
+   "sides": [
+    "attack",
+    "defense"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "medium",
+   "source_kinds": [
+    "pro_coach",
+    "coaching_guide"
+   ],
+   "facts": [
+    {
+     "key": "buy.label",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": "split"
+     },
+     "only_if": []
+    },
+    {
+     "key": "buy.label",
+     "polarity": "done",
+     "when": {
+      "op": "in",
+      "value": [
+       "full",
+       "eco"
+      ]
+     },
+     "only_if": []
+    },
+    {
+     "key": "economy.desync",
+     "polarity": "not_done",
+     "when": {
+      "op": "eq",
+      "value": true
+     },
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "rifle_light_shields",
+     "value": 3300,
+     "unit": "credits",
+     "kind": "game_rule",
+     "fact": null
+    }
+   ],
+   "min_evidence": {
+    "unit": "rounds",
+    "n": 2
+   }
+  },
+  {
+   "id": "comp_has_controller",
+   "topic": "composition",
+   "short": "Play a controller",
+   "text": "At pro level nearly every map sees teams field a controller; at the latest Champions, Omen alone had a 77% pick rate. Without a controller there are no smokes to cut angles on a site hit.",
+   "solo_queue_note": "If nobody picks a controller in solo queue, consider filling it yourself.",
+   "scope": "both",
+   "sides": [
+    "attack",
+    "defense"
+   ],
+   "roles": [
+    "duelist",
+    "initiator",
+    "controller",
+    "sentinel"
+   ],
+   "confidence": "low",
+   "source_kinds": [
+    "pro_data"
+   ],
+   "facts": [
+    {
+     "key": "comp.us",
+     "polarity": "not_done",
+     "when": {
+      "field": "role",
+      "op": "lacks",
+      "value": "controller"
+     },
+     "only_if": []
+    },
+    {
+     "key": "comp.us",
+     "polarity": "done",
+     "when": {
+      "field": "role",
+      "op": "contains",
+      "value": "controller"
+     },
+     "only_if": []
+    },
+    {
+     "key": "comp.them",
+     "polarity": "context",
+     "when": null,
+     "only_if": []
+    }
+   ],
+   "thresholds": [
+    {
+     "id": "omen_pick_rate_pct",
+     "value": 77,
+     "unit": "percent",
+     "kind": "measured",
+     "fact": "comp.us"
+    }
+   ],
+   "min_evidence": {
+    "unit": "matches",
+    "n": 1
+   }
+  }
+ ],
+ "aggregates": [
+  {
+   "principle": "exec_smoke_and_flash",
+   "scope": "M1",
+   "of": 7,
+   "not_done": 4,
+   "done": 3,
+   "not_done_won": 3,
+   "done_won": 1,
+   "keys": [
+    {
+     "key": "exec.kinds",
+     "of": 7,
+     "not_done": 4,
+     "done": 3
+    }
+   ],
+   "counts": [
+    {
+     "name": "no_smoke",
+     "value": 1
+    },
+    {
+     "name": "no_flash_or_stun",
+     "value": 4
+    },
+    {
+     "name": "util_players_median",
+     "value": 1.0
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "first_entry",
+     "value": 1
+    },
+    {
+     "name": "in_support_by",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "principle": "entry_not_dry",
+   "scope": "M1",
+   "of": 7,
+   "not_done": 0,
+   "done": 7,
+   "not_done_won": 0,
+   "done_won": 4,
+   "keys": [
+    {
+     "key": "entry.dry",
+     "of": 7,
+     "not_done": 0,
+     "done": 7
+    }
+   ],
+   "counts": [
+    {
+     "name": "self_only",
+     "value": 2
+    },
+    {
+     "name": "support_s_median",
+     "value": 6.8
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "first_entry",
+     "value": 1
+    },
+    {
+     "name": "first_entry_not_done",
+     "value": 0
+    },
+    {
+     "name": "in_support_by",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "principle": "exec_chain_tight",
+   "scope": "M1",
+   "of": 5,
+   "not_done": 4,
+   "done": 1,
+   "not_done_won": 3,
+   "done_won": 0,
+   "keys": [
+    {
+     "key": "entry.support_last_s",
+     "of": 5,
+     "not_done": 4,
+     "done": 1
+    }
+   ],
+   "counts": [
+    {
+     "name": "support_last_s_median",
+     "value": 6.8
+    },
+    {
+     "name": "second_s_median",
+     "value": 1.0
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "first_entry",
+     "value": 1
+    },
+    {
+     "name": "first_entry_not_done",
+     "value": 1
+    },
+    {
+     "name": "in_support_by",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "principle": "entry_flash_timing",
+   "scope": "M1",
+   "of": 7,
+   "not_done": 7,
+   "done": 0,
+   "not_done_won": 4,
+   "done_won": 0,
+   "keys": [
+    {
+     "key": "entry.flash_for",
+     "of": 7,
+     "not_done": 7,
+     "done": 0
+    }
+   ],
+   "counts": [
+    {
+     "name": "self_flash",
+     "value": 0
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "first_entry",
+     "value": 1
+    },
+    {
+     "name": "first_entry_not_done",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "principle": "entry_trade_spacing",
+   "scope": "M1",
+   "of": 7,
+   "not_done": 6,
+   "done": 0,
+   "not_done_won": 3,
+   "done_won": 0,
+   "keys": [
+    {
+     "key": "entry.traded_3s",
+     "of": 0,
+     "not_done": 0,
+     "done": 0
+    },
+    {
+     "key": "round.deaths_traded",
+     "of": 7,
+     "not_done": 6,
+     "done": null
+    }
+   ],
+   "counts": [
+    {
+     "name": "entry_died",
+     "value": 0
+    },
+    {
+     "name": "entry_traded_3s",
+     "value": 0
+    },
+    {
+     "name": "entry_traded_5s",
+     "value": 0
+    },
+    {
+     "name": "deaths",
+     "value": 24
+    },
+    {
+     "name": "deaths_traded_3s",
+     "value": 4
+    },
+    {
+     "name": "mate_m_median",
+     "value": 12.0
+    },
+    {
+     "name": "second_s_median",
+     "value": 1.0
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "first_entry",
+     "value": 1
+    },
+    {
+     "name": "first_entry_died",
+     "value": 0
+    },
+    {
+     "name": "first_entry_traded_3s",
+     "value": 0
+    },
+    {
+     "name": "deaths",
+     "value": 5
+    },
+    {
+     "name": "deaths_traded_3s",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "principle": "postplant_keep_util",
+   "scope": "M1",
+   "of": 4,
+   "not_done": 2,
+   "done": 2,
+   "not_done_won": 2,
+   "done_won": 2,
+   "keys": [
+    {
+     "key": "plant.post_util",
+     "of": 4,
+     "not_done": 2,
+     "done": 2
+    }
+   ],
+   "counts": [
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": []
+  },
+  {
+   "principle": "def_setup_cover",
+   "scope": "M1",
+   "of": 12,
+   "not_done": 0,
+   "done": 11,
+   "not_done_won": 0,
+   "done_won": 2,
+   "keys": [
+    {
+     "key": "def.empty15",
+     "of": 12,
+     "not_done": 0,
+     "done": 11
+    }
+   ],
+   "counts": [
+    {
+     "name": "def_rounds",
+     "value": 12
+    },
+    {
+     "name": "empty15_rounds",
+     "value": 1
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": []
+  },
+  {
+   "principle": "def_rotate_on_signals",
+   "scope": "M1",
+   "of": 10,
+   "not_done": 0,
+   "done": null,
+   "not_done_won": 0,
+   "done_won": null,
+   "keys": [
+    {
+     "key": "def.left_early",
+     "of": 10,
+     "not_done": 0,
+     "done": null
+    }
+   ],
+   "counts": [
+    {
+     "name": "events",
+     "value": 4
+    },
+    {
+     "name": "events_not_done",
+     "value": 0
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "left_early",
+     "value": 2
+    },
+    {
+     "name": "left_early_not_done",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "principle": "retake_together",
+   "scope": "M1",
+   "of": 4,
+   "not_done": 4,
+   "done": 0,
+   "not_done_won": 0,
+   "done_won": 0,
+   "keys": [
+    {
+     "key": "retake.util_before",
+     "of": 4,
+     "not_done": 4,
+     "done": 0
+    },
+    {
+     "key": "retake.first_alone",
+     "of": 4,
+     "not_done": 3,
+     "done": 1
+    }
+   ],
+   "counts": [
+    {
+     "name": "plants_against",
+     "value": 8
+    },
+    {
+     "name": "defused",
+     "value": 0
+    },
+    {
+     "name": "gap_s_median",
+     "value": 0.0
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "arrived",
+     "value": 3
+    },
+    {
+     "name": "first_arrival",
+     "value": 2
+    },
+    {
+     "name": "first_arrival_alone",
+     "value": 2
+    },
+    {
+     "name": "anchor",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "principle": "econ_buy_together",
+   "scope": "M1",
+   "of": 19,
+   "not_done": 4,
+   "done": 4,
+   "not_done_won": 2,
+   "done_won": 0,
+   "keys": [
+    {
+     "key": "buy.label",
+     "of": 19,
+     "not_done": 3,
+     "done": 5
+    },
+    {
+     "key": "economy.desync",
+     "of": 17,
+     "not_done": 2,
+     "done": null
+    }
+   ],
+   "counts": [
+    {
+     "name": "full",
+     "value": 4
+    },
+    {
+     "name": "partial",
+     "value": 9
+    },
+    {
+     "name": "eco",
+     "value": 1
+    },
+    {
+     "name": "split",
+     "value": 3
+    },
+    {
+     "name": "pistol",
+     "value": 2
+    },
+    {
+     "name": "overtime",
+     "value": 0
+    },
+    {
+     "name": "afk_excluded",
+     "value": 0
+    }
+   ],
+   "focus": [
+    {
+     "name": "desync",
+     "value": 1
+    },
+    {
+     "name": "solo_buy",
+     "value": 1
+    },
+    {
+     "name": "solo_save",
+     "value": 0
+    },
+    {
+     "name": "rounds",
+     "value": 17
+    }
+   ]
+  },
+  {
+   "principle": "comp_has_controller",
+   "scope": "M1",
+   "of": 1,
+   "not_done": 0,
+   "done": 1,
+   "not_done_won": 0,
+   "done_won": 0,
+   "keys": [
+    {
+     "key": "comp.us",
+     "of": 1,
+     "not_done": 0,
+     "done": 1
+    }
+   ],
+   "counts": [
+    {
+     "name": "us_controller",
+     "value": 1
+    },
+    {
+     "name": "us_initiator",
+     "value": 1
+    },
+    {
+     "name": "us_duelist",
+     "value": 2
+    },
+    {
+     "name": "us_sentinel",
+     "value": 1
+    },
+    {
+     "name": "them_controller",
+     "value": 2
+    },
+    {
+     "name": "afk_excluded",
+     "value": null
+    }
+   ],
+   "focus": []
+  }
+ ],
+ "assessment": [
+  {
+   "scope": "M1",
+   "issues": [
+    [
+     "econ_buy_together",
+     "B",
+     "card"
+    ],
+    [
+     "exec_chain_tight",
+     "B",
+     "card"
+    ],
+    [
+     "retake_together",
+     "B",
+     "list"
+    ],
+    [
+     "postplant_keep_util",
+     "B",
+     "list"
+    ],
+    [
+     "exec_smoke_and_flash",
+     "B",
+     "list"
+    ],
+    [
+     "entry_trade_spacing",
+     "B",
+     "list"
+    ],
+    [
+     "entry_flash_timing",
+     "B",
+     "trend"
+    ]
+   ],
+   "strengths": [
+    [
+     "entry_not_dry",
+     "A",
+     "card"
+    ],
+    [
+     "def_setup_cover",
+     "B",
+     "list"
+    ]
+   ],
+   "thin": [],
+   "na": []
+  }
+ ],
+ "verdicts": [
+  {
+   "principle": "exec_smoke_and_flash",
+   "scope": "M1",
+   "not_done": {
+    "exec.kinds": [
+     13,
+     14,
+     16,
+     19
+    ]
+   },
+   "done": {
+    "exec.kinds": [
+     15,
+     17,
+     18
+    ]
+   }
+  },
+  {
+   "principle": "entry_not_dry",
+   "scope": "M1",
+   "done": {
+    "entry.dry": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "principle": "exec_chain_tight",
+   "scope": "M1",
+   "not_done": {
+    "entry.support_last_s": [
+     13,
+     14,
+     17,
+     18
+    ]
+   },
+   "done": {
+    "entry.support_last_s": [
+     19
+    ]
+   }
+  },
+  {
+   "principle": "entry_flash_timing",
+   "scope": "M1",
+   "not_done": {
+    "entry.flash_for": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "principle": "entry_trade_spacing",
+   "scope": "M1",
+   "not_done": {
+    "round.deaths_traded": [
+     13,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "principle": "postplant_keep_util",
+   "scope": "M1",
+   "not_done": {
+    "plant.post_util": [
+     13,
+     14
+    ]
+   },
+   "done": {
+    "plant.post_util": [
+     16,
+     17
+    ]
+   }
+  },
+  {
+   "principle": "def_setup_cover",
+   "scope": "M1",
+   "done": {
+    "def.empty15": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   }
+  },
+  {
+   "principle": "def_rotate_on_signals",
+   "scope": "M1"
+  },
+  {
+   "principle": "retake_together",
+   "scope": "M1",
+   "not_done": {
+    "retake.util_before": [
+     5,
+     6,
+     9,
+     10
+    ],
+    "retake.first_alone": [
+     5,
+     6,
+     9
+    ]
+   }
+  },
+  {
+   "principle": "econ_buy_together",
+   "scope": "M1",
+   "not_done": {
+    "buy.label": [
+     8,
+     10,
+     16
+    ],
+    "economy.desync": [
+     2,
+     10
+    ]
+   },
+   "done": {
+    "buy.label": [
+     5,
+     9,
+     15,
+     18
+    ]
+   }
+  },
+  {
+   "principle": "comp_has_controller",
+   "scope": "M1",
+   "done": {
+    "comp.us": [
+     null
+    ]
+   }
+  }
+ ]
+}

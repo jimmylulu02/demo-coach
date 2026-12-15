@@ -1,0 +1,265 @@
+{
+  "family": {
+    "position": "站位",
+    "awareness": "意识",
+    "support": "补枪配合",
+    "movement": "移动开枪",
+    "crosshair": "预瞄",
+    "first_shot": "第一枪",
+    "spray": "扫射控制",
+    "headshot": "爆头",
+    "recovery": "没中后的补救",
+    "gunfight": "对枪",
+    "opening": "首杀对决",
+    "economy": "经济同步"
+  },
+  "problem": {
+    "position": {
+      "title": "经常落单，或开局就白给",
+      "why": "你阵亡时最近的活着队友超过 20 米的占 {{value}}%（同场 {{peer}}%，{{n}} 次阵亡）：落单死了没人补，对面白赚一个人头。直线距离不看墙，故意绕后也会被算进来。",
+      "why_by_metric": {
+        "positioning_early_death_pct_attack": "进攻时开局 20 秒内就阵亡、还没被补的回合占 {{value}}%（同场 {{peer}}%，{{n}} 个进攻回合）：这种回合赢面明显低，被补回来的不算。"
+      },
+      "fix": "习惯：进点和探角时保持在队友 10 米内，队友先出你就跟，别一个人先探。练习：下一场每次阵亡后记下最近队友的距离，目标是落单阵亡比上一场少。"
+    },
+    "awareness": {
+      "title": "经常没还手就阵亡",
+      "why": "你阵亡前 3 秒内一枪没打向凶手的占 {{value}}%（同场 {{peer}}%，{{n}} 次阵亡）：多半是被侧面、背后或没预料到的角度打死。被闪、被控制技能打死也算在内。",
+      "fix": "习惯：拉出拐角前先预瞄最近的未清角度，别露出身体再找人。练习：死斗里每死一次就想一下对方从哪个方向来，10 分钟内不在同一个角度死两次。"
+    },
+    "support": {
+      "title": "阵亡后没人补枪",
+      "why": "你阵亡时队友还活着，但 3 秒内没人把人头换回来的占 {{value}}%（同场 {{peer}}%，{{n}} 次）：没补枪，对面就净赚一个人。这也取决于队友的位置和反应。",
+      "fix": "习惯：探角和进点时跟队友站在 10 米以内，对面先打了谁，其余人立刻跟出去补。练习：下一场队友每次进点你都紧跟在 1 秒内，目标是补枪次数比这场多 1 次。"
+    },
+    "movement": {
+      "title": "没停稳就开第一枪",
+      "why": "你的第一枪开出时人还在跑的占 {{value}}%（同场 {{peer}}%，{{n}} 次）：跑动中第一枪命中率只有站定时的一半左右。技能位移也算移动。",
+      "why_by_metric": {
+        "trigger_decel_first_shot_pct": "你的第一枪开在急停的半途（人还没停稳）的占 {{value}}%（同场 {{peer}}%，{{n}} 次）：这类第一枪命中率最低，只差再等一两个 tick。"
+      },
+      "fix": "习惯：先松开移动键并点一下反方向键急停，准星稳住了再开火。练习：Range 里对 20 米外的靶急停后点射，目标是 30 发里至少 25 发是站定后开的。"
+    },
+    "crosshair": {
+      "title": "预瞄不到位",
+      "why": "开枪前 0.3 秒你的准星离敌人头部平均偏了 {{value}}°（同场 {{peer}}°，{{n}} 次交火）：准星一开始没放对，第一枪还得再甩。看不到墙，敌人那时还在墙后也会算偏。",
+      "why_by_metric": {
+        "aim_crosshair_pitch_abs": "开枪前 0.3 秒你的准星高度离敌人头部平均差了 {{value}}°（同场 {{peer}}°，{{n}} 次交火）：高度没放准，第一枪就得先上抬或下压。"
+      },
+      "fix": "习惯：跑动和过角时让准星始终压在头的高度，沿墙角预瞄下一个可能有人的位置。练习：死斗里每个拐角都先把准星放在头线上再探，10 分钟内不看地面。"
+    },
+    "first_shot": {
+      "title": "第一枪命中率偏低",
+      "why": "你的第一枪命中率是 {{value}}%（同场 {{peer}}%，样本 {{n}}）：第一枪没中就得靠后面的子弹补，对面多出一拍还手。穿墙试探的子弹也被算成没中。",
+      "fix": "习惯：先停稳、准星对好再开第一枪，没把握就先别按。练习：死斗里用步枪只点射，每串只看第一发，10 分钟内目标是第一发命中率比平时高 5 个百分点。",
+      "why_by_metric": {
+        "aim_flick_hit_pct": "你甩枪时的第一枪命中率是 {{value}}%（同场 {{peer}}%，样本 {{n}}）：准星离敌人较远、靠一甩去打的那一枪常常落空，对面多出一拍还手。",
+        "aim_precise_hit_pct": "准星已经对上或只需微调时，你的第一枪命中率是 {{value}}%（同场 {{peer}}%，样本 {{n}}）：这是最好打的一枪，常见原因是开枪时还没停稳或按得太急。"
+      }
+    },
+    "spray": {
+      "title": "远距离扫射过长",
+      "why": "10 米以外的扫射里有 {{value}}% 按得过长（同场 {{peer}}%，{{n}} 串）：10–20 米超过 5 发、20 米以外超过 3 发后命中率明显下降。压制和穿墙火力也算多余。",
+      "why_by_metric": {
+        "trigger_excess_bullet_pct": "10 米以外的扫射里，超过有效长度的子弹占 {{value}}%（同场 {{peer}}%，{{n}} 发）：多打的子弹基本是浪费。压制和穿墙火力也会算进来。"
+      },
+      "fix": "习惯：10 米外只打 2–3 发的点射或短连射，松手让准星回位再接下一组，别压枪压到底。练习：Range 里对 25 米外靶人打 5 组 3 连发，目标是命中率高于一直扫射。"
+    },
+    "headshot": {
+      "title": "爆头率偏低",
+      "why": "你的爆头率是 {{value}}%（同场 {{peer}}%，{{n}} 次命中）：头部伤害是身体的好几倍，爆头少，就要多打几发才能杀人。穿墙和扫射末端的命中天然偏低。",
+      "fix": "习惯：让准星始终停在头的高度，开枪时不要往下拖。练习：死斗里只用步枪，连续 10 分钟只瞄头，目标是爆头率比平时高 3 个百分点。"
+    },
+    "recovery": {
+      "title": "第一枪没中后补不回来",
+      "why": "第一枪没中后，你还能再打中目标的只有 {{value}}%（同场 {{peer}}%，{{n}} 次交火）：第一枪没中，对面就多活一拍。对方躲回掩体的也会算没补中。",
+      "why_by_metric": {
+        "aim_recovery_ms": "第一枪没中后，你通常要 {{value}} 毫秒才能再打中（同场 {{peer}} 毫秒，{{n}} 次交火）：这多出来的一拍，对面可能就用来还手了。"
+      },
+      "fix": "习惯：第一枪没中别乱甩，先看准星离人多远，小幅微调再点下一发。练习：死斗里第一枪没中就停止扫射，微调后点下一枪，目标是这类交火补中一半。"
+    },
+    "gunfight": {
+      "title": "对枪经常吃亏",
+      "why": "双方都开枪的对射里，你只赢了 {{value}}%（同场 {{peer}}%，{{n}} 次）：开枪后几百毫秒里，准星、站位和掩体谁占优，谁就先赢。可以对照第一枪和预瞄的结果找原因。",
+      "why_by_metric": {
+        "duels_ttk_ms": "你赢下对枪时，从第一枪到击杀的中位用时是 {{value}} 毫秒（同场 {{peer}} 毫秒，{{n}} 次）：杀得越慢，对面反击的机会越多。武器、护甲和距离也会影响这个时间。"
+      },
+      "fix": "习惯：一发现人就急停，需要时用晃身借掩体拉开枪线再打，别站在原地对射。练习：死斗里每次对枪先急停再开枪，目标是 10 分钟内没有边跑边打的击杀。"
+    },
+    "opening": {
+      "title": "首杀对决输得多",
+      "why": "每回合第一个击杀的对决里，你只赢了 {{value}}%（同场 {{peer}}%，{{n}} 次）：首杀输了，这一回合队友就少打一个人。突破手主动进点，输得多一些是正常的。",
+      "fix": "习惯：不是你的职责就别单独抢第一个对枪，等队友技能到位或一起探出。练习：死斗里只在预瞄好后才见人交火，10 分钟内的目标是首次见人时每三次至少有一次第一发命中。"
+    },
+    "economy": {
+      "title": "起枪和队伍不同步",
+      "why": "有 {{value}}% 的回合你和队伍的经济对不上（同场 {{peer}}%，{{n}} 个回合）：队友存钱你独自起枪，或队友起枪你独自存钱，队伍火力或经济就会错位。队伍有意让你起狙也会被算进来。",
+      "fix": "习惯：每回合购买前看一眼队友的钱，队伍存钱你就存，队伍起枪你就起，钱够就给队友丢枪。练习：下一场每个购买阶段先说“起”或“存”，目标是整场不单独起枪或存钱。"
+    }
+  },
+  "weak": {
+    "position": {
+      "title": "落单或开局白给略多于同场"
+    },
+    "awareness": {
+      "title": "没还手就阵亡略多于同场"
+    },
+    "support": {
+      "title": "阵亡被补枪的情况略少于同场"
+    },
+    "movement": {
+      "title": "第一枪没停稳的情况略多于同场"
+    },
+    "crosshair": {
+      "title": "预瞄略不如同场"
+    },
+    "first_shot": {
+      "title": "第一枪命中率略低于同场"
+    },
+    "spray": {
+      "title": "远距离扫射略长于同场"
+    },
+    "headshot": {
+      "title": "爆头率略低于同场"
+    },
+    "recovery": {
+      "title": "第一枪没中后的补救略弱于同场"
+    },
+    "gunfight": {
+      "title": "对枪比同场略吃亏"
+    },
+    "opening": {
+      "title": "首杀对决略弱于同场"
+    },
+    "economy": {
+      "title": "和队伍起枪不同步的回合略多于同场"
+    }
+  },
+  "strength": {
+    "position": {
+      "title": "站位稳，很少落单",
+      "why": "你阵亡时最近的活着队友超过 20 米的只占 {{value}}%（同场 {{peer}}%，{{n}} 次阵亡）：离队友近，死了也容易被补。",
+      "why_by_metric": {
+        "positioning_early_death_pct_attack": "进攻时开局 20 秒内白给的回合只占 {{value}}%（同场 {{peer}}%，{{n}} 个进攻回合）：不早早送人头，进攻就不会先落后。"
+      }
+    },
+    "awareness": {
+      "title": "很少被打个措手不及",
+      "why": "你阵亡前没还手的只占 {{value}}%（同场 {{peer}}%，{{n}} 次阵亡）：多数死亡是正面对枪，而不是被侧面、背后偷掉。"
+    },
+    "support": {
+      "title": "阵亡后常有人补",
+      "why": "你阵亡后 3 秒内没人补枪的只占 {{value}}%（同场 {{peer}}%，{{n}} 次）：你的位置和队友配合得好，死了也不白死。"
+    },
+    "movement": {
+      "title": "第一枪站得稳",
+      "why": "你的第一枪开出时还在跑的只占 {{value}}%（同场 {{peer}}%，{{n}} 次）：站定再开枪，第一枪命中率才有保证。",
+      "why_by_metric": {
+        "trigger_decel_first_shot_pct": "你的第一枪开在急停半途的只占 {{value}}%（同场 {{peer}}%，{{n}} 次）：急停做得干净，开枪时机也对。"
+      }
+    },
+    "crosshair": {
+      "title": "预瞄准",
+      "why": "开枪前 0.3 秒你的准星离敌人头部平均只偏 {{value}}°（同场 {{peer}}°，{{n}} 次交火）：准星提前放对位置，第一枪几乎不用甩。",
+      "why_by_metric": {
+        "aim_crosshair_pitch_abs": "开枪前 0.3 秒你的准星高度离敌人头部平均只差 {{value}}°（同场 {{peer}}°，{{n}} 次交火）：高度放得准，第一枪不用再抬压。"
+      }
+    },
+    "first_shot": {
+      "title": "第一枪准",
+      "why": "你的第一枪命中率是 {{value}}%（同场 {{peer}}%，样本 {{n}}）：第一枪就打中，对枪少了来回的时间。",
+      "why_by_metric": {
+        "aim_flick_hit_pct": "你甩枪时的第一枪命中率是 {{value}}%（同场 {{peer}}%，样本 {{n}}）：准星离敌人较远时一甩也能打中，对枪不怕被对面先手。",
+        "aim_precise_hit_pct": "准星已经对上或只需微调时，你的第一枪命中率是 {{value}}%（同场 {{peer}}%，样本 {{n}}）：该中的第一枪基本都打中了。"
+      }
+    },
+    "spray": {
+      "title": "扫射收得住",
+      "why": "10 米以外的扫射里只有 {{value}}% 按得过长（同场 {{peer}}%，{{n}} 串）：该收枪时收枪，子弹打在有效范围内。",
+      "why_by_metric": {
+        "trigger_excess_bullet_pct": "10 米以外的扫射里，超过有效长度的子弹只占 {{value}}%（同场 {{peer}}%，{{n}} 发）：子弹基本都打在有效范围内。"
+      }
+    },
+    "headshot": {
+      "title": "爆头率高",
+      "why": "你的爆头率是 {{value}}%（同场 {{peer}}%，{{n}} 次命中）：爆头多，杀人需要的子弹就少。"
+    },
+    "recovery": {
+      "title": "第一枪没中也能补回来",
+      "why": "第一枪没中后，你还能再打中目标的有 {{value}}%（同场 {{peer}}%，{{n}} 次交火）：失误后能很快调整回来。",
+      "why_by_metric": {
+        "aim_recovery_ms": "第一枪没中后，你通常 {{value}} 毫秒就能再打中（同场 {{peer}} 毫秒，{{n}} 次交火）：失误后调整很快。"
+      }
+    },
+    "gunfight": {
+      "title": "对枪占优",
+      "why": "双方都开枪的对射里，你赢了 {{value}}%（同场 {{peer}}%，{{n}} 次）：开枪后的几百毫秒里，你更常是活下来的一方。",
+      "why_by_metric": {
+        "duels_ttk_ms": "你赢下对枪时，从第一枪到击杀的中位用时是 {{value}} 毫秒（同场 {{peer}} 毫秒，{{n}} 次）：杀得快，对面没有机会还手。"
+      }
+    },
+    "opening": {
+      "title": "首杀对决占优",
+      "why": "每回合第一个击杀的对决里，你赢了 {{value}}%（同场 {{peer}}%，{{n}} 次）：先拿到首杀，队友就多一个人的优势。"
+    },
+    "economy": {
+      "title": "和队伍经济同步",
+      "why": "只有 {{value}}% 的回合你的购买和队伍对不上（同场 {{peer}}%，{{n}} 个回合）：大家一起起枪或一起存钱，火力才集中。"
+    }
+  },
+  "summary": {
+    "no_clear_problem": "和这批对局里的其他玩家比，你没有明显的短板；相对最弱的几项是：{{areas}}。"
+  },
+  "metric": {
+    "aim_hs_pct": "爆头率（全部枪械）",
+    "aim_hs_pct_rifle": "爆头率（步枪）",
+    "aim_hs_pct_sidearm": "爆头率（手枪）",
+    "aim_hs_pct_smg": "爆头率（冲锋枪）",
+    "aim_hs_pct_sniper_rifle": "爆头率（狙击枪）",
+    "aim_hs_pct_machine_gun": "爆头率（机枪）",
+    "aim_accuracy_rifle": "命中率（步枪）",
+    "aim_accuracy_sidearm": "命中率（手枪）",
+    "aim_accuracy_smg": "命中率（冲锋枪）",
+    "aim_accuracy_sniper_rifle": "命中率（狙击枪）",
+    "aim_accuracy_machine_gun": "命中率（机枪）",
+    "aim_accuracy_shotgun": "命中率（霰弹枪）",
+    "aim_first_bullet_pct_rifle": "首发命中率（步枪）",
+    "aim_first_bullet_pct_sidearm": "首发命中率（手枪）",
+    "aim_first_bullet_pct_smg": "首发命中率（冲锋枪）",
+    "aim_first_bullet_pct_sniper_rifle": "首发命中率（狙击枪）",
+    "aim_first_bullet_pct_machine_gun": "首发命中率（机枪）",
+    "aim_first_bullet_pct_shotgun": "首发命中率（霰弹枪）",
+    "aim_crosshair_angle": "预瞄偏差（开火前 0.3 秒）",
+    "aim_crosshair_pitch_abs": "准星高度偏差",
+    "aim_crosshair_pitch_bias": "准星偏低 / 偏高",
+    "aim_flick_share": "需要甩枪的交火占比",
+    "aim_flick_hit_pct": "甩枪首发命中率",
+    "aim_precise_hit_pct": "预瞄 / 微调时首发命中率",
+    "aim_recovery_pct": "第一枪没中后还能打中的比例",
+    "aim_recovery_ms": "第一枪没中后再次命中的用时",
+    "trigger_moving_first_shot_pct_rifle": "移动中开第一枪的比例（步枪）",
+    "trigger_moving_first_shot_pct_sniper_rifle": "移动中开第一枪的比例（狙击枪）",
+    "trigger_moving_first_shot_pct_sidearm": "移动中开第一枪的比例（手枪）",
+    "trigger_decel_first_shot_pct_rifle": "没停稳就开枪的比例（步枪）",
+    "trigger_decel_first_shot_pct_sniper_rifle": "没停稳就开枪的比例（狙击枪）",
+    "trigger_decel_first_shot_pct_sidearm": "没停稳就开枪的比例（手枪）",
+    "trigger_still_hit_pct_rifle": "站定时第一枪命中率（步枪）",
+    "trigger_moving_hit_pct_rifle": "移动时第一枪命中率（步枪）",
+    "trigger_settle_ms": "停稳到开枪的时间",
+    "trigger_long_spray_pct": "扫射过长的比例（≥ 10 米）",
+    "trigger_excess_bullet_pct": "多打的子弹占比",
+    "duels_opening_win_pct": "首杀对决胜率",
+    "duels_opening_attempts": "参与首杀对决次数",
+    "duels_untraded_death_pct": "阵亡没人补枪的比例",
+    "duels_trade_kills": "补枪次数",
+    "duels_no_return_fire_pct": "没还手就阵亡的比例",
+    "duels_mutual_win_pct": "对射胜率（双方都开了枪）",
+    "duels_ttk_ms": "击杀用时（第一枪到击杀）",
+    "positioning_isolated_death_pct": "孤立阵亡比例（最近队友 > 20 米）",
+    "positioning_teammate_dist_m": "阵亡时离最近队友的距离（中位）",
+    "positioning_early_death_pct_attack": "进攻时开局 20 秒内白给的回合比例",
+    "economy_desync_pct": "和队伍经济不同步的回合比例",
+    "economy_solo_buys": "队友存钱时自己起枪",
+    "economy_solo_saves": "队友起枪时自己存钱"
+  }
+}

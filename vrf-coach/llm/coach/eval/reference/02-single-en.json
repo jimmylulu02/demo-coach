@@ -1,0 +1,157 @@
+{
+  "contract": "2.0",
+  "language": "en",
+  "summary": "This 6-13 loss on Bind was decided mostly by uncoordinated retakes on defense and untraded fights on attack. Group with utility before retaking first, then tighten follow-up spacing on site hits.",
+  "issues": [
+    {
+      "principle": "retake_together",
+      "title": "Group and use utility before retaking",
+      "observed": "The enemy planted 8 times on our defense and we defused 0.\nAll 4 retakes with arriving players had no utility before the first player entered site, and in 3 of them the first retaker died before a second teammate arrived.\nIn R5 you entered alone at +13.8 with 3 defenders alive and died at +37.4, and R6 repeated this at +16.5 with 2 alive; in R9 KAY/O was the last defender alive, entering at +1.7 without utility before dying at +4.7.\nIn R10 you and Jett arrived together at +12.1 without utility first, and even after late kills the spike detonated.",
+      "fix_team": "With 45 seconds on the spike and 7 for a full defuse, wait outside site until teammates meet. Have Omen smoke and KAY/O throw flash or recon before anyone swings in, instead of trickling onto site one by one.",
+      "fix_you": "You arrived in 3 retakes and were the first one in twice, dying alone both times in R5 and R6. As Sage, hold outside site for teammates and utility before stepping in rather than taking solo contact first.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 5,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M1",
+          "round": 6,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M1",
+          "round": 9,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M1",
+          "round": 10,
+          "fact": "retake.util_before"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 5,
+        "fact": "retake.arrivals"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_trade_spacing",
+      "title": "Follow closer to trade attack deaths",
+      "observed": "Only 4 of 24 attack deaths were traded within 3 seconds, with a 12.0 m median distance to the nearest teammate.\nIn R15 Omen entered A at 1:36 with his nearest teammate 29 m away at entry, the second player followed 5.9 seconds later, and all 5 deaths went untraded.\nIn R18 all 5 deaths went untraded again as enemy Phoenix killed Reyna, Jett, you, Omen, and KAY/O in sequence. In R19 only 1 of 5 deaths was traded on the B rush.",
+      "fix_team": "Pair up behind the first entrant: the duelists and second player stay close enough to swing the same angle the instant a teammate drops, instead of letting the pack stretch across multiple lanes.",
+      "fix_you": "You died 5 times on attack with only 1 traded, and entered first in R18. As Sage, move right behind the duelist or initiator so you can trade immediately rather than leading the entry alone.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 18,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 19,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "entry.second_s"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 18,
+        "fact": "round.deaths_traded"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_flash_timing",
+      "title": "Time flashes with the entry swing",
+      "observed": "None of our 7 site hits had a teammate flash or stun timed with the entry.\nIn R15 Omen went into A at 1:36 on his own utility alone; in R18 you entered A at 1:33 after Omen and Reyna threw utility 3.7 seconds earlier; in R19 Jett entered B at 1:35 with only Omen's smoke.\nBecause 4 of these 7 attack rounds were still won, confidence on this single-match sample is low.",
+      "fix_team": "Have KAY/O, Reyna, or Omen save a flash for the exact moment the first player crosses the choke, and let the duelists take first contact behind that flash.",
+      "fix_you": "In R18 you took first entry as Sage without a timed flash. Hold behind your duelist or ping before moving so KAY/O or Reyna can flash right as the entry steps out.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M1",
+          "round": 18,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M1",
+          "round": 19,
+          "fact": "entry.flash_for"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 18,
+        "fact": "entry.flash_for"
+      },
+      "confidence": "low"
+    }
+  ],
+  "strengths": [
+    {
+      "principle": "entry_not_dry",
+      "title": "No completely dry entries on attack",
+      "text": "Every one of our 7 attack entries had utility out beforehand, including the wins in R13 and R17.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 13,
+          "fact": "entry.dry"
+        },
+        {
+          "match": "M1",
+          "round": 17,
+          "fact": "entry.dry"
+        }
+      ]
+    },
+    {
+      "principle": "def_setup_cover",
+      "title": "Both sites covered on defense",
+      "text": "In 11 of 12 defense rounds neither site was left empty at the start, including our wins in R7 and R8.",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 7,
+          "fact": "def.empty15"
+        },
+        {
+          "match": "M1",
+          "round": 8,
+          "fact": "def.empty15"
+        }
+      ]
+    }
+  ],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "Wait outside site on retakes, use smoke and flash first, then enter together."
+    },
+    {
+      "issue": 1,
+      "text": "Follow closely behind the first entrant so every attack death can be traded."
+    },
+    {
+      "issue": 2,
+      "text": "Ping before hitting site and let a flash pop right as the entry swings."
+    }
+  ]
+}

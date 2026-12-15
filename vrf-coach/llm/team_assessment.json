@@ -1,0 +1,50 @@
+{
+ "version": "ta-2026-11-21.1",
+ "catalog_version": "2026-11-18.2",
+ "note": "The shipped team assessment rules (TA-1): the only copy, read by the app, llm/coach/assessment.py and the research scripts. Verdicts use only the absolute rules; the reference decides display prominence only. Rates are exact integer ratios; every comparison is inclusive (n * den >= num * of).",
+ "reference_sample": {
+  "matches": 13,
+  "team_matches": 26,
+  "competitive": 7,
+  "unrated": 6,
+  "recorders": 1,
+  "label_zh": "小样本测试参考（13 场，7 排位 + 6 非排位，同一录制者）",
+  "label_en": "small mixed-queue test sample (13 matches)",
+  "weighting": "opportunity-weighted: sum of units over both teams of every match divided by the sum of applicable units"
+ },
+ "min_of": 3,
+ "tier_a_excess": 2,
+ "universal_bad_rate": [4, 5],
+ "card_cap": 3,
+ "fill_bad": 2,
+ "fill_good": 1,
+ "list_visible": 3,
+ "next_groups": {
+  "groups": [
+   ["exec_smoke_and_flash", "entry_not_dry", "exec_chain_tight", "entry_flash_timing"],
+   ["def_setup_cover", "def_rotate_on_signals", "retake_together"]
+  ],
+  "placement_order": ["card", "list", "trend"]
+ },
+ "labels": {
+  "bad_opportunities": "team_assessment.label.bad_opportunities",
+  "good_opportunities": "team_assessment.label.good_opportunities",
+  "trade_collapse": "team_assessment.label.trade_collapse",
+  "cards_full": "team_assessment.label.cards_full",
+  "thin": "team_assessment.label.thin",
+  "na": "team_assessment.label.na"
+ },
+ "principles": {
+  "exec_smoke_and_flash": {"unit": "rounds", "bad": {"min_n": 2, "rate": [1, 2]}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "card", "rule_of_thumb": ["bad.rate", "good.rate"], "reference": {"bad": [139, 207], "good": [68, 207]}},
+  "entry_not_dry": {"unit": "rounds", "bad": {"min_n": 2, "rate": [1, 2]}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "card", "rule_of_thumb": ["bad.rate", "good.rate"], "reference": {"bad": [69, 205], "good": [136, 205]}},
+  "exec_chain_tight": {"unit": "rounds", "bad": {"min_n": 2, "rate": [1, 2]}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "card", "rule_of_thumb": ["bad.rate", "good.rate"], "reference": {"bad": [66, 115], "good": [49, 115]}},
+  "entry_flash_timing": {"unit": "rounds", "bad": {"min_n": 2, "rate": [1, 2]}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "trend", "rule_of_thumb": ["bad.rate", "good.rate"], "reference": {"bad": [185, 205], "good": [20, 205]}},
+  "entry_trade_spacing": {"unit": "collapse_rounds", "bad": {"min_n": 2, "rate": [1, 4]}, "good": null, "placement": "card", "rule_of_thumb": ["bad.rate", "collapse.min_deaths"], "collapse": {"min_deaths": 3, "max_traded_3s": 0}, "reference": {"bad": [91, 222], "good": null}},
+  "postplant_keep_util": {"unit": "rounds", "bad": {"min_n": 2, "rate": [1, 2]}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "card", "rule_of_thumb": ["bad.rate", "good.rate"], "reference": {"bad": [50, 138], "good": [88, 138]}},
+  "def_setup_cover": {"unit": "rounds", "bad": {"min_n": 2, "rate": null}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "card", "rule_of_thumb": ["bad.min_n", "good.rate"], "reference": {"bad": [12, 245], "good": [192, 245]}},
+  "def_rotate_on_signals": {"unit": "rounds", "bad": {"min_n": 2, "rate": null}, "good": null, "placement": "card", "rule_of_thumb": ["bad.min_n"], "reference": {"bad": [4, 209], "good": null}},
+  "retake_together": {"unit": "rounds", "bad": {"min_n": 2, "rate": [1, 2]}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "card", "rule_of_thumb": ["bad.rate", "good.rate"], "reference": {"bad": [60, 70], "good": [10, 70]}},
+  "econ_buy_together": {"unit": "rounds", "bad": {"min_n": 3, "rate": [1, 5]}, "good": {"min_n": 3, "rate": [3, 4]}, "placement": "card", "rule_of_thumb": ["bad.min_n", "bad.rate", "good.rate"], "reference": {"bad": [70, 490], "good": [173, 490]}},
+  "comp_has_controller": {"unit": "matches", "bad": {"min_n": 1, "rate": null}, "good": null, "placement": "card", "rule_of_thumb": [], "reference": {"bad": [3, 26], "good": null}}
+ }
+}

@@ -1,0 +1,399 @@
+{
+  "drill": {
+    "stop_then_tap": {
+      "short": "Stop, then tap",
+      "title": "Counter-strafe, then tap",
+      "summary": "On the Range, stop completely before tapping at a bot, so the first shot is fired once you are set.",
+      "steps": [
+        "Stand about 20 m from a bot and strafe a few steps sideways.",
+        "Release the move key and tap the opposite key to stop.",
+        "Fire one tap only once you have stopped and the crosshair is on target, then move again.",
+        "Repeat for 30 shots."
+      ],
+      "record": "Of the 30 shots, how many were fired fully stopped, and how many hit."
+    },
+    "range_burst_discipline": {
+      "short": "Long-range bursts",
+      "title": "Short bursts at range",
+      "summary": "On the Range, fire short bursts at a distant bot, let the crosshair reset between them, and compare with holding the trigger.",
+      "steps": [
+        "Aim at a bot about 25 m away and fire five 3-bullet bursts.",
+        "Release after each burst and wait for the crosshair to reset.",
+        "Then hold the trigger on the same bot for one full magazine and compare the hits."
+      ],
+      "record": "Hits from the five 3-bullet bursts versus hits from the held spray."
+    },
+    "range_head_height": {
+      "short": "Head-line stops",
+      "title": "Stop with the crosshair on head height",
+      "summary": "On the Range, strafe past a bot with the crosshair held at head height, then stop and fire one tap.",
+      "steps": [
+        "Stand about 15 m away and strafe a few steps, keeping the crosshair at head height and not letting it sink.",
+        "Stop while the crosshair is on the head line and fire one tap.",
+        "Repeat 20 times without looking down at the floor."
+      ],
+      "record": "How many of the 20 taps hit the head."
+    },
+    "dm_first_bullet": {
+      "short": "First bullet",
+      "title": "Deathmatch: judge only the first bullet",
+      "summary": "In Deathmatch, tap-fire a rifle and care only whether the first bullet of each burst hits.",
+      "steps": [
+        "Pick a rifle and tap-fire in every fight; do not hold the trigger.",
+        "Stop and settle the crosshair before the first shot, and hold fire if you are not sure.",
+        "Play 10 minutes, counting only the first bullet of each burst."
+      ],
+      "record": "How many bursts you fired and how many first bullets hit."
+    },
+    "dm_head_level": {
+      "short": "Head-line corners",
+      "title": "Deathmatch: head height before every corner",
+      "summary": "In Deathmatch, put the crosshair at head height before every corner you peek.",
+      "steps": [
+        "Before swinging out of a corner, put the crosshair at head height.",
+        "Pre-aim along the wall at the spot where someone could appear.",
+        "While moving, do not stare at the floor; try not to look down for 10 minutes."
+      ],
+      "record": "Estimate how many times you spotted an enemy with the crosshair below head height."
+    },
+    "dm_heads_only": {
+      "short": "Heads only",
+      "title": "Deathmatch: aim only at heads for 10 minutes",
+      "summary": "In Deathmatch, use only a rifle and keep the crosshair at head height while firing, aiming only at heads for 10 minutes.",
+      "steps": [
+        "Use only a rifle.",
+        "Keep the crosshair at head height when you fire and do not drag it down.",
+        "Keep this up for 10 minutes."
+      ],
+      "record": "Your kills over the 10 minutes and how many of them you think were headshots."
+    },
+    "dm_miss_correct": {
+      "short": "Correct, then tap",
+      "title": "Deathmatch: after a miss, stop and correct",
+      "summary": "In Deathmatch, when the first shot misses, stop firing, see how far off you are, and make a small correction before the next tap.",
+      "steps": [
+        "When the first shot misses, do not keep spraying.",
+        "Look at how far the crosshair is from the enemy and correct by a small amount.",
+        "Tap again; if it misses, repeat."
+      ],
+      "record": "How many fights had a missed first shot, and how many you hit after correcting."
+    },
+    "dm_stop_before_fire": {
+      "short": "Stop to shoot",
+      "title": "Deathmatch: stop the moment you see someone",
+      "summary": "In Deathmatch, counter-strafe as soon as you see an enemy and shoot only once stopped.",
+      "steps": [
+        "Stop the moment you see an enemy.",
+        "Fire the first shot only once you are stopped.",
+        "Try to get no kill while running during the 10 minutes."
+      ],
+      "record": "How many of your kills came while running."
+    },
+    "dm_shoulder_peek": {
+      "short": "Shoulder peek",
+      "title": "Deathmatch: shoulder peek around cover",
+      "summary": "In Deathmatch, shoulder peek around cover to open the angle before you fight, instead of trading shots in the open.",
+      "steps": [
+        "At a corner or piece of cover, show a little of your body first and watch the reaction.",
+        "After the enemy fires, step back behind cover and swing out again at a different moment.",
+        "Do not stand in the open trading shots."
+      ],
+      "record": "How many times in 10 minutes you stood still and traded shots."
+    },
+    "dm_long_range_bursts": {
+      "short": "No long sprays",
+      "title": "Deathmatch: no long sprays beyond 10 m",
+      "summary": "In Deathmatch, beyond 10 m fire only 2–3 bullet taps or short bursts, and release so the crosshair resets.",
+      "steps": [
+        "Beyond 10 m fire only 2–3 bullet taps or short bursts.",
+        "After each group, release and let the crosshair reset before the next.",
+        "Hold the trigger a little longer only when the enemy is close."
+      ],
+      "record": "How many times in the 10 minutes you held a long spray beyond 10 m."
+    },
+    "dm_preaimed_only": {
+      "short": "Pre-aim, then fight",
+      "title": "Deathmatch: fight only once pre-aimed",
+      "summary": "In Deathmatch, fight only after the crosshair is already where the enemy will appear; if not, step back first.",
+      "steps": [
+        "Before a fight, put the crosshair at the spot where the enemy could appear.",
+        "If you are not pre-aimed, step back and come at it from another angle.",
+        "Take the fight only once you are pre-aimed."
+      ],
+      "record": "How many first encounters you had in 10 minutes and how many first bullets hit."
+    },
+    "dm_dying_review": {
+      "short": "Where from?",
+      "title": "Deathmatch: ask where it came from after every death",
+      "summary": "In Deathmatch, pre-aim the nearest uncleared angle before you swing out, and after each death think about where the killer came from.",
+      "steps": [
+        "Before swinging out, pre-aim the nearest uncleared angle.",
+        "After every death, think about which direction the killer came from.",
+        "Do not die from the same direction twice in 10 minutes."
+      ],
+      "record": "How many deaths you had and how many came from the same direction as the one before."
+    },
+    "replay_lone_deaths": {
+      "short": "Lone deaths",
+      "title": "Replay: where were your teammates when you died",
+      "summary": "In this app's 2D replay, open rounds where you died, pause at the moment of death and see how far the nearest teammate was.",
+      "steps": [
+        "In the round review pick 3 rounds where you died and click the round number to open the 2D replay.",
+        "Pause at the moment you died and find the nearest living teammate.",
+        "Estimate the distance to that teammate and whether they could have followed up."
+      ],
+      "record": "In how many of the 3 rounds a teammate was far away when you died."
+    },
+    "replay_before_death": {
+      "short": "Last 3 seconds",
+      "title": "Replay: the 3 seconds before you died",
+      "summary": "In this app's 2D replay, go back 3 seconds before your death and see where the enemy came from and whether you shot at them.",
+      "steps": [
+        "Pick 3 rounds where you died and open the 2D replay.",
+        "Go back 3 seconds before the death and turn on the Facing and Shots layers.",
+        "See which side of your view the enemy appeared on and whether you fired at them. The facing cone does not show line of sight; use it as a hint only.",
+        "Note whether it was from the front, the side or behind."
+      ],
+      "record": "Of the 3 deaths, how many came from the front, the side and behind."
+    },
+    "replay_untraded_deaths": {
+      "short": "Trade check",
+      "title": "Replay: was the death traded within 3 seconds",
+      "summary": "In this app's 2D replay, look at deaths of yours or a teammate's and check whether anyone traded within 3 seconds.",
+      "steps": [
+        "Pick 3 rounds where you or a teammate died and open the 2D replay.",
+        "Pause at the death and see whether a teammate was close enough to follow up.",
+        "Watch the next 3 seconds to see if anyone traded the kill.",
+        "For untraded deaths, note why: teammate too far, did not see it, or too late."
+      ],
+      "record": "How many of the 3 deaths went untraded and the reason for each."
+    },
+    "replay_opening_duels": {
+      "short": "Opening duels",
+      "title": "Replay: look at the opening duels you lost",
+      "summary": "In this app's 2D replay, open rounds where you lost the opening duel and see whether you went out alone.",
+      "steps": [
+        "Pick 3 rounds where you lost the opening duel and open the 2D replay.",
+        "See whether teammates were close when you swung out.",
+        "See whether a teammate used an ability before you went.",
+        "Note which rounds you could have waited in."
+      ],
+      "record": "In how many of the 3 rounds you went out first on your own."
+    },
+    "replay_economy_rounds": {
+      "short": "Buy mismatches",
+      "title": "Replay: look at rounds where your buy did not match the team",
+      "summary": "Find rounds in the report where your buy did not match the team's, and open the 2D replay to see how they played out.",
+      "steps": [
+        "Find rounds in the report where you bought alone or saved alone.",
+        "Open the 2D replay for those rounds.",
+        "See how the team played the round and what the result was.",
+        "Write down how you would buy next time in that situation."
+      ],
+      "record": "How many rounds you looked at, whether each was won or lost, and what you plan to buy next time."
+    },
+    "replay_utility_timing": {
+      "short": "Utility timing",
+      "title": "Replay: when you used utility",
+      "summary": "In this app's 2D replay, open rounds where the enemy took a site and see when you used your utility.",
+      "steps": [
+        "Pick 3 rounds where the enemy took a site and open the 2D replay.",
+        "Turn on the Utility layer and find which utility you used and when.",
+        "Compare with the enemy's first entry or first fight: was your utility before or after it?",
+        "Note the rounds where your utility came late or you used none."
+      ],
+      "record": "In how many of the 3 rounds your utility came before the enemy entry."
+    },
+    "replay_rotation": {
+      "short": "Rotations",
+      "title": "Replay: when you and your team rotated",
+      "summary": "In this app's 2D replay, open rounds you lost on defense and see when you and your teammates started to rotate.",
+      "steps": [
+        "Pick 3 rounds you lost on defense and open the 2D replay.",
+        "Find the moment the enemy clearly committed to a site or planted.",
+        "See how long after that you and your teammates started moving.",
+        "Note whether you moved before the enemy entered or only after the plant."
+      ],
+      "record": "In how many of the 3 rounds you moved only after the plant."
+    },
+    "replay_role_check": {
+      "short": "Role check",
+      "title": "Replay: check your role's job",
+      "summary": "Read the report's note on your role, then check in the 2D replay whether you did that job in the round.",
+      "steps": [
+        "Read the report's note for your role (Duelist, Initiator, Controller or Sentinel).",
+        "Pick 3 rounds, open the 2D replay and follow your own position from the start of the round.",
+        "Compare with the note and check whether you did the role's main job in that round."
+      ],
+      "record": "In how many of the 3 rounds you did your role's main job."
+    },
+    "custom_follow_in": {
+      "short": "Follow-in",
+      "title": "Custom game: one peeks, the others follow",
+      "summary": "Set up a custom game with teammates and practice one player peeking first while the others follow up within 1 second.",
+      "steps": [
+        "Agree who peeks first and who follows.",
+        "The first player shows their body; the others stay within 10 m and follow out within 1 second.",
+        "Swap who peeks first every round.",
+        "Play for 15 minutes."
+      ],
+      "record": "How many follow-ups you made and how many were within 1 second."
+    },
+    "custom_utility_call": {
+      "short": "Call, then go",
+      "title": "Custom game: call your utility, then enter",
+      "summary": "Set up a custom game with teammates, have everyone call the kind and timing of their utility before entering, then go in together.",
+      "steps": [
+        "Before entering, each player says which kind of utility they will use (smoke, flash, stun and so on) and when.",
+        "Use the utility in the agreed order, then enter together.",
+        "After each round say which step broke down: utility too early, too late, or not coordinated.",
+        "Swap the caller and play another round."
+      ],
+      "record": "Which step broke down in each round and what you will change next round."
+    },
+    "custom_rotation_call": {
+      "short": "Call and rotate",
+      "title": "Custom game: call the contact, then rotate together",
+      "summary": "Set up a custom game with teammates where one player calls the contact and the others take the shortest route to hold that site.",
+      "steps": [
+        "Agree who makes the call.",
+        "After the call, everyone heads to the contacted site right away and sets up a line of fire.",
+        "Note roughly how many seconds pass from the call until everyone is set.",
+        "Swap the caller and play another round."
+      ],
+      "record": "Roughly how many seconds from the call until everyone was set, each round."
+    },
+    "custom_role_round": {
+      "short": "Role practice",
+      "title": "Custom game: do one job well each round",
+      "summary": "Set up a custom game with teammates, state one job for your role before each round, and check afterwards whether you did it.",
+      "steps": [
+        "Before the round, tell your teammates the one job you will do in your role.",
+        "After the round, check whether you did it.",
+        "If not, say what got in the way.",
+        "Play for 15 minutes."
+      ],
+      "record": "In how many rounds in the 15 minutes you did what you said."
+    },
+    "aimlabs_aim_basics": {
+      "short": "Full warm-up",
+      "title": "Aimlabs playlist: VALORANT Aim Basics",
+      "summary": "Aimlabs' official VALORANT warm-up playlist: 8 one-minute tasks, each run 3 times in a row, covering micro-corrections, flicking, tracking and game-specific tasks.",
+      "steps": [
+        "Search for the playlist name above in Aimlabs and open it.",
+        "Play through the whole playlist in order, about 24 minutes.",
+        "After each task look at the results the app shows and note which tasks were hardest."
+      ],
+      "record": "The result of each task, compared with the previous run.",
+      "where": "Type the playlist name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_micro_2_sphere": {
+      "short": "Micro task",
+      "title": "Aimlabs task: Micro 2 Sphere VALORANT",
+      "summary": "The official article says it trains micro-adjustments and small flicks in a small space.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_microshot": {
+      "short": "Chained micros",
+      "title": "Aimlabs task: Microshot VALORANT",
+      "summary": "The official article says it trains chained micro-corrections on several predictably strafing targets in a long corridor.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_adjustshot": {
+      "short": "Flick, adjust",
+      "title": "Aimlabs task: Adjustshot VALORANT",
+      "summary": "The official articles say it trains a flick followed by a quick correction on two slightly moving targets on a wide wall, so you correct after the first flick.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_headshot_valorant": {
+      "short": "Head flicks",
+      "title": "Aimlabs task: Headshot VALORANT",
+      "summary": "The official article says it trains flicking to four side-to-side moving targets at different depths, simulating catching several enemies who have not noticed your peek.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_angle_track": {
+      "short": "Angle tracking",
+      "title": "Aimlabs task: Angle Track VALORANT",
+      "summary": "The official article says it trains steady tracking and mentions keeping solid crosshair placement as you take angles.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_deepflick_pokeball": {
+      "short": "Multi-angle flicks",
+      "title": "Aimlabs task: Deepflick Pokeball",
+      "summary": "The official article calls it a high-rep drill for crosshair placement in chaotic multi-angle fights, without the noise of a full deathmatch.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_strafe_track": {
+      "short": "Strafe tracking",
+      "title": "Aimlabs task: Strafe Track VALORANT",
+      "summary": "The official article says it trains tracking a single invincible target that changes direction, mimicking opponents strafing in aim duels.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_strafeshot": {
+      "short": "Strafing targets",
+      "title": "Aimlabs task: Strafeshot VALORANT",
+      "summary": "The official article says it recreates some of the harder aiming situations in VALORANT: four targets at different heights that strafe erratically and stop often.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    },
+    "aimlabs_peekshot": {
+      "short": "Hold a corridor",
+      "title": "Aimlabs task: Peekshot VALORANT",
+      "summary": "The official article says it trains reactions and micro-corrections when holding a corridor where enemies can peek from either side.",
+      "steps": [
+        "Search for the task name above in Aimlabs and open it.",
+        "Run it a few times, about 5 minutes in total.",
+        "After each run look at the results the app shows and note where the misses happened."
+      ],
+      "record": "The accuracy or score of each run, compared with the previous one.",
+      "where": "Type the task name shown above into Aimlabs' search box exactly as written. Aimlabs is a free install on Steam, including the mainland China store."
+    }
+  }
+}

@@ -1,0 +1,817 @@
+{
+  "scope": "match",
+  "players": {
+    "Blue Clove": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 1,
+          "family": "awareness",
+          "severity": 0.31,
+          "s": 0.31,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 85.71,
+          "peer": 76.92,
+          "n_total": 14,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 2,
+          "family": "position",
+          "severity": 0.29,
+          "s": 0.29,
+          "primary_metric": "positioning.isolated_death_pct",
+          "value": 58.33,
+          "peer": 50.0,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 23.54
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.24,
+          "s": -0.6,
+          "primary_metric": "economy.desync_pct",
+          "value": 0.0,
+          "peer": 4.55,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 0,
+          "time_ms": 55075,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 1,
+          "time_ms": 125884,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 3,
+          "time_ms": 237438,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 5,
+          "time_ms": 355227,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 6,
+          "time_ms": 422383,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 8,
+          "time_ms": 578524,
+          "event_type": "isolated_death",
+          "value": 40.46,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 8,
+          "time_ms": 584646,
+          "event_type": "isolated_death",
+          "value": 39.52,
+          "other_player": "Red Clove"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 10,
+          "time_ms": 698395,
+          "event_type": "isolated_death",
+          "value": 26.99,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 3,
+          "time_ms": 237438,
+          "event_type": "isolated_death",
+          "value": 26.33,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 1,
+          "time_ms": 125884,
+          "event_type": "isolated_death",
+          "value": 24.48,
+          "other_player": "Red Jett"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Blue Neon": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.97,
+          "s": 2.41,
+          "primary_metric": "economy.desync_pct",
+          "value": 18.18,
+          "peer": 0.0,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 2.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 2,
+          "family": "awareness",
+          "severity": 0.26,
+          "s": 0.26,
+          "primary_metric": "duels.no_return_fire_pct",
+          "value": 84.62,
+          "peer": 76.92,
+          "n_total": 13,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.awareness"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 0,
+          "time_ms": 47206,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 1,
+          "time_ms": 135176,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 2,
+          "time_ms": 176985,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 3,
+          "time_ms": 234233,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "awareness",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 5,
+          "time_ms": 378155,
+          "event_type": "no_return_fire",
+          "value": null,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 8,
+          "time_ms": 561310,
+          "event_type": "solo_buy",
+          "value": 3400.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 1,
+          "time_ms": 118856,
+          "event_type": "solo_buy",
+          "value": 1950.0,
+          "other_player": null
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Blue Sage": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "position",
+          "severity": 0.59,
+          "s": -0.59,
+          "primary_metric": "positioning.isolated_death_pct",
+          "value": 41.67,
+          "peer": 58.33,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 17.09
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        },
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 2,
+          "family": "economy",
+          "severity": 0.24,
+          "s": -0.6,
+          "primary_metric": "economy.desync_pct",
+          "value": 0.0,
+          "peer": 4.55,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        }
+      ],
+      "examples": [],
+      "excluded_match_ids": []
+    },
+    "Blue Tejo": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.24,
+          "s": -0.6,
+          "primary_metric": "economy.desync_pct",
+          "value": 0.0,
+          "peer": 4.55,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        }
+      ],
+      "examples": [],
+      "excluded_match_ids": []
+    },
+    "Blue Yoru": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.48,
+          "s": 1.21,
+          "primary_metric": "economy.desync_pct",
+          "value": 9.09,
+          "peer": 0.0,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 1.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 2,
+          "family": "position",
+          "severity": 0.29,
+          "s": 0.29,
+          "primary_metric": "positioning.isolated_death_pct",
+          "value": 58.33,
+          "peer": 50.0,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 26.57
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 8,
+          "time_ms": 561310,
+          "event_type": "solo_buy",
+          "value": 3150.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 12,
+          "time_ms": 837545,
+          "event_type": "isolated_death",
+          "value": 42.96,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 1,
+          "time_ms": 128553,
+          "event_type": "isolated_death",
+          "value": 38.87,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 7,
+          "time_ms": 494228,
+          "event_type": "isolated_death",
+          "value": 37.15,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 0,
+          "time_ms": 47570,
+          "event_type": "isolated_death",
+          "value": 33.58,
+          "other_player": "Red Jett"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 8,
+          "time_ms": 568605,
+          "event_type": "isolated_death",
+          "value": 31.51,
+          "other_player": "Red Jett"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Clove": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.97,
+          "s": 2.41,
+          "primary_metric": "economy.desync_pct",
+          "value": 18.18,
+          "peer": 0.0,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 1.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 1.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        },
+        {
+          "scope": "match",
+          "kind": "weak",
+          "rank": 2,
+          "family": "position",
+          "severity": 0.43,
+          "s": 0.43,
+          "primary_metric": "positioning.early_death_pct.attack",
+          "value": 16.67,
+          "peer": 8.33,
+          "n_total": 12,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "positioning.teammate_dist_m",
+              "value": 12.93
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.position"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 4,
+          "time_ms": 292312,
+          "event_type": "solo_save",
+          "value": 8750.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 1,
+          "time_ms": 118856,
+          "event_type": "solo_buy",
+          "value": 3850.0,
+          "other_player": null
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 11,
+          "time_ms": 749152,
+          "event_type": "isolated_death",
+          "value": 32.05,
+          "other_player": "Blue Neon"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 3,
+          "time_ms": 246942,
+          "event_type": "early_death_attack",
+          "value": 14.64,
+          "other_player": "Blue Yoru"
+        },
+        {
+          "scope": "match",
+          "family": "position",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 11,
+          "time_ms": 749152,
+          "event_type": "early_death_attack",
+          "value": 8.7,
+          "other_player": "Blue Neon"
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Cypher": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.24,
+          "s": -0.6,
+          "primary_metric": "economy.desync_pct",
+          "value": 0.0,
+          "peer": 4.55,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        }
+      ],
+      "examples": [],
+      "excluded_match_ids": []
+    },
+    "Red Fade": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "strength",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.24,
+          "s": -0.6,
+          "primary_metric": "economy.desync_pct",
+          "value": 0.0,
+          "peer": 4.55,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 0.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        }
+      ],
+      "examples": [],
+      "excluded_match_ids": []
+    },
+    "Red Jett": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.48,
+          "s": 1.21,
+          "primary_metric": "economy.desync_pct",
+          "value": 9.09,
+          "peer": 0.0,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 1.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 0.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 1,
+          "time_ms": 118856,
+          "event_type": "solo_buy",
+          "value": 4000.0,
+          "other_player": null
+        }
+      ],
+      "excluded_match_ids": []
+    },
+    "Red Reyna": {
+      "ranked": [
+        {
+          "scope": "match",
+          "kind": "problem",
+          "rank": 1,
+          "family": "economy",
+          "severity": 0.48,
+          "s": 1.21,
+          "primary_metric": "economy.desync_pct",
+          "value": 9.09,
+          "peer": 0.0,
+          "n_total": 11,
+          "matches": 1,
+          "recurrence": 1.0,
+          "supporting": [],
+          "context": [
+            {
+              "metric_id": "economy.solo_buys",
+              "value": 0.0
+            },
+            {
+              "metric_id": "economy.solo_saves",
+              "value": 1.0
+            }
+          ],
+          "match_ids": [
+            "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0"
+          ],
+          "excluded_match_ids": [],
+          "message_key": "problem.economy"
+        }
+      ],
+      "examples": [
+        {
+          "scope": "match",
+          "family": "economy",
+          "match_id": "1ec8306c-f9a5-4c61-90d3-3f978cf7f3f0",
+          "round_number": 2,
+          "time_ms": 172196,
+          "event_type": "solo_save",
+          "value": 6700.0,
+          "other_player": null
+        }
+      ],
+      "excluded_match_ids": []
+    }
+  }
+}

@@ -1,0 +1,88 @@
+class_name,shape,radius_m,length_m,point_source,active_field,source,note
+GameObject_Breach_4_FusionBlast_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Breach_E_SweetSpotFissure_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Breach_X_Shockwave_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Projectile_Breach_Q_ThroughWalls_Flash_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Sarge_4_Smoke_ProductionNEW_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Patch_Sarge_Q_Molotov_Production_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Sarge_X_OrbitalStrike_Production_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Deadeye_E_Trap_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Smonk_NewSmoke_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Smonk_Q_DecayExplosion_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Gumshoe_4_TripWire_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Gumshoe_Q_CageTrap_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Zone_Gumshoe_Q_Cage_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Pawn_Gumshoe_E_PossessableCamera_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Gumshoe_X_InterrogateHat_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Patch_Cable_4_NetToss_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_StealthingTrap_SoundSensor_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_CableJamRoot_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_BountyHunter_E_LoSReveal_Source_Reactivate_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_BountyHunter_4_WolfHound_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Q_BountyHunter_Tether_SphereExpansion_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_BountyHunter_X_WaveForm_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Patch_Aggrobot_C_ExplodeyPatch_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Projectile_E_Aggrobot_OrbSpawner_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_Aggrobot_SeekerNade_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Pawn_Aggrobot_RollyPolly_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Mage_E_WorldSmoke_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Mage_Q_WallManager_C,line,,,MulticastAddAnchor.Translation,,measured,decoded wall points in wire order
+GameObject_Mage_4_SplashGrenade_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Mage_X_TidalWave_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Projectile_Paprika_Q_RedirectFlash_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Projectile_Paprika_Q_RedirectFlash_Underhand_C,point,,,,,approx,actor lifetime incl. player-delayed pop; not blind duration
+GameObject_Paprika_4_PullBlast_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Paprika_E_RedirectPullArea_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Paprika_X_LevitateZone_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Sequoia_4_MovingCover_C,line,,5,,,approx,approximate drawing length only; decoded points unavailable; spawn yaw or point fallback
+GameObject_Sequoia_4_MovingCover_Slower_C,line,,5,,,approx,approximate drawing length only; decoded points unavailable; spawn yaw or point fallback
+GameObject_Wushu_4_SmokeZone_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Projectile_C_Grenadier_Flash_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Projectile_C_Grenadier_Flash_Underhand_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Gameobject_Grenadier_E_SuppressionPulse_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Projectile_Grenadier_Q_SemtexBasic_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Pawn_Killjoy_E_Turret_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_Killjoy_Q_StealthAlarmbot_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Projectile_Killjoy_4_RemoteBees_MultiDetonate_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Killjoy_4_BeeSwarm_Damage_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Killjoy_X_Bomb_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Iris_E_Smoke_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Thumper_Concuss_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Thumper_Heal_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Sprinter_4_Tunnel_C,line,,50,,,approx,approximate drawing length only; decoded points unavailable; spawn yaw or point fallback
+GameObject_Sprinter_Q_ElectricSphere_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Zone_Wraith_4_Smoke_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Projectile_Wraith_Q_NearsightMissile_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Intention_Wraith_X_GlobalTeleport_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Patch_Phoenix_MolotovFire_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Projectile_Phoenix_E_FlareCurve_Synced_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Projectile_Phoenix_E_FlareCurve_Synced_Right_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Phoenix_Q_FlameWallManager_Production_C,line,,,MulticastAddSmokeScreenPoint.Translation,,measured,decoded wall points in wire order
+Projectile_Clay_4_Projectile_Primary_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Clay_Q_Explosion_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Projectile_Clay_X_Rocket_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Vampire_4_NearsightAOE_Source_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Thorne_E_Wall_Fortifying_C,line,,,wall_segment,,measured,same-tick segment spawn positions; individual segment close
+Patch_Thorne_4_SlowField_Production_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Guide_E_HawkFlash_FlashSource_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_Guide_Q_PossessableScout_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_Guide_X_Pack_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Hunter_Q_SonarBolt_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_Hunter_E_Drone_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Hunter_4_ExplosiveBolt_Explosion_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Pawn_Cashew_4_Spider_LockOn_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Cashew_Q_ShellShockGrenade_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Cashew_E_AirStrikeMortar_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Cashew_X_SegmentManager_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Pine_Q_SeizeTrap_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_Pine_E_RadEater_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Pandemic_4_SmokeZone_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Pandemic_E_SmokeScreenManager_C,line,,,MulticastAddSmokeScreenPoint.Translation,WallActivated,measured,decoded wall points in wire order
+Patch_Pandemic_AcidMolotov_NewMolotov_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Patch_Pandemic_X_Circular_C,circle,4.3,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Nox_StealthingTrap_Flash_2_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+GameObject_Nox_WallTrap_C,line,,8,,,approx,approximate drawing length only; decoded points unavailable; spawn yaw or point fallback
+Patch_Nox_BarbedWire_C,circle,4.2,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+GameObject_Terra_C_TimeSlowGrenade_Explosion_C,circle,3.5,,,,approx,design drawing radius from mockup UTIL_R; not decoded or measured
+Projectile_Stealth_Q_BounceFlash_C,point,,,,,approx,symbol at counted actor position; effect extent unverified
+Pawn_Stealth_4_Decoy_V2_C,point,,,,,approx,symbol at counted actor position; effect extent unverified

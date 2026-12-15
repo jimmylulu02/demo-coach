@@ -1,0 +1,163 @@
+{
+ "contract": "2.1",
+ "language": "zh-CN",
+ "summary": "两场 M1 13 比 8 赢，M2 3 比 13 输。最要紧的是 12 次进点里有 6 次空手进点，其次是 8 次下包里有 4 次下包后没人留技能。技能交完马上进点这点做得好，继续保持。",
+ "issues": [
+  {
+   "principle": "entry_not_dry",
+   "title": "等技能先出再进点",
+   "observed": "两场一共 12 次有人带头进点，6 次第一个人进点前没有队友交技能，自己也没交。\nM2 第 1 回合我方芮娜 1:25 进 B 点，M2 第 6 回合 1:28 进 B 点，进点前都没有队友技能。\nM1 第 13 回合我方捷风 1:31 进 A 点也是一样。",
+   "why": "第一个人进去时没有技能帮他，等于一个人对几个人，倒下后队友也来不及接上。",
+   "steps": [
+    "进点前说好谁第一个进、谁给他交技能",
+    "让控场或先锋先把技能交进点，第一个人再跟着进",
+    "停在点外等队友技能，没人能交就别一个人冲"
+   ],
+   "fix_you": "你（暮蝶）在 M1 有 3 次给进点的人交了技能，M2 一次都没有。进点前先把技能交进点，再让第一个人进。",
+   "evidence": [
+    {
+     "match": "M2",
+     "round": 1,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M2",
+     "round": 5,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M2",
+     "round": 6,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "entry.dry"
+    },
+    {
+     "match": "M1",
+     "round": 14,
+     "fact": "entry.dry"
+    }
+   ],
+   "replay": {
+    "match": "M2",
+    "round": 1,
+    "fact": "entry.dry"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "postplant_keep_util",
+   "title": "下包后留一个技能",
+   "observed": "两场下包 8 次，有 4 次下包后到回合结束都没人再交技能。\nM1 第 19 回合 B 点 1:07 下包，之后没交技能。\nM1 第 20 回合 A 点 1:12 下包，M2 第 12 回合 B 点 0:58 下包，同样没再交技能。",
+   "why": "下包后真正的对抗是对面来拆包，那时手里还有技能，才有东西可以用。",
+   "steps": [
+    "下包前说好谁留一个技能到下包后",
+    "听到拆包声或看到人再交，不要提前全交完"
+   ],
+   "fix_you": "你（暮蝶）在 M1 下包后交技能 4 次里只有 1 次：下包后至少留一个技能。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 19,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M1",
+     "round": 20,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M2",
+     "round": 3,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M2",
+     "round": 12,
+     "fact": "plant.post_util"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 19,
+    "fact": "plant.post_util"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [
+  {
+   "principle": "exec_chain_tight",
+   "title": "技能交完马上进点",
+   "observed": "两场 5 次有技能配合的进点里，4 次最后一个技能交完很快就有人进去，中位 1.6 秒。M1 第 15 回合我方暮蝶的烟交出后 1.6 秒，捷风就进了 B 点。",
+   "why": "技能刚交完就进去，正好趁它还管用的时候打。",
+   "keep": [
+    "技能一落地就跟着进点",
+    "交技能的人出手时喊一声，进点的人跟上"
+   ],
+   "you": "你（暮蝶）在 M1 有 3 次给进点的人交了技能。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 15,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 16,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 20,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M2",
+     "round": 4,
+     "fact": "entry.support_last_s"
+    }
+   ]
+  },
+  {
+   "principle": "def_setup_cover",
+   "title": "防守开局两个点都有人",
+   "observed": "M1 防守 12 回合，每回合开局检查时两个点都还有人守着。",
+   "why": "开局每个点都有人，对面往哪边来，守点的人就能早点报出来，给队友留出转点的时间。",
+   "keep": [
+    "看到或听到对面进点再转点，不要提前走"
+   ],
+   "you": null,
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 2,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M1",
+     "round": 3,
+     "fact": "def.empty15"
+    }
+   ]
+  }
+ ],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "进点前先喊谁第一个进，技能交了再进"
+  },
+  {
+   "issue": 1,
+   "text": "下包后至少留一个技能，等对面来拆再交"
+  }
+ ]
+}

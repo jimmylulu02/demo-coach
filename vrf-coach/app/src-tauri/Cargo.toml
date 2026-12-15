@@ -1,0 +1,61 @@
+[package]
+name = "demo-coach"
+version = "1.0.0-rc.1"
+license = "Apache-2.0"
+edition = "2021"
+rust-version = "1.86"
+default-run = "demo-coach"
+
+[features]
+coach-eval = ["dep:libc"]
+
+[[bin]]
+name = "coach-eval"
+path = "src/bin/coach-eval.rs"
+required-features = ["coach-eval"]
+test = false
+
+[build-dependencies]
+tauri-build = { version = "=2.6.3", features = [] }
+
+[dependencies]
+demo-coach-engine = { path = "../../engine" }
+tauri = { version = "=2.11.6", features = [] }
+tauri-plugin-dialog = "=2.7.3"
+# Manual update check only (Settings → About); 2.13+ needs Tauri 2.12 (P6-1 decision).
+tauri-plugin-updater = "=2.12.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+tokio = { version = "1", features = ["time", "sync", "macros", "net", "io-util"] }
+tokio-util = "0.7"
+futures-util = "0.3"
+sha2 = "0.10"
+regex = "1"
+jsonschema = { version = "0.29", default-features = false }
+icu_normalizer = { version = "=2.2.0", default-features = false, features = ["compiled_data"] }
+keyring = { version = "3", features = ["apple-native", "windows-native"] }
+zeroize = "1"
+httpdate = "1"
+# One-time ids for the Windows PDF print page.
+getrandom = "0.3"
+
+tempfile = "3"
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", optional = true }
+
+# Windows PDF export: WebView2 PrintToPdf (`report_pdf_windows.rs`); the versions Tauri 2.11.6 already uses.
+[target.'cfg(windows)'.dependencies]
+webview2-com = "=0.38.2"
+windows-core = "0.61"
+
+[profile.release]
+strip = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+# Updater tests: a mock app and a throwaway signing key pair (never a real key).
+tauri = { version = "=2.11.6", features = ["test"] }
+minisign = "0.7"
+base64 = "0.22"

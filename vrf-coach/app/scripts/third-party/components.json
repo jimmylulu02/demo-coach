@@ -1,0 +1,160 @@
+{
+  "_about": "Hand-kept inputs for scripts/third-party.mjs. duckdb: the C/C++ libraries libduckdb-sys compiles into the app (its manifest.json, base + core_functions + parquet + json); the generator fails if that set changes. header: files in the bundled duckdb.tar.gz whose leading comments are copied; standard: texts from third-party/licenses (SPDX license-list-data, Apache-2.0 from apache.org); upstream: license / NOTICE files of the original project that the bundled copy does not carry (fetched 2026-12-13 from the url given). notices: further texts the generator copies and checks: extract file (whole file), leading (leading comment) or block (the comment holding marker), from path in the DuckDB archive (only files this build compiles) or, with crate + version, from that crate in the cargo registry; every require line must be in the copied text, otherwise the run fails. duckdbSrc: code from other projects inside DuckDB's own src/ folder. crateNotices: notices that a crate's license file points to but its top-level license files do not hold. vrfkitExtra: C code built into vrfkit by a -sys crate, listed as its own entry. duckdbCopyrightsReviewed: copyright lines in the compiled DuckDB sources that are not copied word for word, with the reason the texts cover them.",
+  "duckdbVersion": "v1.4.5",
+  "duckdb": [
+    { "dir": "brotli", "name": "Brotli", "license": "MIT", "url": "https://github.com/google/brotli", "header": ["third_party/brotli/include/brotli/shared_dictionary.h"], "standard": ["MIT"] },
+    { "dir": "concurrentqueue", "name": "moodycamel::ConcurrentQueue", "license": "BSD-2-Clause AND Zlib", "url": "https://github.com/cameron314/concurrentqueue", "header": ["third_party/concurrentqueue/concurrentqueue.h", "third_party/concurrentqueue/lightweightsemaphore.h"], "standard": ["Zlib"], "notices": [{ "path": "third_party/concurrentqueue/lightweightsemaphore.h", "extract": "block", "marker": "Copyright (c) 2015 Jeff Preshing", "require": ["Copyright (c) 2015 Jeff Preshing", "This notice may not be removed or altered from any source distribution"] }] },
+    { "dir": "fast_float", "name": "fast_float", "license": "MIT", "url": "https://github.com/fastfloat/fast_float", "header": ["third_party/fast_float/fast_float/fast_float.h"] },
+    { "dir": "fastpforlib", "name": "FastPFor", "license": "Apache-2.0", "url": "https://github.com/lemire/FastPFor", "header": ["third_party/fastpforlib/bitpacking.h"], "standard": ["Apache-2.0"] },
+    { "dir": "fmt", "name": "{fmt}", "license": "MIT", "url": "https://github.com/fmtlib/fmt", "header": ["third_party/fmt/include/fmt/format.h"] },
+    { "dir": "fsst", "name": "FSST", "license": "MIT", "url": "https://github.com/cwida/fsst", "header": ["third_party/fsst/fsst.h"] },
+    { "dir": "httplib", "name": "cpp-httplib", "license": "MIT", "url": "https://github.com/yhirose/cpp-httplib", "header": ["third_party/httplib/httplib.hpp"], "standard": ["MIT"] },
+    { "dir": "hyperloglog", "name": "HyperLogLog (from Redis)", "license": "BSD-3-Clause", "url": "https://github.com/redis/redis", "header": ["third_party/hyperloglog/hyperloglog.cpp", "third_party/hyperloglog/sds.cpp"] },
+    { "dir": "jaro_winkler", "name": "JaroWinkler", "license": "MIT", "url": "https://github.com/maxbachmann/JaroWinkler", "header": ["third_party/jaro_winkler/jaro_winkler.hpp"], "standard": ["MIT"] },
+    { "dir": "libpg_query", "name": "libpg_query (PostgreSQL parser)", "license": "BSD-3-Clause AND PostgreSQL", "url": "https://github.com/pganalyze/libpg_query", "header": ["third_party/libpg_query/src_backend_nodes_makefuncs.cpp"], "standard": ["PostgreSQL"], "upstream": ["libpg_query-LICENSE"] },
+    { "dir": "lz4", "name": "LZ4", "license": "BSD-2-Clause", "url": "https://github.com/lz4/lz4", "header": ["third_party/lz4/lz4.cpp"] },
+    { "dir": "mbedtls", "name": "Mbed TLS", "license": "Apache-2.0 OR GPL-2.0-or-later (used under Apache-2.0)", "url": "https://github.com/Mbed-TLS/mbedtls", "header": ["third_party/mbedtls/include/mbedtls/pem.h"], "standard": ["Apache-2.0"] },
+    { "dir": "miniz", "name": "miniz", "license": "MIT", "url": "https://github.com/richgel999/miniz", "header": ["third_party/miniz/miniz.cpp"], "notices": [{ "path": "third_party/miniz/miniz.cpp", "extract": "block", "marker": "Copyright 2016 Martin Raiber", "require": ["Copyright 2016 Martin Raiber", "The above copyright notice and this permission notice shall be included"] }] },
+    { "dir": "parquet", "name": "Apache Parquet Format (generated Thrift types)", "license": "Apache-2.0", "url": "https://github.com/apache/parquet-format", "header": [], "standard": ["Apache-2.0"], "upstream": ["parquet-format-NOTICE"] },
+    { "dir": "pcg", "name": "PCG Random", "license": "Apache-2.0 OR MIT (used under MIT)", "url": "https://github.com/imneme/pcg-cpp", "header": ["third_party/pcg/pcg_random.hpp"], "standard": ["MIT"] },
+    { "dir": "pdqsort", "name": "pdqsort", "license": "Zlib", "url": "https://github.com/orlp/pdqsort", "header": ["third_party/pdqsort/pdqsort.h"] },
+    { "dir": "re2", "name": "RE2", "license": "BSD-3-Clause", "url": "https://github.com/google/re2", "header": ["third_party/re2/re2/re2.h"], "standard": ["BSD-3-Clause"], "notices": [{ "path": "third_party/re2/util/rune.cc", "extract": "leading", "require": ["Copyright (c) 2002 by Lucent Technologies", "provided that this entire notice is included in all copies of any software which is or includes a copy or modification of this software and in all copies of the supporting documentation for such software"] }] },
+    { "dir": "ska_sort", "name": "ska_sort", "license": "BSL-1.0", "url": "https://github.com/skarupke/ska_sort", "header": ["third_party/ska_sort/ska_sort.hpp"], "standard": ["BSL-1.0"] },
+    { "dir": "skiplist", "name": "skiplist", "license": "MIT", "url": "https://github.com/paulross/skiplist", "header": ["third_party/skiplist/Node.h"] },
+    { "dir": "snappy", "name": "Snappy", "license": "BSD-3-Clause", "url": "https://github.com/google/snappy", "header": ["third_party/snappy/snappy.h"] },
+    { "dir": "tdigest", "name": "t-digest", "license": "Apache-2.0", "url": "https://github.com/derrickburns/tdigest", "header": ["third_party/tdigest/t_digest.hpp"], "standard": ["Apache-2.0"] },
+    { "dir": "thrift", "name": "Apache Thrift (C++ library)", "license": "Apache-2.0", "url": "https://github.com/apache/thrift", "header": ["third_party/thrift/thrift/transport/PlatformSocket.h"], "standard": ["Apache-2.0"], "upstream": ["thrift-NOTICE"] },
+    { "dir": "utf8proc", "name": "utf8proc", "license": "MIT (plus the Unicode data license in its LICENSE.md)", "url": "https://github.com/JuliaStrings/utf8proc", "header": ["third_party/utf8proc/include/utf8proc.hpp"], "upstream": ["utf8proc-LICENSE.md"] },
+    { "dir": "vergesort", "name": "vergesort", "license": "MIT", "url": "https://github.com/Morwenn/vergesort", "header": ["third_party/vergesort/vergesort.h"], "notices": [{ "path": "third_party/vergesort/detail/insertion_sort.h", "extract": "leading", "require": ["Copyright (c) 2015 Orson Peters", "This notice may not be removed or altered from any source distribution"] }] },
+    { "dir": "yyjson", "name": "yyjson", "license": "MIT", "url": "https://github.com/ibireme/yyjson", "header": ["third_party/yyjson/include/yyjson.hpp"] },
+    { "dir": "zstd", "name": "Zstandard 1.5.6", "license": "BSD-3-Clause OR GPL-2.0-only (used under BSD-3-Clause)", "url": "https://github.com/facebook/zstd", "header": ["third_party/zstd/include/zstd.h"], "notices": [
+      { "crate": "zstd-sys", "version": "2.0.16+zstd.1.5.7", "path": "zstd/LICENSE", "label": "Zstandard LICENSE (BSD text, as shipped with zstd 1.5.7 in the zstd-sys crate)", "extract": "file", "require": ["Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.", "Redistributions in binary form must reproduce the above copyright notice"] },
+      { "path": "third_party/zstd/common/xxhash.cpp", "extract": "leading", "require": ["Copyright (c) 2012-2020, Yann Collet, Facebook, Inc."] },
+      { "path": "third_party/zstd/common/threading.cpp", "extract": "leading", "require": ["Copyright (c) 2016 Tino Reichardt"] },
+      { "path": "third_party/zstd/dict/divsufsort.cpp", "extract": "leading", "require": ["Copyright (c) 2003-2008 Yuta Mori All Rights Reserved.", "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."] }
+    ] }
+  ],
+  "duckdbSrc": [
+    { "name": "robin-hood-hashing (hash functions in DuckDB src/common)", "license": "MIT", "url": "https://github.com/martinus/robin-hood-hashing", "standard": ["MIT"], "note": "DuckDB's hash and checksum functions use code from robin-hood-hashing 3.11.5. Its MIT license (standard text below) applies with the copyright line in the comments: Copyright (c) 2018-2021 Martin Ankerl.", "notices": [
+      { "path": "src/common/types/hash.cpp", "extract": "block", "marker": "Martin Ankerl", "require": ["MIT License Copyright (c) 2018-2021 Martin Ankerl"] },
+      { "path": "src/common/checksum.cpp", "extract": "block", "marker": "Martin Ankerl", "require": ["MIT License", "Copyright (c) 2018-2021 Martin Ankerl"] }
+    ] },
+    { "name": "Merge sort tree for window functions (salesforce.com, in DuckDB src/include)", "license": "MIT", "url": "https://github.com/duckdb/duckdb/blob/v1.4.5/src/include/duckdb/execution/merge_sort_tree.hpp", "notices": [
+      { "path": "src/include/duckdb/execution/merge_sort_tree.hpp", "extract": "block", "marker": "salesforce.com", "require": ["Copyright 2022 salesforce.com, inc.", "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."] }
+    ] },
+    { "name": "Apache Arrow nanoarrow (in DuckDB src/common/adbc and src/common/arrow)", "license": "Apache-2.0", "url": "https://github.com/apache/arrow-nanoarrow", "standard": ["Apache-2.0"], "note": "The Apache Software Foundation header in these files points to a NOTICE file; DuckDB's source carries none for this code, so the project's NOTICE.txt (apache/arrow-nanoarrow, main, read 2026-12-13) is included.", "upstream": ["arrow-nanoarrow-NOTICE"], "notices": [
+      { "path": "src/include/duckdb/common/arrow/nanoarrow/nanoarrow.h", "extract": "leading", "require": ["Licensed to the Apache Software Foundation (ASF) under one", "Version 2.0"] }
+    ] },
+    { "name": "Apache Arrow ADBC (driver manager and headers in DuckDB src/common/adbc)", "license": "Apache-2.0", "url": "https://github.com/apache/arrow-adbc", "standard": ["Apache-2.0"], "note": "The Apache Software Foundation header in these files points to a NOTICE file; DuckDB's source carries none for this code, so the project's NOTICE.txt (apache/arrow-adbc, main, read 2026-12-13) is included.", "upstream": ["arrow-adbc-NOTICE"], "notices": [
+      { "path": "src/common/adbc/driver_manager.cpp", "extract": "leading", "require": ["Licensed to the Apache Software Foundation (ASF) under one", "Version 2.0"] }
+    ] },
+    { "name": "MD5 (Colin Plumb, via the SQLite test library, in DuckDB src/common/crypto)", "license": "Public domain", "url": "https://github.com/duckdb/duckdb/blob/v1.4.5/src/common/crypto/md5.cpp", "notices": [
+      { "path": "src/common/crypto/md5.cpp", "extract": "block", "marker": "no copyright is claimed", "require": ["written by Colin Plumb in 1993, no copyright is claimed", "This code is in the public domain"] }
+    ] }
+  ],
+  "crateNotices": [
+    { "crate": "regex-syntax", "version": "0.8.11", "path": "src/unicode_tables/LICENSE-UNICODE", "extract": "file", "require": ["Copyright © 1991-2018 Unicode, Inc. All rights reserved.", "this copyright and permission notice appear in associated Documentation"] },
+    { "crate": "ring", "version": "0.17.14", "path": "src/polyfill/once_cell/LICENSE-MIT", "extract": "file", "require": ["Permission is hereby granted, free of charge"] },
+    { "crate": "ring", "version": "0.17.14", "path": "src/polyfill/once_cell/LICENSE-APACHE", "extract": "file", "require": ["Apache License", "Version 2.0, January 2004"] },
+    { "crate": "ring", "version": "0.17.14", "path": "third_party/fiat/LICENSE", "extract": "file", "require": ["Copyright 2015-2020 the fiat-crypto authors (see the AUTHORS file)"] }
+  ],
+  "vrfkitExtra": [
+    { "name": "Zstandard C library (compiled into vrfkit by zstd-sys)", "version": "1.5.7", "license": "BSD-3-Clause OR GPL-2.0-only (used under BSD-3-Clause)", "url": "https://github.com/facebook/zstd", "notices": [
+      { "crate": "zstd-sys", "version": "2.0.16+zstd.1.5.7", "path": "zstd/LICENSE", "label": "Zstandard LICENSE (BSD text, as shipped with zstd 1.5.7 in the zstd-sys crate)", "extract": "file", "require": ["Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.", "Redistributions in binary form must reproduce the above copyright notice"] }
+    ] }
+  ],
+  "duckdbCopyrightsReviewed": {
+    "_about": "Filled from the generator's sweep (every copyright line in the comments of the files DuckDB compiles): lines not copied word for word, each with why the texts cover it. Reviewed 2026-12-13 (P6-1b-fix).",
+    "Copyright 2016 Google Inc. All Rights Reserved.": "Brotli: Google is the holder named in brotli's own header, which is copied with its MIT notice; other years of the same holder.",
+    "Copyright 2013 Google Inc. All Rights Reserved.": "Brotli: Google is the holder named in brotli's own header, which is copied with its MIT notice; other years of the same holder.",
+    "Copyright 2015 Google Inc. All Rights Reserved.": "Brotli: Google is the holder named in brotli's own header, which is copied with its MIT notice; other years of the same holder.",
+    "Copyright 2014 Google Inc. All Rights Reserved.": "Brotli: Google is the holder named in brotli's own header, which is copied with its MIT notice; other years of the same holder.",
+    "Copyright 2010 Google Inc. All Rights Reserved.": "Brotli: Google is the holder named in brotli's own header, which is copied with its MIT notice; other years of the same holder.",
+    "Copyright 2018 Google Inc. All Rights Reserved.": "Brotli: Google is the holder named in brotli's own header, which is copied with its MIT notice; other years of the same holder.",
+    "Copyright 2022 Google Inc. All Rights Reserved.": "Brotli: Google is the holder named in brotli's own header, which is copied with its MIT notice; other years of the same holder.",
+    "Copyright (c) 2012 - 2016, Victor Zverovich": "{fmt}: same holder as the copied format.h notice (Copyright (c) 2012 - present, Victor Zverovich) with fmt's MIT text.",
+    "Copyright (c) 2003-2017, PostgreSQL Global Development PGGroup": "libpg_query: the PostgreSQL Global Development Group (DuckDB spells it PGGroup in some files); the PostgreSQL license text is included; other years.",
+    "Copyright (c) 2014-2017, PostgreSQL Global Development PGGroup": "libpg_query: the PostgreSQL Global Development Group (DuckDB spells it PGGroup in some files); the PostgreSQL license text is included; other years.",
+    "Copyright (c) 1996-2015, PostgreSQL Global Development PGGroup": "libpg_query: the PostgreSQL Global Development Group (DuckDB spells it PGGroup in some files); the PostgreSQL license text is included; other years.",
+    "Copyright (c) 1996-2018, PostgreSQL Global Development Group": "libpg_query: the PostgreSQL Global Development Group (DuckDB spells it PGGroup in some files); the PostgreSQL license text is included; other years.",
+    "Copyright (C) 1984, 1989, 1990, 2000, 2001, 2002, 2003, 2004, 2005, 2006": "libpg_query gram.hpp: Bison 2.3 parser skeleton (Free Software Foundation); the Bison special exception in the file lets the generated parser be distributed under any terms, so no GPL text is owed.",
+    "Copyright 2014-2017 Melissa O'Neill <oneill@pcg-random.org>,": "PCG Random: same holder as the copied pcg_random.hpp notice (2014-2019) and the MIT text naming Melissa O'Neill and PCG Project contributors.",
+    "Copyright 2023 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2016 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2008 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2007 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2009 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2006-2007 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2006 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2018 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2010 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2004 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 2001-2010 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright 1999-2005 The RE2 Authors.  All Rights Reserved.": "RE2: the same holder (The RE2 Authors) as in the copied re2.h header, under RE2's BSD-3-Clause license; other years.",
+    "Copyright (c) 2017-2023 Paul Ross": "skiplist: same holder as the copied Node.h notice (Copyright (c) 2015-2023 Paul Ross) with its MIT text.",
+    "Copyright (c) 2017 Paul Ross. All rights reserved.": "skiplist: same holder as the copied Node.h notice (Copyright (c) 2015-2023 Paul Ross) with its MIT text.",
+    "Copyright 2008 Google Inc. All Rights Reserved.": "Snappy: Google is the holder named in snappy.h, which is copied with its BSD-3-Clause license; other years.",
+    "Copyright 2011 Google Inc. All Rights Reserved.": "Snappy: Google is the holder named in snappy.h, which is copied with its BSD-3-Clause license; other years.",
+    "Copyright 2005 Google Inc. All Rights Reserved.": "Snappy: Google is the holder named in snappy.h, which is copied with its BSD-3-Clause license; other years.",
+    "copyright statement in the file \"utf8proc_data.c\".": "Not a copyright line: utf8proc.cpp refers to its data file's notice; utf8proc's LICENSE.md (MIT and the Unicode data license) is included.",
+    "Copyright (c) 2015-2016 Morwenn <morwenn29@hotmail.fr>": "vergesort: same holder as the copied vergesort.h notice (Copyright (c) 2015-2020 Morwenn) with its MIT text."
+  },
+  "fonts": [
+    { "name": "Chakra Petch (Latin, weights 500 / 600 / 700, WOFF2 from Fontsource)", "versionFrom": "@fontsource/chakra-petch", "license": "OFL-1.1", "url": "https://github.com/m4rc1e/Chakra-Petch", "file": "app/src/assets/fonts/OFL.txt" }
+  ],
+  "installer": {
+    "_about": "What the Windows installer holds besides the app's own files and crates. The Tauri bundler downloads NSIS and nsis_tauri_utils itself, at versions fixed by the Tauri CLI: a different @tauri-apps/cli in package-lock.json fails the run until these entries are checked again against that CLI's bundler (crates/tauri-bundler/src/bundle/windows/nsis/mod.rs, installer.nsi). Not listed, with the reason: the Microsoft C/C++ runtime is linked statically (STATIC_VCRUNTIME, +crt-static) under the Visual Studio license, which asks for no notice; the Universal C Runtime is part of Windows; the WebView2 Runtime is not shipped (webviewInstallMode downloadBootstrapper downloads Microsoft's bootstrapper when needed); FileAssociation.nsh adds no code (the app registers no file types). Upstream files: fetched 2026-12-13 from the url given, line endings and trailing spaces normalized.",
+    "tauriCli": "2.12.4",
+    "entries": [
+      {
+        "name": "NSIS (installer and uninstaller: LZMA stub, Modern UI 2, English and Simplified Chinese language files, System, nsDialogs, StartMenu and NSISdl plug-ins)",
+        "version": "3.13",
+        "license": "Zlib AND CPL-1.0 (LZMA module, with a linking exception)",
+        "url": "https://nsis.sourceforge.io/",
+        "note": "The Tauri bundler builds the installer with NSIS 3.13 (tauri-apps/binary-releases nsis-3.13.zip, SHA-1 DB14F8AF2EA346B786C6AE19343F61AAF5E09B8E). The LZMA decompressor in the installer is NSIS's, unchanged; its source code is available from the NSIS project under the Common Public License 1.0: https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/",
+        "notices": [
+          { "file": "nsis-3.13-COPYING", "label": "NSIS 3.13 COPYING", "require": ["Copyright (C) 1999-2026 Contributors", "The LZMA compression module for NSIS is licensed under the Common Public License version 1.0.", "SPECIAL EXCEPTION FOR LZMA COMPRESSION MODULE", "states that source code for the Program is available from such Contributor"] },
+          { "file": "nsis-3.13-ModernUI2-License.txt", "label": "NSIS 3.13 Docs/Modern UI 2/License.txt", "require": ["Copyright \u00a9 2002-2026 Joost Verburg"] },
+          { "file": "nsis-3.13-NSISdl-License.txt", "label": "NSIS 3.13 Docs/NSISdl/License.txt", "require": ["Copyright (C) 2001-2002 Yaroslav Faybishenko & Justin Frankel"] }
+        ]
+      },
+      {
+        "name": "nsis_tauri_utils (NSIS plug-in of the Tauri installer)",
+        "version": "0.5.3",
+        "license": "MIT OR Apache-2.0",
+        "url": "https://github.com/tauri-apps/nsis-tauri-utils",
+        "note": "Downloaded by the Tauri bundler (nsis_tauri_utils.dll 0.5.3, SHA-1 75197FEE3C6A814FE035788D1C34EAD39349B860). It is built from the Rust crates windows-sys 0.61, windows-link 0.2 and semver 1.0; their license texts are under the app's crates.",
+        "notices": [
+          { "file": "nsis_tauri_utils-0.5.3-LICENSE_MIT", "label": "nsis-tauri-utils LICENSE_MIT", "require": ["Copyright (c) 2019 - 2022 Tauri Programme within The Commons Conservancy"] },
+          { "file": "nsis_tauri_utils-0.5.3-LICENSE_APACHE-2.0", "label": "nsis-tauri-utils LICENSE_APACHE-2.0", "require": ["Apache License", "Version 2.0, January 2004"] }
+        ],
+        "alsoUses": [
+          { "crate": "windows-sys", "version": "0.61.2" },
+          { "crate": "windows-link", "version": "0.2.1" },
+          { "crate": "semver", "version": "1.0.28" }
+        ]
+      },
+      {
+        "name": "Tauri installer template (NSIS script and translations of tauri-bundler)",
+        "version": "2.10.4",
+        "license": "Apache-2.0 OR MIT",
+        "url": "https://github.com/tauri-apps/tauri/tree/tauri-cli-v2.12.4/crates/tauri-bundler/src/bundle/windows/nsis",
+        "notices": [
+          { "file": "tauri-bundler-2.10.4-License-MIT.md", "label": "tauri-bundler License-MIT.md", "require": ["Copyright 2017 Cargo-Bundle developers", "Copyright (c) 2017 - Present Tauri Apps Contributors"] },
+          { "file": "tauri-bundler-2.10.4-License-Apache.md", "label": "tauri-bundler License-Apache.md", "require": ["Copyright 2017 Cargo-Bundle developers", "Apache License"] }
+        ]
+      },
+      {
+        "name": "Microsoft Edge WebView2 loader (WebView2LoaderStatic.lib, linked into the app by webview2-com-sys)",
+        "version": "1.0.3650.58",
+        "license": "BSD-3-Clause (Microsoft WebView2 SDK license)",
+        "url": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3650.58",
+        "note": "webview2-com-sys 0.38.2 links Microsoft's static WebView2 loader from the Microsoft.Web.WebView2 1.0.3650.58 SDK package; the crate does not carry the SDK's license, so it is copied here from that package.",
+        "check": { "crate": "webview2-com-sys", "version": "0.38.2", "path": "x64/WebView2LoaderStatic.lib", "sha256": "0659b741bde6348d4c4a6ec4ceb9af50e3d0048ed9cd3c8659bccbb61fde55ee" },
+        "notices": [
+          { "file": "Microsoft.Web.WebView2-1.0.3650.58-LICENSE.txt", "label": "Microsoft.Web.WebView2 1.0.3650.58 LICENSE.txt", "require": ["Copyright (C) Microsoft Corporation. All rights reserved.", "Redistributions in binary form must reproduce the above copyright notice"] }
+        ]
+      }
+    ]
+  }
+}

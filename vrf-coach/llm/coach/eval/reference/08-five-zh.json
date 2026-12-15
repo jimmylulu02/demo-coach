@@ -1,0 +1,182 @@
+{
+  "contract": "2.0",
+  "language": "zh-CN",
+  "summary": "这五场里第 3 场是 13 比 0 的一边倒对局（存在击杀异常标记），参考价值有限；把重心放在焦灼的第 2 场加时和第 4 场 11 比 13 失利上，反复出现的问题是进攻补不上枪、回防缺少先手道具，以及进点少闪光配合。最先改跟进补枪，其次是回防同步交道具。",
+  "issues": [
+    {
+      "principle": "entry_trade_spacing",
+      "title": "跟紧第一个进点的人补枪",
+      "observed": "五场进攻共阵亡 173 次，只有 32 次在 3 秒内补回，阵亡时离最近队友中位 12.0 米；7 次首进阵亡里有 6 次没人补。\n焦灼局里代价最明显：第 4 场霓虹町 4 次首进阵亡全部没补回，第 1 回合芮娜 1:20 进 A 后 4.8 秒倒下、第 6 回合 1:28 进 A 时最近队友 16 米，3.3 秒后倒在 A 坡道时最近队友 24 米、第 12 回合霓虹 1:33 进 A 后 2.4 秒倒下，三局全输。\n第 2 场第 18 回合和第 5 场第 13 回合也都是 5 死 0 补丢分。",
+      "fix_team": "进点必须两人一组紧跟：第二个人贴近第一个进点的人，保持他倒下时能立刻反拉同一个位置的距离。决斗进点前确认身后有补枪位，别一个人冲进点后队友还在后排。",
+      "fix_you": "五场你进攻阵亡 34 次仅被补回 4 次（第 4 场贤者 11 死 0 补）。玩不死鸟首进前先看小地图等队友跟上，玩贤者或暮蝶时紧跟决斗身后准备补枪。",
+      "evidence": [
+        {
+          "match": "M2",
+          "round": 18,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M4",
+          "round": 1,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "match": "M4",
+          "round": 6,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "match": "M4",
+          "round": 12,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "match": "M5",
+          "round": 13,
+          "fact": "round.deaths_traded"
+        }
+      ],
+      "replay": {
+        "match": "M4",
+        "round": 6,
+        "fact": "entry.traded_3s"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "retake_together",
+      "title": "回防先集合交道具再一起进",
+      "observed": "在有防守回防的四场里，对面下包 29 次我方拆掉 13 次；有人到点回防的 14 回合中，有 9 次到点前没交道具，前两人到达中位间隔 6.0 秒，3 次第一个到点的人独自先倒且全输。\n第 2 场第 9、10 回合 2 人存活时，贤者分别在 +0.8、+5.1 秒无道具先进点并独自倒下；加时第 27 回合 4 人存活却在 +1.2、+9.2、+15.2 秒无道具分批进点，最终超时爆炸。\n第 4 场第 14 回合 4 人存活同样没先交道具（虽赢下）；赛点第 24 回合下包时只剩芮娜 1 人存活，+8.9 秒无道具回防阵亡（当时已无队友可等）。",
+      "fix_team": "包下了有 45 秒、全拆 7 秒，回防别急着一个一个进。活着的人先在点外集合，控场交烟、先锋交闪光或侦察后再一起进点。",
+      "fix_you": "五场你参与回防到点 5 次、守点 6 次。玩不死鸟和暮蝶时留烟或闪光给回防，玩贤者回防前先等队友到齐再同步进点。",
+      "evidence": [
+        {
+          "match": "M2",
+          "round": 9,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M2",
+          "round": 10,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M2",
+          "round": 27,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M4",
+          "round": 14,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M4",
+          "round": 24,
+          "fact": "retake.util_before"
+        }
+      ],
+      "replay": {
+        "match": "M2",
+        "round": 27,
+        "fact": "retake.arrivals"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_flash_timing",
+      "title": "进点那一刻配合队友闪光",
+      "observed": "五场 48 次进攻启动里有 43 次没有队友在进点瞬间交闪光或控制。\n不过这 43 回合里有 30 次赢了下来，其中包含那场一边倒的异常大胜局和第 1 场对面有挂机的回合，因此把握较低；真正伤人的是焦灼丢分局：第 1 场第 19 回合捷风干拉进 B，第 2 场第 15 回合你靠自己闪光进 A、第 18 回合干拉进 C，第 4 场第 6 回合芮娜进 A、第 5 场第 13 回合捷风干拉进 A，都在缺少队友闪光配合时丢分。",
+      "fix_team": "启动前先定好谁给第一个进点的人交闪光，先锋或带闪队友等进点的人走到点口再交，进点的人看到闪光亮起立刻出去。",
+      "fix_you": "五场你第一个进点 9 次（都在玩不死鸟的场次）里有 8 次没有队友闪光。玩决斗首进前停半步打标记等队友闪；玩辅助或控场时留意决斗节奏及时补道具。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 19,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M2",
+          "round": 15,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M2",
+          "round": 18,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M4",
+          "round": 6,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M5",
+          "round": 13,
+          "fact": "entry.flash_for"
+        }
+      ],
+      "replay": {
+        "match": "M2",
+        "round": 15,
+        "fact": "entry.flash_for"
+      },
+      "confidence": "low"
+    }
+  ],
+  "strengths": [
+    {
+      "principle": "def_setup_cover",
+      "title": "防守开局站位覆盖稳定",
+      "text": "五场可判定的 51 个防守回合里有 46 次开局每个包点都有人并赢下 27 局，例如第 1 场第 1 回合、第 4 场第 13 回合和第 5 场第 12 回合。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 1,
+          "fact": "def.empty15"
+        },
+        {
+          "match": "M4",
+          "round": 13,
+          "fact": "def.empty15"
+        },
+        {
+          "match": "M5",
+          "round": 12,
+          "fact": "def.empty15"
+        }
+      ]
+    },
+    {
+      "principle": "exec_chain_tight",
+      "title": "有支援时道具和进点衔接快",
+      "text": "在有队友支援的 26 次启动里，有 15 次末次道具落在进点前 3 秒内（中位 2.0 秒），如第 4 场第 3 回合、第 5 场第 15 回合。",
+      "evidence": [
+        {
+          "match": "M4",
+          "round": 3,
+          "fact": "entry.support_last_s"
+        },
+        {
+          "match": "M5",
+          "round": 15,
+          "fact": "entry.support_last_s"
+        }
+      ]
+    }
+  ],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "进攻两人走近，第一个进点的人倒下马上反拉补枪。"
+    },
+    {
+      "issue": 1,
+      "text": "回防先在点外等齐队友，交完烟和闪光再一起进。"
+    },
+    {
+      "issue": 2,
+      "text": "进点前打标记等队友闪光亮起再出去，别空手单冲。"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "contract": "2.0",
+  "language": "zh-CN",
+  "summary": "这三场竞技赛两胜一负（第 1 场 13 比 4、第 2 场 6 比 13、第 3 场 13 比 2），第 2 场失利主要输在回防脱节和进攻补不上枪，这两项在第 1、3 场也有苗头。下一场优先练回防集合先交道具，其次收紧进攻补枪和进点闪光配合。",
+  "issues": [
+    {
+      "principle": "retake_together",
+      "title": "回防先交道具，别单人先送",
+      "observed": "三场防守对面共下包 15 次，我方拆掉 6 次；有人回防的 11 回合里有 9 次没做到位，其中 7 次到点前没交道具、5 次第一个到点的人独自先倒。\n第 2 场源工重镇影响最大：6 次未做到位的回防全输，包括第 1 回合你 +3.0 秒先到无道具阵亡、第 4 回合盖可 +7.0 秒独自先倒，以及第 10 回合 5 人存活却在无道具下分批进点被全歼。\n第 1 场第 16 回合捷风 +0.7 秒先到后也在队友到齐前倒下并丢分。",
+      "fix_team": "包下有 45 秒、全拆只要 7 秒，回防先在点外集合。控场和先锋先把烟、闪光或侦察交进包点，再让队友一起进，别让第一个到点的人单摸进去先掉。",
+      "fix_you": "三场你回防到点 3 次全是最先到达，其中第 2 场第 1 回合独自先倒。玩幽影或猎枭时先在点外等队友汇合，用烟或侦察开回防再一起进。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 16,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M2",
+          "round": 1,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M2",
+          "round": 4,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M2",
+          "round": 10,
+          "fact": "retake.util_before"
+        }
+      ],
+      "replay": {
+        "match": "M2",
+        "round": 10,
+        "fact": "retake.arrivals"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_trade_spacing",
+      "title": "进攻贴近跟进，倒下马上补",
+      "observed": "三场进攻共阵亡 83 次，仅 18 次在 3 秒内补回来；3 次第一个进点的人阵亡全都没被补回。\n第 1 场第 3 回合黑梦 1:11 进 A 后 3.0 秒倒下无人补枪，第 6 回合 5 死 0 补；第 2 场进攻阵亡 34 次只补回 4 次，第 13、14 回合均是 5 死 0 补；第 3 场第 13 回合手枪局也是 5 死 0 补。\n尤其在第 2 场输球局里，进攻连续单挑掉人让局面迅速失控。",
+      "fix_team": "进攻启动时两人一组走近，第二个人紧跟第一个进点的人，保持他一倒就能立刻反拉同一个位置的距离，不要前后脱节被对面逐个击破。",
+      "fix_you": "三场你进攻阵亡 14 次只被补回 3 次，其中第 2 场 6 死 0 补。玩猎枭交完侦察后贴近决斗跟进补枪，玩幽影封烟后也别落得太远。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 3,
+          "fact": "entry.traded_3s"
+        },
+        {
+          "match": "M1",
+          "round": 6,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M2",
+          "round": 13,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M2",
+          "round": 14,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M3",
+          "round": 13,
+          "fact": "round.deaths_traded"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 3,
+        "fact": "entry.traded_3s"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_flash_timing",
+      "title": "进点配合队友闪光再出",
+      "observed": "三场 19 次进攻启动里有 18 次没有队友在进点瞬间交闪光或控制，只有第 1 场出现过 1 次。\n丢分的第 1 场第 3 回合黑梦干拉进 A、第 6 回合你靠自己闪光进 A；第 2 场第 14 回合不死鸟 1:23 干拉进 A、第 15 回合你 1:30 干拉进 B，都缺少队友闪光配合。\n不过这 18 回合里赢下了 10 次（多在第 1、3 场大胜局），因此把握偏低。",
+      "fix_team": "打点前先说好谁给进点的人交闪光，有闪光的先锋或决斗在第一个进点的人到点口时再交，进点的人闪光一亮就出去。",
+      "fix_you": "三场你第一个进点 4 次全都没有队友闪光。玩幽影或猎枭尽量别无闪干拉首进，进点前打标记等队友道具，或让决斗在你的烟和侦察后先出。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 3,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M1",
+          "round": 6,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M2",
+          "round": 14,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M2",
+          "round": 15,
+          "fact": "entry.flash_for"
+        }
+      ],
+      "replay": {
+        "match": "M2",
+        "round": 14,
+        "fact": "entry.flash_for"
+      },
+      "confidence": "low"
+    }
+  ],
+  "strengths": [
+    {
+      "principle": "def_setup_cover",
+      "title": "防守开局每个点都有人",
+      "text": "三场 29 个防守回合里有 27 次开局覆盖了全部包点并赢下 17 回合，例如第 1 场第 13 回合、第 3 场第 5 回合。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 13,
+          "fact": "def.empty15"
+        },
+        {
+          "match": "M3",
+          "round": 5,
+          "fact": "def.empty15"
+        }
+      ]
+    },
+    {
+      "principle": "postplant_keep_util",
+      "title": "下包后稳定留着道具",
+      "text": "三场 9 次下包里有 7 次在下包后交出了守包道具并赢下 5 次，比如第 1 场第 1 回合和第 2 场第 17 回合。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 1,
+          "fact": "plant.post_util"
+        },
+        {
+          "match": "M2",
+          "round": 17,
+          "fact": "plant.post_util"
+        }
+      ]
+    }
+  ],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "回防先在点外集合，先交烟或侦察再一起进，别单人先送。"
+    },
+    {
+      "issue": 1,
+      "text": "进攻两人紧跟，队友一倒马上反拉同一个位置补枪。"
+    },
+    {
+      "issue": 2,
+      "text": "进点前先等队友闪光或先让决斗拿首进，别空手单冲。"
+    }
+  ]
+}

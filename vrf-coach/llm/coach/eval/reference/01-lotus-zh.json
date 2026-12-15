@@ -1,0 +1,157 @@
+{
+  "contract": "2.0",
+  "language": "zh-CN",
+  "summary": "这场莲华古城你们在加时以 16 比 14 赢下来，但丢分回合的共同点是人一个一个倒下：进攻阵亡很少在 3 秒内补回来，回防也常在没有道具的情况下先后进点。下一场最先改的是跟进距离和补枪，其次是回防先集合交道具。",
+  "issues": [
+    {
+      "principle": "entry_trade_spacing",
+      "title": "跟紧一点，倒下就补",
+      "observed": "我方进攻阵亡 52 次，只有 10 次在 3 秒内补回来。\n输掉的第 15、18、20 回合里，我方倒下的人没有一个被补回。第 18 回合你 1:30 第一个进 C，之后 1:09 到 0:52 对面幽影连杀我方 5 人，倒在 C 走廊的我方幽影离最近队友 22 米。\n第 20 回合你 1:00 带着幽影闪光进 C，但没有第二个人跟进，0:36 倒在 C 瀑布时最近队友在 34 米外，最终时间耗尽。",
+      "fix_team": "进点时两人一组推进，第二个人紧跟第一个进点的人，保持随时能反拉同一个位置的距离。第一个人一倒，第二个人立刻补枪，不要等久了再换线单碰。像第 20 回合那样分散在两条路时，先定好打哪个点再一起汇合。",
+      "fix_you": "这场你第一个进点 6 次，进攻阵亡 10 次只被补回 2 次。跨出掩体前先看小地图，确认身后有人跟上再进；第 15 回合你 0:49 倒在 A 连接时最近队友在 34 米外，没人跟上就先在点外停一下或打标记叫人。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 18,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 20,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 18,
+          "fact": "death_context.nearest_teammate_m"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 18,
+        "fact": "round.deaths_traded"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "retake_together",
+      "title": "回防先交道具，一起进",
+      "observed": "对面在我方防守时下包 8 次，只拆掉 2 次；有人回防的 6 回合里，有 5 次在第一个人到点前没交道具，前两人到达中位间隔 8.0 秒。\n加时第 27 回合下包时我方还有 4 人，奇乐、你、猎枭分别在 +1.2、+9.2、+15.2 秒陆续进点且前面没有道具，+41.9 秒我方幽影击杀尚勃勒时已不够 7 秒全拆，最终爆包。\n第 9 回合贤者 +0.8 秒先到就独自倒下，第 25 回合你 +6.7 秒、奇乐 +14.7 秒分批进点也丢了回合。",
+      "fix_team": "包下了有 45 秒、全拆只要 7 秒，时间够等队友。活着的人先往同一侧点外集合，控场和先锋先交烟、闪光或侦察，再一起进点；第一个到点外的人别独自先摸进去对枪。",
+      "fix_you": "第 25、27 回合你分别在 +6.7、+9.2 秒进点，前后都没和队友同步。作为不死鸟，先看小地图等最近队友靠拢，用闪光帮队伍开回防再一起进。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 9,
+          "fact": "retake.first_alone"
+        },
+        {
+          "match": "M1",
+          "round": 25,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M1",
+          "round": 27,
+          "fact": "retake.util_before"
+        },
+        {
+          "match": "M1",
+          "round": 27,
+          "fact": "retake.arrivals"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 27,
+        "fact": "retake.arrivals"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_flash_timing",
+      "title": "等队友闪光再进点",
+      "observed": "我方 11 次启动里，有 10 次进点时没有队友的闪光或控制配合。\n输掉的第 14、18 回合你分别在 1:31、1:30 干拉进 C，没有队友道具铺垫；第 15 回合你 1:05 进 A，队友幽影的烟在 8.7 秒前就交了，闪光是你自己交的。\n不过这 10 回合里你们赢了 7 次，而且你第一个进点很少立刻倒下，所以这一条把握较低。",
+      "fix_team": "启动前先定好谁给第一个进点的人交闪光，控场或先锋等进点的人走到拐角再交道具，不要提前很久把烟和闪光交空。",
+      "fix_you": "你第一个进点 6 次里有 5 次没有队友闪光。出去前在点外停半步打个标记等队友闪，或者像第 15 回合那样用自己的闪光开路，别完全空手先出。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 14,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M1",
+          "round": 18,
+          "fact": "entry.flash_for"
+        },
+        {
+          "match": "M1",
+          "round": 15,
+          "fact": "entry.self_flash"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 15,
+        "fact": "entry.flash_for"
+      },
+      "confidence": "low"
+    }
+  ],
+  "strengths": [
+    {
+      "principle": "entry_trade_spacing",
+      "title": "赛点进点及时补枪",
+      "text": "第 30 回合你 0:57 第一个进 A，1.1 秒后倒下，队友 0:54 在 3 秒内立刻补掉尚勃勒并拿下赛点。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 30,
+          "fact": "entry.traded_3s"
+        }
+      ]
+    },
+    {
+      "principle": "postplant_keep_util",
+      "title": "下包后记得留道具",
+      "text": "这场 7 次下包里有 5 次下包后仍交出道具守包并全部赢下，比如第 19、30 回合。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 19,
+          "fact": "plant.post_util"
+        },
+        {
+          "match": "M1",
+          "round": 30,
+          "fact": "plant.post_util"
+        }
+      ]
+    }
+  ],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "进点两人走近，第一个人倒下立刻反拉同一个位置补枪。"
+    },
+    {
+      "issue": 1,
+      "text": "回防先集合再交烟和闪光一起进，全拆 7 秒别拖也别单送。"
+    },
+    {
+      "issue": 2,
+      "text": "第一个进点前先打标记，等队友闪光亮起再出去。"
+    }
+  ]
+}

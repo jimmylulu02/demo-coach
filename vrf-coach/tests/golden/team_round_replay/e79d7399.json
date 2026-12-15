@@ -1,0 +1,58 @@
+{
+ "schema_version": 1,
+ "v": 3,
+ "teams": {
+  "Red": {
+   "head": "bdf1b8bf55f80486bdd72722eea26aebb59cbff570accc2a3e98337ba8b2119a",
+   "rows": [
+   {"r": 1, "state": "ok", "views": [["exec_smoke_and_flash", "cue", null], ["entry_flash_timing", "cue", null], ["entry_not_dry", "cue", null], ["entry_trade_spacing", "text", "no_correction"]], "fail": [], "row": "117f8f48612410fa5a6455bf323e9d0ff03e31869d2d1d48aa0b3ebff437c0ef", "resp": "22d1806f56a187de7071369460b9e7dc9a8d8ba3ec2ef76491b131706cb5302c"},
+   {"r": 2, "state": "ok", "views": [["econ_buy_together", "text", null]], "fail": [], "row": "c820c359b2801ce97a3c03d1f0ee155c6c99d65140e6c59e257a673ee4ae386a", "resp": "bd25126ab1ddd83e599ccb1fb49a3ff9136774ca8aefbe66b0682b489ee421ed"},
+   {"r": 3, "state": "ok", "views": [["entry_trade_spacing", "cue", "not_on_track"], ["exec_smoke_and_flash", "text", null], ["econ_buy_together", "text", null]], "fail": [], "row": "10f1610a53046e2420786caafa1594c9f3fe898e4e1474873f8c1e620ebc749f", "resp": "3e6770adcc3e37a3885d1f4088ef772b44c9f04b463d7cf9e4854a69bc5984f8"},
+   {"r": 4, "state": "not_assessed", "views": [], "fail": [], "row": "3ae03db010e7fad8d38a64bf4de2c438fdb29b9bcf6c35fd7af10df4c1feb501", "resp": "5812243d2221675cc4695553d3f7630fbc91acdcd25070426a0b325ad5adc403"},
+   {"r": 5, "state": "ok", "views": [["exec_smoke_and_flash", "cue", null], ["entry_flash_timing", "cue", null], ["exec_chain_tight", "cue", null]], "fail": [], "row": "28c51b106cd21f87e170ae73a725f64aee65ff5a71b343cdcbc39c0d4af82848", "resp": "b2a7588a591485846a0b269a048789909f0e2d6e46fe994b6fe2c6615890df23"},
+   {"r": 6, "state": "not_assessed", "views": [], "fail": [], "row": "1a3f3aa5484cf47595648fddaee87a35e1dd661b3aa09a1e3eefc5d9664b7095", "resp": "22fd6bf26b0435ef0ef523dd60809d37e6e6330a684ad10a077812efcd5d1cf6"},
+   {"r": 7, "state": "ok", "views": [["exec_smoke_and_flash", "cue", null]], "fail": [], "row": "12c1f00a11449682ead19c711901bb0c6e957dea61a4ec91ada487251c9f240e", "resp": "95c0d0c95b314addc12de6dfd0029d817cccf8de28ca32078ba3200735691edc"},
+   {"r": 8, "state": "nothing", "views": [], "fail": [], "row": "3a7955b3eda3b4aa587dd41b8768572cdd6d71d39ac9f2a2ac54829193f73390", "resp": "d21b73bde554bfb5180d9513343779210b2b6152e165c04b1a4f0b84a1474451"},
+   {"r": 9, "state": "ok", "views": [["exec_smoke_and_flash", "cue", null], ["entry_flash_timing", "cue", null], ["entry_trade_spacing", "text", "no_correction"]], "fail": [], "row": "f2b720ae617c57e2b5700744c0fe1857632a605a993e010ca802ee8e57ee994d", "resp": "c5cccfc4d7d3ec735e2e5c127dbe91145f33452838d51cf3c3a476cb67477fe7"},
+   {"r": 10, "state": "not_assessed", "views": [], "fail": [], "row": "b1a89e9d60cb6e670dbc29a6ec12feb390d916837da9c7a242c8a19174f80d55", "resp": "b4c4843b1a326af58a157a724a21a39084af573fd490bf69fbd32f5c28529d4d"},
+   {"r": 11, "state": "not_assessed", "views": [], "fail": [], "row": "406bf4794f60b68585147b50abfd05fa1c590dddc58643303efe104be8637210", "resp": "d690366166693ef14b3e2ce12f5d1359facda036d541977353c430fa6a20bb4f"},
+   {"r": 12, "state": "not_assessed", "views": [], "fail": [], "row": "1c05af35220a3242427dd34db1ed18920d1d07db1b7d1b7108a9006f90fa56c3", "resp": "9727b3cd4bb894722506978536cf4c5e7f839dfc689ad45b5f0dcac88025331d"},
+   {"r": 13, "state": "not_assessed", "views": [], "fail": [], "row": "26ee5f2a691f5ca50b62f9b04eda29871f4a12155755f4ddd7194370f1cc1741", "resp": "da7ca8fef6df97882ca425979bd994f08d24a1aad753f81fcaed873ba812646d"},
+   {"r": 14, "state": "not_assessed", "views": [], "fail": [], "row": "aa76fb1cc1f6ff39d279f197fefcf0823e1bd519ff263850ac01df986f5d23ae", "resp": "30ade8e5f57f8fed995871dc2c2790370b767c361e85db83eabde69b406eeb5c"},
+   {"r": 15, "state": "not_assessed", "views": [], "fail": [], "row": "e51d050a7ec90cdb9491866d86907ba4511dfc79b8ba156a80630417e457e909", "resp": "9d0c528b3f9acf7c0d124fb4df95863eb18462846b7be5cc1481fa4c72472c3e"},
+   {"r": 16, "state": "not_assessed", "views": [], "fail": [], "row": "eaaddb9ad4fae6f65553bac16f465393fee61ab5aa21bbb61321811e49d2929a", "resp": "57eaa74738c19a5633367828aa863f85c6df33a1f1e06b2439a8c2058930ef61"},
+   {"r": 17, "state": "nothing", "views": [], "fail": [], "row": "40c8ad73a6b3e989ef0fcda3cf5134b448ad690e27a6df3507293b56d28751ed", "resp": "efc12b5c39a80f58d0d26278a766522002375f24fc04606ccc1e3a6902180574"},
+   {"r": 18, "state": "nothing", "views": [], "fail": [], "row": "9da722fe100424f0a8b66ac70c7c5f1107f0a69f7b39c0416d443b3b053dd79d", "resp": "4b0189093a62b5dea80116334815e213b9b77ac7bfc25d85be8b1e262b29e748"},
+   {"r": 19, "state": "nothing", "views": [], "fail": [], "row": "a9ea710fa1c54804511ec98cb4e3d1101d10f0506eaec07ac151c0fc56028bc5", "resp": "f608c7fd15163ccbce605c35ce10a59adfe189511220ec638b84a81f70899b00"},
+   {"r": 20, "state": "nothing", "views": [], "fail": [], "row": "f1f6d230be75a7863aacbdeee3266190ed019a94c0f0ce1f19fbc88fa2fff6a5", "resp": "265f1bfdef6784328d80d994f29fde9742f9b4a1867ed3d7c13eba06bf89c57f"},
+   {"r": 21, "state": "nothing", "views": [], "fail": [], "row": "a503839ba1fc4d642f53aa30f45c887266d01689f4ee4bdc4ad44959a4cbcea3", "resp": "6d4103fc34e11197498ebfdac08e55aac3f4cb0ed8da7a588c5f7ff6f146fb78"}
+   ]
+  },
+  "Blue": {
+   "head": "5b9383f761c23e0cc087bb72239d291850e1a89769c29d02dce599648d51d6e7",
+   "rows": [
+   {"r": 1, "state": "nothing", "views": [], "fail": [], "row": "2713262fd360a7310e6306de1d4e2f0c754dd1519bb377a43a0d37b943341cad", "resp": "64c1391964d35d4b7971bba9edbb6c31eb745cb599a7a71f2f017d7181a15e08"},
+   {"r": 2, "state": "nothing", "views": [], "fail": [], "row": "a22a7fb2fe20f5d576be82a8daf0b9b25bd6ebebb300f927771c02bd43eff8bb", "resp": "2407a4f1ed275c22a14bfaaede645da35f28d3763fe7944c839ae3e14e1607e9"},
+   {"r": 3, "state": "ok", "views": [["econ_buy_together", "text", null]], "fail": [], "row": "4ca6cb40f8b84e3d294429f2a78e87a216fdebf32744bd4132e6144a3abf229f", "resp": "b58e3eaccb0650ea6aec27be4e6d99b14c9ca1554ce8733230be2995b36139cb"},
+   {"r": 4, "state": "nothing", "views": [], "fail": [], "row": "9f52e8060301d6d31e4cb685bd8ed9e33061f8e26be63dc9d547f0e0901ddd08", "resp": "e3eb37d02ffa05601ea48b81e36c1d1a3f7e9f6d727a85c5c0294b4f63388304"},
+   {"r": 5, "state": "ok", "views": [["def_rotate_on_signals", "sim", null]], "fail": [], "row": "d513cb81ab2097ac51c365594d1586a2528a487d4f5418b75cbe24ffa0309523", "resp": "49e1d35c2524b27ff7cb4cea49d28cf0332aa7f2f1f5b70cd3966c5e4c7e2f47"},
+   {"r": 6, "state": "nothing", "views": [], "fail": [], "row": "6e8c214a0e420fd186c1ee8083075a248755391db7cfd6cc41210c44887bb851", "resp": "52abfc1fef6e326e9ea4d6d579d2840621a4ff071c8edf359f799b60a8f37900"},
+   {"r": 7, "state": "nothing", "views": [], "fail": [], "row": "4162acd3aa582ee71b2b21f0c351f62819dbdb69e3e149b9220212956b33bb5d", "resp": "bd8df170f3330c0d0f7a157b52697823e3eabb1283c501b85614d2b9f5e307bf"},
+   {"r": 8, "state": "ok", "views": [["econ_buy_together", "text", null]], "fail": [], "row": "db2c0175f4fa10be81a3674acbfacc27086023749333d39de1c6086fa8f77d0f", "resp": "bd833e052a352c2dffdab42451eab914cf04d62d434ceb3f5e298d93bff8e4a0"},
+   {"r": 9, "state": "nothing", "views": [], "fail": [], "row": "186bf0dd53ebf50dc0cd532d71cfa497a4d1cdc1af32bf53993280a9255f1289", "resp": "ecab0bd138dc79fb5187a84f1ea12b9fb2a1f21750c54d617b44474594e7a003"},
+   {"r": 10, "state": "nothing", "views": [], "fail": [], "row": "1ceb8a2646847565eb9b70c48086bc912eb34a89ea658117ad8e0ecfa2b1fcd3", "resp": "a23d9ba72e1d4126c8e32b086a5471526925986c2a582a22ec5ccb00bb504002"},
+   {"r": 11, "state": "nothing", "views": [], "fail": [], "row": "ca61cdd1b169142570e079bbad8f92ab618fc43450b7ba37d59569a7b586fcd8", "resp": "04a7857e43ad5ed79570a0287f28cc69dda3c40854603f78e031a5aed1da0291"},
+   {"r": 12, "state": "nothing", "views": [], "fail": [], "row": "316d89627290188f6a2178f0ac4191b20af49504c7d1a2145d5becd56ecff486", "resp": "ea43af45e40724142f8aa71371aa1b9b36bec5424cc6c07a7c424727619d3cc9"},
+   {"r": 13, "state": "ok", "views": [["entry_flash_timing", "cue", null], ["exec_smoke_and_flash", "cue", null], ["exec_chain_tight", "cue", null], ["postplant_keep_util", "text", null]], "fail": [], "row": "ab69c3264a45c9ab7648e41f9e6506ffcd19164be8e47b2cd7f627f611e3f090", "resp": "d2df6d2b96abfa369b9b7463c7ab497b580578a5bb99b69d9f5ff4abaf42bb55"},
+   {"r": 14, "state": "ok", "views": [["entry_flash_timing", "cue", null], ["postplant_keep_util", "text", null]], "fail": [], "row": "175331a7342ca2362ee28df78ae3cbaba9a859ef7e2487a20d7af50c810242f9", "resp": "c91a39b8030d0aca91ed6636f91ff72728a6ae0d49e602eb83312dce460fd944"},
+   {"r": 15, "state": "ok", "views": [["entry_flash_timing", "cue", null], ["exec_smoke_and_flash", "cue", null], ["exec_chain_tight", "cue", null]], "fail": [], "row": "9c16ce42f7c5ca1cf9d0c6c915ffdba4e7c05e52a0b7626eaa896789c9b6985a", "resp": "9f2267e9b2e0c45b31893c509c487991b87afddc7662e43bb1d28481c9c81728"},
+   {"r": 16, "state": "ok", "views": [["entry_flash_timing", "cue", null]], "fail": [], "row": "c0447c10633cf5f91419fb51056ce864849882ddf2b13e15cf51fe9b6273ac2c", "resp": "d805b22f6a30d6f8d90af42d611de348992d12d69c4178ac3f6f16b9e06af7ad"},
+   {"r": 17, "state": "ok", "views": [["entry_flash_timing", "cue", null], ["exec_smoke_and_flash", "cue", null], ["entry_not_dry", "cue", null]], "fail": [], "row": "3415739f3ad271d90938823b50c491e9c55fb2f9fc807ac2c16babbe4b7764f2", "resp": "5e32752b71c09218e6773d7e796f227ee1989b2b743ac4463bed5d5d3686773d"},
+   {"r": 18, "state": "ok", "views": [["entry_flash_timing", "cue", null]], "fail": [], "row": "a36570116f3388af28962d032d59b67c05c769480480af57ae1cccbde4a2c207", "resp": "bcbe8026137af13d045b39ec384a2fda2f93a94d98dbb8064122c1875e2c52ba"},
+   {"r": 19, "state": "ok", "views": [["exec_smoke_and_flash", "sim", null], ["entry_flash_timing", "cue", null], ["entry_not_dry", "cue", null], ["entry_trade_spacing", "text", "no_correction"]], "fail": [], "row": "9e2fdb93d284bababc82262471ffa1e44091f4a2ecc9319c88ad03dd9edace23", "resp": "be06e2b0e302c027c48703f603945c44683fdebc8d0a85499ce33e760a60d6a4"},
+   {"r": 20, "state": "ok", "views": [["entry_flash_timing", "cue", null], ["postplant_keep_util", "text", null]], "fail": [], "row": "778bfe8b58a692c1a14ebb678022fcc43562988ef9c40635c33820f4ac1fec9f", "resp": "c13ba24fe601cb58088f37c95e4e1e4a5796ae9d94e3e90d88fa1034889486ae"},
+   {"r": 21, "state": "ok", "views": [["entry_flash_timing", "cue", null], ["entry_not_dry", "cue", null], ["postplant_keep_util", "text", null], ["econ_buy_together", "text", null]], "fail": [], "row": "c8cd1fc56757756362ddedc988048a5067eac39af4e85a8e9d00e48cc8208857", "resp": "06050f53a7b7ed320a59669ab02f9a8beb199b4e994b1f85d20987573a745317"}
+   ]
+  }
+ }
+}

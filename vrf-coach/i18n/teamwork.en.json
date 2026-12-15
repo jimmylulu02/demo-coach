@@ -1,0 +1,875 @@
+{
+  "glossary": {
+    "skill": {
+      "term": "utility",
+      "def": "An agent's abilities: smoke, flash, stun, molly, wall, recon, trap and so on. The app always says \"utility\"."
+    },
+    "recorded": {
+      "term": "recorded",
+      "def": "Utility effects the replay records and the stats count. \"No utility recorded\" means no such record in that window and lane. It does not prove nobody pressed a key."
+    },
+    "lane": {
+      "term": "lane",
+      "def": "The route into the site that was hit, and the site itself. Utility is counted on that side only."
+    },
+    "hit": {
+      "term": "hit",
+      "def": "The attack commits to one site. A rush is an early, fast hit."
+    },
+    "entry": {
+      "term": "entry",
+      "def": "The first attacker reaching the site's defense zone."
+    },
+    "first_in": {
+      "term": "first player in",
+      "def": "The player who entered the site first on that hit, ours or theirs."
+    },
+    "dry": {
+      "term": "dry",
+      "def": "No teammate utility recorded in the lane in the 15 s before the entry, and none from the first player in up to 1 s after."
+    },
+    "trade": {
+      "term": "trade",
+      "def": "Within 3 s of a teammate dying, someone kills the player who killed them."
+    },
+    "collapse": {
+      "term": "collapse",
+      "def": "An attack round where 3 or more of us died and none was traded within 3 s."
+    },
+    "plant": {
+      "term": "plant",
+      "def": "The attack plants the spike. After it, clocks read \"+N.N s\" from the plant."
+    },
+    "retake": {
+      "term": "retake",
+      "def": "After the plant, defenders go back to the spike site."
+    },
+    "arrive": {
+      "term": "arrive",
+      "def": "A retaking player reaches the spike site's defense zone."
+    },
+    "anchor": {
+      "term": "already on site",
+      "def": "A defender who was in the spike site when the spike went down."
+    },
+    "clock": {
+      "term": "time",
+      "def": "Before the plant, the round timer (1:24). After it, the time since the plant (+10.8 s)."
+    },
+    "simulation": {
+      "term": "simulation",
+      "def": "Only our own waiting spots and start times change. Every route was really walked this round. Enemy reactions and results are not simulated."
+    },
+    "cue": {
+      "term": "cue",
+      "def": "A time window, a star or a static trade spot on top of the actual replay. People and actions do not change. It is not a simulation."
+    },
+    "static": {
+      "term": "static illustration",
+      "def": "A fixed reference spot on the map. It does not prove the spot is reachable or useful."
+    },
+    "reference": {
+      "term": "test sample",
+      "def": "Rates from 13 test matches (7 competitive, 6 unrated, one recorder). They only decide how prominent an item is, never good or bad."
+    },
+    "opportunity": {
+      "term": "opportunity",
+      "def": "One hit, entry, plant, retake, defense round or attack round that can be judged."
+    }
+  },
+  "team_assessment": {
+    "label": {
+      "bad_opportunities": "in the test sample this was missed in {{n}} of {{of}} opportunities",
+      "good_opportunities": "in the test sample this was done in {{n}} of {{of}} opportunities",
+      "trade_collapse": "in the test sample {{n}} of {{of}} attack rounds were collapses",
+      "cards_full": "cards full",
+      "thin": "too few to judge",
+      "na": "not applicable in this match"
+    }
+  },
+  "assessment": {
+    "section": {
+      "bad": "To fix",
+      "bad_list": "Also missed",
+      "good": "Done well",
+      "good_list": "Also done",
+      "trend": "Match trends",
+      "more": "{{n}} more"
+    },
+    "label_prefixed": "{{prefix}} · {{label}}",
+    "list_label": "{{row}} ({{label}})",
+    "ref_grey": "test sample: about {{expected}}",
+    "ref_name": "small mixed-queue test sample (13 matches: 7 competitive, 6 unrated, one recorder)",
+    "why": "{{text}} ({{source}} · {{confidence}})",
+    "source_pair": "{{first}} + {{second}}",
+    "solo_tag": "Solo queue",
+    "thin_line": "Too few to judge: {{list}}.",
+    "na_line": "Not applicable in this match: {{list}}.",
+    "next": "Next: {{short}} (missed {{n}} of {{of}} times this match); see \"{{section}}\".",
+    "part_head": "Your part ({{focus}})",
+    "afk": "We left {{afk}} of the rounds out because a teammate was AFK.",
+    "unsupported_map": "This map has no site data, so teamwork cannot be assessed.",
+    "duplicate_agent": "A team ran the same agent twice this match, so teamwork cannot be assessed.",
+    "verb": {
+      "rush": "rush",
+      "hit": "hit"
+    },
+    "list": {
+      "sep": ", ",
+      "and": " and ",
+      "or": " or "
+    },
+    "clock_plus": "+{{s}} s",
+    "item": {
+      "arrival": "{{who}} {{t}}",
+      "site_count": "{{site}} {{n}}",
+      "death_first": "{{who}} at {{place}} at {{t}} (nearest teammate {{mate_m}} m)",
+      "death": "{{who}} at {{place}} at {{t}} ({{mate_m}} m)",
+      "death_nomate": "{{who}} at {{place}} at {{t}}",
+      "death_noplace": "{{who}} at {{t}}"
+    },
+    "round": {
+      "exec_plain": "R{{r}}, {{clock}}: {{site}} {{verb}}.",
+      "exec_none": "R{{r}}, {{clock}}: {{site}} {{verb}}, no utility recorded in that window.",
+      "exec_none_window": "R{{r}}, {{clock}}: {{site}} {{verb}}, no utility recorded in the lane from 8 s before to 10 s after.",
+      "exec_kinds": "R{{r}}, {{clock}}: {{site}} {{verb}} with {{kinds}} recorded.",
+      "exec_kinds_late": "R{{r}}, {{clock}}: {{site}} {{verb}} with {{kinds}} recorded only after the entry.",
+      "exec_kinds_missing": "R{{r}}, {{clock}}: {{site}} {{verb}} with {{kinds}} but no {{missing}} recorded.",
+      "exec_kinds_missing_both": "R{{r}}, {{clock}}: {{site}} {{verb}} with {{kinds}} recorded, but no smoke and no flash or stun.",
+      "exec_players": "R{{r}}, {{clock}}: {{site}} {{verb}}; {{players}} of us used {{kinds}}.",
+      "support_one": "{{who}} used {{kind}} {{s}} s before the entry.",
+      "support_people": "{{people}} used {{kinds}} {{first_s}} to {{last_s}} s before the entry.",
+      "support_span": "Teammate utility came {{first_s}} to {{last_s}} s before the entry.",
+      "support_last": "The last teammate utility came {{last_s}} s before the entry.",
+      "support_last_one": "{{who}}'s {{kind}} was the last piece, {{last_s}} s before the entry.",
+      "dry_mates": "No teammate utility recorded on {{site}} in the 15 s before the entry.",
+      "dry_flash_late": "A teammate flash or stun came only after the entry, within 1 s.",
+      "late_kinds": "The lane had {{kinds}} recorded only after the entry.",
+      "entry": "{{who}} entered first at {{clock}}.",
+      "entry_died": "{{who}} entered first at {{clock}}, died {{died_s}} s later.",
+      "flash_none": "R{{r}}: {{who}} entered {{site}} at {{clock}} with no teammate flash or stun recorded in that window.",
+      "flash_yes": "R{{r}}: {{who}} entered {{site}} at {{clock}} with a teammate flash or stun recorded in that window.",
+      "plant": "R{{r}}: {{site}} plant at {{clock}}.",
+      "plant_anchors": "R{{r}}: {{site}} plant at {{clock}} with {{who}} already on site.",
+      "them_arrivals": "{{seq}} arrived for them.",
+      "them_arrivals_plain": "{{seq}} arrived for them.",
+      "them_arrival_one": "{{who}} arrived for them at {{t}}.",
+      "post_none": "No utility of ours was recorded from the plant to the round end.",
+      "post_yes": "Our utility was recorded between the plant and the round end.",
+      "retake_head": "R{{r}}: {{site}} plant at {{clock}} with {{alive}} of us alive.",
+      "retake_head_anchors": "R{{r}}: {{site}} plant at {{clock}} with {{alive}} of us alive, {{who}} already on site.",
+      "retake_head_anchors_n": "R{{r}}: {{site}} plant at {{clock}}, {{n}} of us already on site.",
+      "retake_arrivals": "{{seq}} arrived, {{gap}} s apart.",
+      "retake_arrivals_uneven": "{{seq}} arrived.",
+      "retake_one": "{{who}} arrived at {{t}}.",
+      "retake_no_util": "No utility of ours recorded on {{site}} before the arrival.",
+      "retake_util": "Our utility was recorded on {{site}} before the arrival.",
+      "retake_alone_second": "The first player died before the second arrived.",
+      "retake_alone_nosecond": "No second player arrived, and {{who}} died.",
+      "retake_alone_no_util": "{{who}} arrived without our utility recorded on {{site}} and died before anyone else came.",
+      "retake_last_no_util": "{{who}} arrived at {{t}} without our utility recorded on {{site}} and died.",
+      "retake_last_died": "{{who}} arrived at {{t}} and died.",
+      "retake_defused": "The spike was defused.",
+      "retake_not_defused": "The spike was not defused.",
+      "setup": "R{{r}}: at 15 s {{at15}}.",
+      "setup_hit": "R{{r}}: at 15 s {{at15}}; {{site}} {{verb}} at {{clock}}.",
+      "setup_hit_plant": "R{{r}}: at 15 s {{at15}}; {{site}} {{verb}} at {{clock}}, plant at {{plant}}.",
+      "deaths": "R{{r}}: {{deaths}}; none traded.",
+      "deaths_more": "R{{r}}: {{deaths}}, and {{more}} more died; none traded.",
+      "rotate": "R{{r}}: {{who}} left {{from}} for {{to}} at {{left}}, with {{seen}} of the attackers recorded there in the 1 s before; they hit {{site}} at {{exec}}.",
+      "econ_split": "R{{r}}: half of us bought and half saved.",
+      "econ_desync": "R{{r}}: {{buy}}, but someone bought or saved alone.",
+      "econ_good": "R{{r}}: {{buy}}, and nobody bought or saved alone.",
+      "comp": "{{matches}} had no controller."
+    },
+    "buy": {
+      "pistol": "a pistol round",
+      "eco": "an eco",
+      "full": "a full buy",
+      "split": "a split buy",
+      "partial": "a partial buy",
+      "overtime": "overtime"
+    },
+    "p": {
+      "exec_smoke_and_flash": {
+        "bad": {
+          "title": "Bring smoke and flash",
+          "what1": "In {{n}} of {{of}} hits the lane lacked a recorded smoke ({{no_smoke}}) or flash or stun ({{no_flash}}) from 8 s before to 10 s after.",
+          "step_no_smoker": "Nobody on this roster can smoke. Keep a controller slot at agent select.",
+          "step_smoker": "Agree who smokes before the hit. {{agents}} can smoke this match.",
+          "step_flash_both": "Agree who flashes or stuns. {{flash}} can flash, {{stun}} can stun.",
+          "step_flash_only": "Agree who flashes. {{flash}} can flash this match.",
+          "step_stun_only": "Agree who stuns. {{stun}} can stun this match.",
+          "step_flash_none": "This roster has no flash or stun. Smoke the angles before the entry.",
+          "step_go": "Flash or stun as the first player in peeks. They go, and the second follows close.",
+          "part": "You used utility before {{in_support}} of your teammates' entries. Next match, say which piece you will use before the hit.",
+          "part_early": "You used utility before {{in_support}} of your teammates' entries. In R{{r}} it came {{s}} s early. Next match, hold it for the last 3 s.",
+          "limit": "This counts which kinds of utility were recorded in the lane around the hit. It cannot tell where they landed or what they blocked.",
+          "list": "{{short}}: {{n}} of {{of}} hits without both"
+        },
+        "good": {
+          "title": "Smoke and flash on the hit",
+          "what1": "{{n}} of {{of}} hits had both a smoke and a flash or stun recorded in the lane, from 8 s before to 10 s after.",
+          "keep1": "Keep naming who smokes and who flashes before each hit.",
+          "part": "You used utility before a teammate's entry on {{in_support}} of {{of}} hits. Next match, say which piece you will use before the hit.",
+          "limit": "This counts which kinds of utility were recorded in the lane around the hit. It cannot tell where they landed or what they blocked.",
+          "list": "{{short}}: {{n}} of {{of}} hits with both"
+        }
+      },
+      "entry_not_dry": {
+        "bad": {
+          "title": "Wait for the utility",
+          "what1": "{{n}} of {{of}} entries were dry: no teammate utility recorded in the lane 15 s before, none from the first player up to 1 s after.",
+          "step_hold": "The first player in stops behind the last cover outside the site.",
+          "step_who": "Agree who uses utility first. {{agents}} can smoke this match.",
+          "step_who_any": "Agree who uses utility first, and put it on the entry path.",
+          "step_go": "Go once the utility works. The rest follow close.",
+          "part": "Of {{of}} entries, you used utility before {{in_support}} and went in first on {{first_entry}}, {{first_dry}} of them dry.",
+          "part_tip": "Next match, put utility on the entry path first.",
+          "limit": "It counts teammate utility 15 s before the entry and the first player's own up to 1 s after, not where it landed.",
+          "list": "{{short}}: {{n}} of {{of}} entries dry"
+        },
+        "good": {
+          "title": "No dry entries",
+          "what1": "{{n}} of {{of}} entries were not dry: teammate utility recorded in the 15 s before, or the first player's own up to 1 s after.",
+          "keep1": "Utility first, entry second.",
+          "part": "You were first in on {{first_entry}} of the entries, {{first_dry}} of them dry.",
+          "limit": "It checks that utility was recorded, not its quality, and counts the first player's own: the only utility on {{self_only}} of the entries.",
+          "list": "{{short}}: {{n}} of {{of}} entries not dry"
+        }
+      },
+      "exec_chain_tight": {
+        "bad": {
+          "title": "Go right after the utility",
+          "what1": "In {{n}} of {{of}} entries with teammate utility before them, the last piece came more than 3 s early.",
+          "step_plan": "Agree the order before the hit: utility first, then go at once.",
+          "step_window": "The last teammate utility goes out in the 3 s before the entry.",
+          "step_go": "When it lands, the first player goes and the second follows close.",
+          "part": "You used utility before {{in_support}} of your teammates' entries and were first in on {{first_entry}} of the entries. Next match, call the go as your utility lands.",
+          "limit": "This only measures how long before the entry the last teammate utility came. It cannot tell where it landed or whether it worked.",
+          "list": "{{short}}: {{n}} of {{of}} entries too late"
+        },
+        "good": {
+          "title": "Utility and entry chained",
+          "what1": "In {{n}} of {{of}} entries with teammate utility before them, the last piece came within 3 s.",
+          "keep1": "Keep going right after the utility.",
+          "part": "You used utility before {{in_support}} of your teammates' entries.",
+          "limit": "This only measures how long before the entry the last teammate utility came. It cannot tell where it landed or whether it worked.",
+          "list": "{{short}}: {{n}} of {{of}} entries chained"
+        }
+      },
+      "entry_flash_timing": {
+        "bad": {
+          "title": "Swing on the flash",
+          "what1": "In {{n}} of {{of}} entries no teammate flash or stun was recorded in the lane from 2 s before to 1 s after.",
+          "trend": "{{short}}: in {{n}} of {{of}} entries no teammate flash or stun was recorded in the lane from 2 s before to 1 s after.",
+          "step_timing": "Send the flash or stun as the first player reaches the corner. Swing when it pops.",
+          "step_hold": "Without a flash, the first player waits at the edge instead of peeking alone.",
+          "part": "You were first in on {{first_entry}} of the entries; {{first_dry}} of them had no teammate flash or stun recorded in that window.",
+          "limit": "This checks whether a teammate flash or stun was recorded in that window and lane. It cannot tell who was flashed.",
+          "list": "{{short}}: {{n}} of {{of}} entries without it"
+        },
+        "good": {
+          "title": "Swung on the flash",
+          "what1": "In {{n}} of {{of}} entries a teammate flash or stun was recorded in the lane from 2 s before to 1 s after.",
+          "trend": "{{short}}: in {{n}} of {{of}} entries a teammate flash or stun was recorded in the lane from 2 s before to 1 s after.",
+          "keep1": "Keep swinging as the flash pops.",
+          "part": "You were first in on {{first_entry}} of the entries.",
+          "limit": "This checks whether a teammate flash or stun was recorded in that window and lane. It cannot tell who was flashed.",
+          "list": "{{short}}: {{n}} of {{of}} entries with it"
+        }
+      },
+      "entry_trade_spacing": {
+        "bad": {
+          "title": "Stay close enough to trade",
+          "what1": "In {{n}} of {{of}} attack rounds 3 or more of us died and none was traded within 3 s.",
+          "what2": "By the round rule, {{not_done}} of {{of}} had an untraded death. We died {{deaths}} times on attack, {{traded}} traded within 3 s.",
+          "what2_entry": "The first player in took {{entry_died}} of those deaths, {{entry_traded}} traded.",
+          "step_order": "Agree before the hit who goes second and behind whom.",
+          "step_trade": "When the first player drops, the next one swings on that enemy at once.",
+          "step_spacing": "If the second player was too far, close the gap. Don't split into two lanes.",
+          "part": "You died {{deaths}} times on attack, traded within 3 s {{traded}} times, and went in first {{first_entry}} times. Check the minimap for someone behind you before you go.",
+          "limit": "A collapse shows the trades did not happen, not that spacing caused it.",
+          "limit_example": "A collapse shows the trades did not happen, not that spacing caused it. In R{{r}} {{who}} died with a teammate {{mate_m}} m away.",
+          "list": "{{short}}: {{n}} of {{of}} attack rounds collapsed"
+        }
+      },
+      "postplant_keep_util": {
+        "bad": {
+          "title": "Keep one piece for the defuse",
+          "what1": "{{n}} of {{of}} plants had no utility of ours recorded from the plant to the round end.",
+          "step_plan": "Before planting, agree who keeps one piece ({{who}} can).",
+          "step_plan_any": "Before planting, agree who keeps one piece for after the plant.",
+          "step_spread": "After the plant, spread out to spots that cover the spike.",
+          "step_use": "Use the kept piece when you hear the defuse start.",
+          "part": "You used utility after {{n}} of the {{of_n}} plants you were alive for. Next match, keep one piece before the plant.",
+          "limit": "This only checks that our utility was recorded after the plant, not where it went. It was not necessarily saved on purpose.",
+          "list": "{{short}}: {{n}} of {{of}} plants with none kept"
+        },
+        "good": {
+          "title": "Utility kept after the plant",
+          "what1": "{{n}} of {{of}} plants had utility of ours recorded from the plant to the round end.",
+          "keep1": "Keep agreeing who holds a piece before the plant.",
+          "part": "You used utility after {{n}} of the {{of_n}} plants you were alive for.",
+          "limit": "This only checks that our utility was recorded after the plant, not where it went. It was not necessarily saved on purpose.",
+          "list": "{{short}}: {{n}} of {{of}} plants with some kept"
+        }
+      },
+      "def_setup_cover": {
+        "bad": {
+          "title": "Don't leave a site empty",
+          "what1": "In {{empty}} of {{of}} defense rounds a site had none of our players or utility recorded at 15 s. They hit it in {{n}} of those.",
+          "step_each": "Keep a player or utility on each of {{map}}'s {{sites}} sites at the start.",
+          "step_stack": "When you stack, agree who watches the empty site. {{agents}} have recon or traps.",
+          "step_stack_any": "When you stack, agree who watches the empty site.",
+          "step_fill": "Check the minimap after the start and fill whichever site has nobody.",
+          "part": "You used utility on the hit site in {{n}} of the {{of_n}} hits you were alive for, within 10 s of the hit.",
+          "limit": "\"Empty\" means players and utility at 15 s only. It cannot tell who filled the site later or what was said on voice.",
+          "list": "{{short}}: empty site hit in {{n}} of {{of}} defense rounds"
+        },
+        "good": {
+          "title": "Every site covered at the start",
+          "what1": "{{n}} of {{of}} defense rounds had a player of ours or our utility recorded on every site at 15 s.",
+          "keep1": "Keep someone on every site at the start.",
+          "part": "You used utility on the hit site in {{n}} of the {{of_n}} hits you were alive for, within 10 s of the hit.",
+          "limit": "\"Covered\" is the setup at 15 s only. It cannot tell whether the spots were good or who found whom first.",
+          "list": "{{short}}: {{n}} of {{of}} rounds covered"
+        }
+      },
+      "def_rotate_on_signals": {
+        "bad": {
+          "title": "Rotate on clear signs",
+          "what1": "In {{n}} of {{of}} defense rounds someone left the later-hit site before 2 attackers in 1 s or enemy utility in 10 s were recorded elsewhere.",
+          "step_wait": "Wait until at least 2 attackers show or enemy utility is used on the other side.",
+          "step_call": "Say it when you rotate, so whoever stays knows the site is a player short.",
+          "part": "You left early {{left}} times, {{left_bad}} of them before the signs were there.",
+          "limit": "\"Recorded attackers\" counts players in that lane in the replay. It does not mean you knew they were there.",
+          "list": "{{short}}: {{n}} of {{of}} rounds rotated early"
+        }
+      },
+      "retake_together": {
+        "bad": {
+          "title": "Group up, then retake together",
+          "what1": "{{n}} of {{of}} retakes missed: {{no_util}} without our utility recorded before arrival, {{alone}} where the first died before backup. We defused {{defused}} of {{plants}} plants.",
+          "step_wait": "After the plant, stop outside the site and wait for the others.",
+          "step_util": "Use utility on the spike area before going in.",
+          "step_go": "Go in together. Players already on site hide and stall instead of fighting alone.",
+          "budget": "R{{r}}: group at {{go}}, about {{transit}} s to the spike in a straight line at running speed, 7 s full defuse: about {{spare}} s of 45 left. This is only an estimate. It does not mean the defuse would have worked.",
+          "part": "You arrived on {{arrived}} of the retakes, were first on {{first}} and died before a second player arrived on {{alone}}. Next match, wait outside for the second player.",
+          "limit": "Waiting spots are on each player's own path; travel time is a straight-line estimate. Remaining utility is unknown, and there is no wall data.",
+          "list": "{{short}}: {{n}} of {{of}} retakes missed"
+        },
+        "good": {
+          "title": "Retook together",
+          "what1": "{{n}} of {{of}} retakes went right: our utility was recorded on site before arrival, and the first player did not die before a second arrived.",
+          "keep1": "Keep grouping and using utility before you go in together.",
+          "part": "You arrived on {{arrived}} of the retakes and were first on {{first}} of them.",
+          "limit": "This checks our utility on site before arrival and whether the first player died first. It cannot tell who still had which utility.",
+          "list": "{{short}}: {{n}} of {{of}} retakes together"
+        }
+      },
+      "econ_buy_together": {
+        "bad": {
+          "title": "Buy together, save together",
+          "what1": "In {{n}} of {{of}} rounds the buys did not match: half of us bought and half saved in {{split}}; someone bought or saved alone in {{desync}}.",
+          "step_check": "In the buy phase, check your teammates' money before you decide.",
+          "step_call": "When the team can't all buy, save together and buy together next round.",
+          "part": "This match you bought alone in {{solo_buy}} of {{rounds}} rounds and saved alone in {{solo_save}}.",
+          "limit": "This only sees what each player bought. It cannot hear how the team agreed on it.",
+          "list": "{{short}}: {{n}} of {{of}} rounds out of step"
+        },
+        "good": {
+          "title": "Bought and saved together",
+          "what1": "In {{n}} of {{of}} rounds the whole team bought or saved together.",
+          "keep1": "Keep checking teammates' money before you buy.",
+          "part": "This match you bought alone in {{solo_buy}} of {{rounds}} rounds and saved alone in {{solo_save}}.",
+          "limit": "This only sees what each player bought. It cannot hear how the team agreed on it.",
+          "list": "{{short}}: {{n}} of {{of}} rounds in step"
+        }
+      },
+      "comp_has_controller": {
+        "bad": {
+          "title": "Play a controller",
+          "what1": "This roster had no controller, so nobody could smoke a hit.",
+          "what1_pooled": "{{n}} of {{k}} matches had no controller on the roster.",
+          "step_pick": "Keep a controller slot at agent select.",
+          "step_fill": "If nobody picks one, consider filling it yourself.",
+          "limit": "This only checks whether the roster had a controller, not how well they smoked.",
+          "list": "{{short}}: {{n}} of {{k}} matches without one"
+        }
+      }
+    },
+    "head": {
+      "what": "What happened",
+      "why": "Why it matters",
+      "fix": "What to do",
+      "keep": "Keep doing",
+      "limit": "Limits",
+      "budget": "Time budget"
+    },
+    "all_good": "No team problems to fix this match. Well done.",
+    "all_good_merged": "No team problems to fix across these matches. Well done."
+  },
+  "replay": {
+    "clock_plus": "+{{s}} s",
+    "list": {
+      "sep": ", ",
+      "and": " and "
+    },
+    "kind": {
+      "smoke": "smoke",
+      "flash": "flash",
+      "stun": "stun",
+      "molly": "molly",
+      "wall": "wall",
+      "recon": "recon",
+      "trap": "trap"
+    },
+    "result": {
+      "defuse": "defused",
+      "detonate": "spike detonated",
+      "elim_won": "we eliminated them",
+      "elim_lost": "we were eliminated",
+      "time": "time ran out"
+    },
+    "buy": {
+      "pistol": "a pistol round",
+      "eco": "an eco",
+      "full": "a full buy",
+      "split": "a split buy",
+      "partial": "a partial buy",
+      "overtime": "overtime"
+    },
+    "moment": {
+      "first_blood_us": "{{clock}} {{killer}} killed {{victim}} at {{place}}, the first kill of the round.",
+      "first_blood_us_noplace": "{{clock}} {{killer}} killed {{victim}}, the first kill of the round.",
+      "first_blood_them": "{{clock}} {{victim}} died to {{killer}} at {{place}}, so we went a player down first.",
+      "first_blood_them_noplace": "{{clock}} {{victim}} died to {{killer}}, so we went a player down first.",
+      "untraded_tail": "Nobody traded within 3 s.",
+      "untraded_tail_mate": "Nobody traded within 3 s; the nearest teammate was {{mate_m}} m away.",
+      "exec_us": "{{clock}} We hit {{site}}.",
+      "exec_them": "{{clock}} They hit {{site}}.",
+      "exec_kinds_us": "From 8 s before to 10 s after, the lane had our {{kinds}} recorded.",
+      "exec_kinds_them": "From 8 s before to 10 s after, the lane had their {{kinds}} recorded.",
+      "exec_kinds_none": "From 8 s before to 10 s after, no utility was recorded in the lane.",
+      "entry_us": "{{clock}} {{who}} went into {{site}} first.",
+      "entry_them": "{{clock}} {{who}} went into {{site}} first for them.",
+      "entry_merged_us": "{{clock}} We hit {{site}} and {{who}} went in first.",
+      "entry_merged_them": "{{clock}} They hit {{site}} and {{who}} went in first.",
+      "entry_dry": "No teammate utility was recorded on {{site}} in the 15 s before, and none from {{who}} up to 1 s after.",
+      "entry_died": "They died {{s}} s after going in.",
+      "entry_died_traded": "They died {{s}} s after going in and were traded within 3 s.",
+      "entry_kill_at": "They got a kill at the moment of the entry.",
+      "entry_kill_after": "They got a kill {{s}} s after going in.",
+      "entry_kill_before": "They got a kill {{s}} s before going in.",
+      "plant_us": "{{clock}} We planted on {{site}}, {{a_us}} against {{a_them}}.",
+      "plant_them": "{{clock}} They planted on {{site}}; we had {{a_us}} alive to their {{a_them}}.",
+      "untraded": "{{clock}} {{victim}} died at {{place}} and nobody traded within 3 s.",
+      "untraded_noplace": "{{clock}} {{victim}} died and nobody traded within 3 s.",
+      "mate": "The nearest teammate was {{mate_m}} m away.",
+      "trade_kill": "{{clock}} {{killer}} killed {{victim}}, trading {{avenged}} within 3 s.",
+      "left_early": "{{clock}} {{who}} left {{from}} for {{to}}, arriving at {{arr}}.",
+      "left_seen": "In the 1 s before, the replay recorded {{seen}} of the attackers on the {{to}} side.",
+      "left_util_yes": "Enemy utility was recorded there in the 10 s before.",
+      "left_util_no": "No enemy utility was recorded there in the 10 s before.",
+      "setup15": "At 15 s nobody on our team was on {{lanes}}.",
+      "arrival": "{{clock}} {{who}} was first back on {{site}}.",
+      "arrival_util_none": "No utility of ours was recorded on {{site}} between the plant and this arrival.",
+      "arrival_util_yes": "Our utility was recorded on {{site}} between the plant and this arrival.",
+      "arrival_util_unknown": "There is no utility record for {{site}} between the plant and this arrival.",
+      "arrival_died_second": "{{who}} died at {{died}}, before the second player arrived at {{second}}.",
+      "arrival_died_nosecond": "{{who}} died at {{died}}, and no second player arrived.",
+      "clutch_us": "{{clock}} Only {{who}} was left for us; they still had {{n_opp}}.",
+      "clutch_them": "{{clock}} Only {{who}} was left for them; we still had {{n_opp}}.",
+      "end_won": "Round over: {{result}}. We won.",
+      "end_lost": "Round over: {{result}}. We lost.",
+      "end_defuse_us": "{{clock}} We defused. We won the round.",
+      "end_defuse_them": "{{clock}} They defused. We lost the round.",
+      "end_explode_won": "{{clock}} The spike detonated. We won the round.",
+      "end_explode_lost": "{{clock}} The spike detonated. We lost the round.",
+      "death": "{{clock}} {{victim}} died.",
+      "anchor_death": "{{clock}} {{victim}}, already on site, died.",
+      "kill_exec_after": "{{clock}} {{victim}} died to {{killer}} {{s}} s after the entry.",
+      "kill_exec_before": "{{clock}} {{victim}} died to {{killer}} {{s}} s before the entry.",
+      "kill_exec_at": "{{clock}} {{victim}} died to {{killer}} at the moment of the entry.",
+      "kill_exec_entrant_after": "{{clock}} {{victim}}, the first player in, died to {{killer}} {{s}} s after the entry.",
+      "kill_exec_entrant_before": "{{clock}} {{victim}}, the first player in, died to {{killer}} {{s}} s before the entry.",
+      "kill_exec_entrant_at": "{{clock}} {{victim}}, the first player in, died to {{killer}} at the moment of the entry.",
+      "arrival_n": "{{clock}} {{who}} arrived.",
+      "util_after": "{{clock}} {{who}} used {{kind}} on {{site}}, {{s}} s after the entry.",
+      "util_before": "{{clock}} {{who}} used {{kind}} on {{site}}, {{s}} s before the entry.",
+      "util_at": "{{clock}} {{who}} used {{kind}} on {{site}} at the moment of the entry.",
+      "untraded3": "{{clock}} 3 s passed and nobody killed {{killer}}: the death was not traded.",
+      "death_trade": "{{clock}} {{victim}} died at {{place}}; the nearest teammate, {{near}}, was {{mate_m}} m away.",
+      "death_trade_noplace": "{{clock}} {{victim}} died."
+    },
+    "fix": {
+      "sim_from": "The simulation starts here.",
+      "sim_from_example": "The simulation starts here, as one example of the rule.",
+      "hold_trade": "{{near}} waits by the dashed ring. They really passed this spot {{s}} s earlier, {{d_m}} m from the trade spot.",
+      "death_fix_trade": "Suppose they stood there: when {{victim}} drops, {{near}} is about {{z_m}} m from the body, {{gain_m}} m closer than in the replay.",
+      "trade_limit": "This only shows standing closer. Whether they could hit the killer and land the trade is not simulated.",
+      "hold_retake": "{{who}} waits on the dashed ring. It is their own spot {{s}} s before reaching the site, still outside.",
+      "go": "Suppose the first players wait outside: everyone is there at {{go}} and you go in together.",
+      "go_anchor": "Players already on site hide and stall instead of fighting alone.",
+      "go_util": "Use the {{delay}} s of waiting to put utility on the spike first (not drawn).",
+      "go_alone": "This way the first player does not enter before the second arrives.",
+      "together": "{{clock}} {{n}} of us reach the site together.",
+      "budget": "Estimate: regroup at {{go}}, about {{transit}} s to the spike in a straight line at running speed (no detours, walking or contact), 7 s full defuse: about {{spare}} s of the 45 s left.",
+      "budget_limit": "This is only an estimate. It does not mean the defuse would land.",
+      "could_group_ok": "{{go}}: the last player, {{who}}, is outside the site. If whoever arrived first had waited outside, you could go in together now.",
+      "could_group_short": "Regrouping takes until {{go}}. At running speed in a straight line only about {{spare}} s would be left, under the 3 s a defuse needs to spare.",
+      "could_group_late": "Regrouping takes until {{go}}. At running speed in a straight line the defuse would come too late.",
+      "smoke_hold": "{{who}} waits at the doorstep. It is their own spot {{s}} s before the entry.",
+      "smoke_ring": "Your smoker smokes now. The dashed ring is where the player who killed us stood, found in the replay afterwards. It is not a smoke landing spot.",
+      "entry_fix": "{{s}} s later {{who}} goes in on their own route.",
+      "flash_star": "Flash or stun as they peek. The star marks timing, not a landing spot.",
+      "entry_stop": "It is drawn up to the entry only. The duel after it is not simulated.",
+      "band_exec": "Cue, not a simulation: the 3 s before the entry.",
+      "band_smoke": "The smoke goes out in this window, before the entry.",
+      "band_no_smoker": "Nobody on this roster can smoke, so a smoke needs a composition change first.",
+      "ring_no_smoker": "The dashed ring is where the player who killed us stood, found in the replay afterwards. It only marks where the danger came from.",
+      "band_nopos": "No kill position could be verified this round, so no smoke is drawn.",
+      "band_flash": "The flash or stun goes in with the entry.",
+      "entry_exec": "{{who}} goes in at the original time.",
+      "only_smoke": "A flash or stun was already recorded; only the smoke was missing this round.",
+      "band_generic_flash": "Cue, not a simulation: from 2 s before to 1 s after the entry is the window for a flash or stun.",
+      "band_generic_chain": "Cue, not a simulation: the 3 s before the entry is the window for utility.",
+      "ghost": "Trade spot (static illustration, not a simulation): where the player who died stood 1.5 s earlier, more than 2 m closer than the nearest teammate.",
+      "hold_rotate": "{{who}} stays on {{from}}, at their own position at the moment they left ({{clock}}).",
+      "exec_rotate": "{{clock}} They hit {{site}}. Had they stayed, {{who}} would still be on {{from}}.",
+      "rotate_stop": "It is drawn up to this moment only. Whether the site holds is not simulated."
+    },
+    "reason": {
+      "not_on_track": "No simulation this round: the trade spot is not on {{trader}}'s own path. {{trader}} came within {{d}} m of it. The right side is the actual replay with the static trade spot.",
+      "hold_before_window": "No simulation this round: {{trader}} was last on the trade spot {{s}} s before the death, before this clip starts (5 s before the death). The right side is the actual replay with the static trade spot.",
+      "track_gap": "No simulation this round: the part of the path it needs has missing frames or a death in it. The right side is the actual replay.",
+      "no_correction": "No simulation this round: the player who died barely moved or had no position sample in the last 1.5 s, or no spot was at least 2 m closer than the nearest teammate. Only text is given.",
+      "check_failed": "The simulation did not pass its checks this round, so the right side gives a cue or text only.",
+      "anchor_rejected": "The key event of this scene did not pass its source check, so nothing is drawn.",
+      "script_invalid": "The simulation's timing breaks the playback rules this round, so the right side gives a cue or text only.",
+      "no_time_change": "No \"go in together\" simulation this round: the first and last players arrived almost at once, so waiting would not change when anyone arrives.",
+      "no_util_change": "No \"go in together\" simulation this round: it was judged on missing utility before the arrival, and even by the delayed arrival the replay records no utility of ours on the spike site. A simulation cannot change that, so only the rule's advice is given.",
+      "no_correction_nosample": "No \"go in together\" simulation this round: the waiting spots have no samples.",
+      "no_correction_short": "No \"go in together\" simulation this round: after regrouping less than 3 s would be left.",
+      "no_correction_late": "No \"go in together\" simulation this round: after regrouping the defuse would be too late.",
+      "scene_dropped": "The retake data of this round did not pass its checks, so only text is given."
+    },
+    "pane": {
+      "postplant_keep_util": {
+        "what": "From the plant to the round end, no utility of ours was recorded.",
+        "fix": "Before planting, agree who keeps one piece for after the plant."
+      },
+      "econ_buy_together": {
+        "what": "This round was {{buy}} for us, and the buys did not match.",
+        "fix": "In the buy phase, check your teammates' money and buy or save together."
+      },
+      "def_setup_cover": {
+        "what": "At 15 s nobody on our team and no utility of ours was recorded on {{lanes}}, and that is where they hit.",
+        "fix": "Agree at the start who watches which site. If you leave one open on purpose, say so."
+      },
+      "def_rotate_on_signals": {
+        "what": "Someone left their site before the rule's signs: fewer than 2 attackers recorded on the other side in the 1 s before, and no enemy utility there in the 10 s before.",
+        "fix": "By the rule, leave your site once at least 2 attackers or enemy utility are recorded on the other side."
+      },
+      "rotate_what": "{{left}} {{who}} left {{from}} for {{to}}. In the 1 s before, the replay recorded {{seen}} of the attackers there, and no enemy utility in the 10 s before. They hit {{site}} at {{exec}}.",
+      "retake_one": "After the plant we had {{alive}} alive and only {{n}} reached the site, so there is no \"together\" to show.",
+      "retake_one_who": "After the plant we had {{alive}} alive and only {{who}} reached the site, at {{t}}, so there is no \"together\" to show.",
+      "retake_last_who": "After the plant we had 1 alive: {{who}} reached the site at {{t}}.",
+      "retake_last": "After the plant we had 1 alive, and nobody reached the site.",
+      "retake_one_fix": "Regroup outside the site and go in once the last player is there. If you are short, don't trickle in one by one.",
+      "retake_last_fix_none": "With 1 alive there was nobody to wait for, so this rule has nothing to change here.",
+      "retake_seq": "After the plant we had {{alive}} alive; retakers reached the site at {{seq}}.",
+      "retake_lone": "The first player to arrive died before anyone else arrived.",
+      "retake_no_util": "No utility of ours was recorded on the spike site between the plant and the first arrival.",
+      "retake_fix": "Regroup outside the site and go in together once the last player is there.",
+      "retake_fix_util": "Regroup outside the site and go in together once the last player is there. Put utility on the spike before going in.",
+      "retake_fix_util_only": "Put utility on the spike before going in.",
+      "entry_trade_spacing": {
+        "what": "This round 3 or more of us died and none was traded within 3 s.",
+        "fix": "The second player stays closer and trades as soon as the fight starts. There is no wall data, so the exact angle is not known."
+      },
+      "exec_smoke_and_flash": {
+        "what": "From 8 s before to 10 s after the hit, the lane did not have both a smoke and a flash or stun recorded.",
+        "fix": "In the 3 s before the entry, let your smoker smoke first and send the flash or stun in with the entry.",
+        "fix_no_smoker": "Nobody on this roster can smoke: keep a controller slot at agent select, and send the flash or stun in with the entry."
+      },
+      "entry_not_dry": {
+        "what": "No teammate utility was recorded on {{site}} in the 15 s before the entry, and none from the first player in up to 1 s after.",
+        "fix": "Let a teammate use one piece of utility before you go in."
+      },
+      "chain_what": "The last teammate utility came {{s}} s before the entry, more than 3 s.",
+      "chain_what_unknown": "Teammate utility came more than 3 s before the entry.",
+      "chain_fix": "Finish utility within 3 s of the entry and go right after.",
+      "entry_flash_timing": {
+        "what": "From 2 s before to 1 s after the entry, no teammate flash or stun was recorded in the lane.",
+        "fix": "Flash or stun as the first player in peeks."
+      },
+      "star_note": "The star marks timing, not a landing spot."
+    },
+    "state": {
+      "sim_label": "Simulation: only waiting spots and timing change, every route was really walked this round; enemy reactions and results are not simulated",
+      "cue_ghost_label": "The right side is the actual replay plus a static trade spot, not a simulation",
+      "cue_timing_label": "The right side is the actual replay plus a timing cue (time window); people and actions are unchanged",
+      "cue_timing_star_label": "The right side is the actual replay plus timing cues (time window, star); people and actions are unchanged",
+      "text_label": "Text only this round",
+      "corner_same": "Same as the left · simulation starts in {{s}} s",
+      "corner_running": "Simulating",
+      "corner_done": "Simulation ends here",
+      "sim_note": "Faded, still icons are the enemies (their real positions at {{clock}}) and teammates who were not re-timed. Before \"simulation starts\" it equals the left side.",
+      "sim_note_kill": "Faded, still icons are the enemies (their real positions at {{clock}}; the killer {{killer}} is marked where they stood at the kill, {{kill_clock}}) and teammates who were not re-timed. Before \"simulation starts\" it equals the left side.",
+      "more_title": "Also this round",
+      "more_open": "Show this",
+      "cue_word_star": "star",
+      "cue_word_window": "time window",
+      "cue_word_ghost": "trade spot"
+    },
+    "proof": {
+      "head_element": "Element",
+      "head_real": "Real data from this round",
+      "head_unknown": "Not simulated or not known",
+      "hold": {
+        "element": "Waiting spot",
+        "real": "This player really stood here this round (their own frame, {{clock}})",
+        "unknown": "Whether they would be shot here; whom they would find"
+      },
+      "go_retake": {
+        "element": "Start time",
+        "real": "When the rule says to go: once the last player is outside",
+        "unknown": "What going then would lead to"
+      },
+      "go_exec": {
+        "element": "Start time",
+        "real": "When the rule says to go: 2 s after the smoke",
+        "unknown": "What going then would lead to"
+      },
+      "go_exec_no_smoker": {
+        "element": "Start time",
+        "real": "When the rule says to go: enter 2 s after stopping",
+        "unknown": "What going then would lead to"
+      },
+      "route": {
+        "element": "Route after the wait",
+        "real": "Every step is their own recorded route at their recorded speed",
+        "unknown": "Whether they get shot on the way; how the enemy reacts"
+      },
+      "stay": {
+        "element": "Stays put",
+        "real": "The player stops moving in the simulation, at their own frame",
+        "unknown": "Whether staying holds the site; whether the enemy changes plan"
+      },
+      "stay_trade": {
+        "element": "Stays put",
+        "real": "In the simulation the trader stops at their own frame",
+        "unknown": "Whether they could hit the killer or land the trade"
+      },
+      "enemy": {
+        "element": "Faded enemy markers",
+        "real": "Where the enemies really stood at {{clock}}",
+        "unknown": "That they would stay there"
+      },
+      "enemy_kill": {
+        "element": "Killer marker (kill time)",
+        "real": "Where {{killer}} really stood at the kill ({{clock}})",
+        "unknown": "That they would stay there"
+      },
+      "enemy_snap": {
+        "element": "Enemy snapshot marker",
+        "real": "Where {{who}} really stood at {{clock}}",
+        "unknown": "That they would stay there"
+      },
+      "ring": {
+        "element": "Dashed ring (danger)",
+        "real": "Where the player who killed us stood, found in the replay afterwards",
+        "unknown": "The smoke landing spot; whether the enemy moves"
+      },
+      "ring_no_smoker": {
+        "element": "Dashed ring (danger)",
+        "real": "Where the player who killed us stood, found in the replay afterwards",
+        "unknown": "Whether the enemy moves"
+      },
+      "star": {
+        "element": "Star",
+        "real": "Flash or stun timing: the moment the first player in peeks",
+        "unknown": "Landing spot; who gets flashed"
+      },
+      "ref_plant": {
+        "element": "Dashed triangle (plant)",
+        "real": "Where and when the spike was actually planted ({{clock}}, after the simulation starts)",
+        "unknown": "The simulated spike does not follow it; what happens after the plant is not simulated"
+      },
+      "end": {
+        "element": "Stops 1.5 s after the correction",
+        "real": "The simulation stops at this moment",
+        "unknown": "The result: whether the trade, defuse or duel works"
+      },
+      "ghost": {
+        "element": "Dashed ring (trade spot)",
+        "real": "The player who died stood here 1.5 s earlier, more than 2 m closer than the nearest teammate",
+        "unknown": "Whether standing here reaches the killer or lands the trade"
+      },
+      "same": {
+        "element": "People and actions on the right",
+        "real": "Exactly the left side: the actual replay",
+        "unknown": "How the enemy would react to another spot or timing"
+      },
+      "band": {
+        "element": "Time window",
+        "real": "When the utility belongs",
+        "unknown": "That using it then works"
+      }
+    },
+    "summary": {
+      "attack": "We attack",
+      "defense": "We defend",
+      "exec_us": "hit {{site}}",
+      "exec_us_kinds": "hit {{site}} with {{kinds}} recorded",
+      "exec_us_none": "hit {{site}} with no utility recorded in the lane",
+      "exec_them": "they hit {{site}}",
+      "fb_us": "we got the first kill",
+      "fb_them": "we went a player down first",
+      "plant_us": "we planted",
+      "plant_them": "they planted",
+      "res": {
+        "defuse_us": "we defused",
+        "defuse_them": "they defused",
+        "detonate_won": "the spike detonated and we won",
+        "detonate_lost": "the spike detonated and we lost",
+        "elim_won": "we eliminated them",
+        "elim_lost": "we were eliminated",
+        "time_won": "time ran out and we won",
+        "time_lost": "time ran out and we lost"
+      },
+      "line": "{{parts}}.",
+      "sep": ", ",
+      "fix": "To fix: {{title}}.",
+      "none": "Nothing clear to fix.",
+      "na": "This round was not assessed."
+    },
+    "card": {
+      "none_title": "Nothing clear to fix this round",
+      "none_what": "The local rules found no problem this round.",
+      "none_note": "This does not mean the round was perfect: there is no wall or voice data, and the rules check only these few things.",
+      "none_left": "The left side shows the actual replay and key moments as usual.",
+      "none_left_noreplay": "The left side has text only (no replay data for this round).",
+      "na_title": "This round was not assessed",
+      "na_what": "The local rules had nothing to assess this round (for example no hit and no plant), so the right side gives no verdict.",
+      "na_tag": "Not assessed",
+      "text_head_what": "This round",
+      "text_head_fix": "What to do",
+      "text_head_why": "Why text only"
+    },
+    "read": {
+      "missing": "No round review data yet for this match. Re-import the replay to see it.",
+      "old": "The round review data of this match is an older version. Re-import the replay to see it.",
+      "unsupported": "Round review does not support this map yet (no minimap calibration).",
+      "broken_row": "The round review data for round {{r}} is damaged, so this round can't be opened. Other rounds are not affected.",
+      "duplicate_agent": "More than one player on the same side used the same agent in this match, so the round review can't tell them apart and isn't shown.",
+      "no_round": "This match has no round review data for round {{r}}."
+    },
+    "tracks": {
+      "no_replay": "Replay data for this round is missing: the left side lists key moments only; the right side gives a static picture or text.",
+      "no_frames": "The replay for this round has no position data: the left side lists key moments only; the right side gives a static picture or text.",
+      "no_table": "Replay position data for this match is missing: the left side lists key moments only; the right side gives a static picture or text.",
+      "fb_kill_marker": "The killer's position for this correction could not be verified, so the right side plays no simulation and gives a static picture or text instead; the left side plays as usual.",
+      "fb_no_position": "The route this simulation needs is missing position data, so the right side plays no simulation and gives a static picture or text instead; the left side plays as usual.",
+      "static_note": "Static picture: only the positions stored for this round; it does not move."
+    },
+    "static": {
+      "title_trade": "Trade spacing · R{{r}} (illustrative)",
+      "title_retake": "Retake together · R{{r}} (illustrative)",
+      "title_exec": "Smoke and flash on the hit · R{{r}} (illustrative)",
+      "p_actual": "What happened: ",
+      "p_fix": "Fix: ",
+      "p_budget": "Time budget (estimate): ",
+      "p_limit": "Illustrative: ",
+      "legend_us": "Us",
+      "legend_them": "Them",
+      "legend_dead": "Died",
+      "legend_fix": "Correction (dashed)",
+      "legend_trail": "Last few seconds of movement",
+      "legend_star": "Flash timing (not a landing spot)",
+      "legend_util": "Utility used",
+      "t_actual": "{{victim}} died at {{place}} at {{clock}}. The nearest teammate, {{near}}, was {{m}} m away, and nobody killed {{killer}} within 3 s. This round we traded {{traded}} of our {{us}} deaths.",
+      "t_actual_entry": "{{victim}}, the first player in, died at {{place}} at {{clock}}. The nearest teammate, {{near}}, was {{m}} m away, and nobody killed {{killer}} within 3 s. This round we traded {{traded}} of our {{us}} deaths.",
+      "t_fix_ghost": "Suppose the second player had been closer: stand on the dashed ring, {{victim}}'s own spot {{gs}} s earlier, about {{g}} m from the death.",
+      "t_fix_still": "{{victim}} barely moved in the last {{gs}} s, so there is no own spot to borrow. The nearest teammate should hold a spot that reaches this angle and swing on the first shot.",
+      "t_fix_nosample": "{{victim}} has no usable position sample {{gs}} s before dying, so no trade spot is drawn.",
+      "t_fix_close": "The map shows no spot clearly better (at least 2 m closer) than where {{near}} stood, so no trade spot is drawn.",
+      "t_lim_ghost": "The ring is a real spot {{victim}} stood on, not an invented point. With no wall data, it does not prove a shot at {{killer}} or a route for a teammate.",
+      "t_lim_actual": "Actual positions only. There is no wall data, so it cannot tell who could find whom.",
+      "t_l_ghost": "Trade spot",
+      "t_l_victim": "{{victim}} died",
+      "t_l_killer": "Killer {{killer}}",
+      "t_l_near": "{{near}} · {{m}} m",
+      "t_mode_ghost": "Drawn correction: trade spot on the victim's own path",
+      "mode_actual": "No correction drawn",
+      "r_actual": "Spike down on {{site}} at {{clock}} with {{alive}} of us alive. Retake: {{arrivals}} arrived one by one, {{gaps}} s apart.",
+      "r_actual_plain": "Spike down on {{site}} at {{clock}} with {{alive}} of us alive. Retake: {{arrivals}} arrived.",
+      "r_actual_anchors": "At the plant {{n}} of us were already on {{site}} ({{who}}).",
+      "r_actual_no_util": "No utility of ours was recorded on the spike site between the plant and the first arrival.",
+      "r_actual_util": "Our utility was recorded on the spike site between the plant and the first arrival.",
+      "r_actual_result": "Result: {{result}}.",
+      "r_fix": "Each retaker stops on their dashed ring, their own spot 1 s before arriving and still outside, and waits until the last one is in place ({{go}}). Then all go in together.",
+      "r_fix_anchor": "Players already on site hide and stall instead of fighting alone.",
+      "r_fix_util": "Put utility on the spike before going in.",
+      "r_budget": "Group at {{go}}, about {{transit}} s to the spike (straight line at running speed, no detours, walking or contact), 7 s full defuse: about {{spare}} s of 45 left. This is only a time budget. It does not mean the defuse would have worked.",
+      "r_fix_late": "Waiting for the last retaker would take until {{go}}, which by the estimate leaves no time to defuse, so no waiting spots are drawn.",
+      "r_fix_short": "Waiting for the last retaker would take until {{go}}, leaving about {{spare}} s by the estimate, under the 3 s a defuse needs to spare, so no waiting spots are drawn.",
+      "r_fix_nosample": "Waiting spots not sampled: {{who}} has no usable own position 1 to 3 s before arriving (alive, outside the site), so no waiting spots are drawn and no time budget is given.",
+      "r_lim": "Each waiting spot is on that player's own path, and travel time is a straight-line estimate. We don't know who still had which utility, and there is no wall data.",
+      "r_l_spike": "Spike",
+      "r_l_arr": "{{who}} {{t}}",
+      "r_l_wait": "{{who}} waits",
+      "r_l_anchor": "{{who}} (already on {{site}})",
+      "r_l_dead": "{{who}} died {{t}}",
+      "r_mode_fix": "Drawn correction: each retaker's waiting spot (own path) and the moment to go together",
+      "r_t_go": "Go together {{go}}",
+      "r_t_transit": "travel (est.)",
+      "r_t_defuse": "7 s defuse",
+      "r_t_end": "45 s",
+      "e_actual_none": "{{site}} hit at {{clock}} with no utility recorded in the lane from 8 s before to 10 s after; {{entrant}} went in first at {{eclock}}.",
+      "e_actual_kinds": "{{site}} hit at {{clock}}: in the lane from 8 s before to 10 s after, {{have}} recorded but no {{missing}}; {{entrant}} went in first at {{eclock}}.",
+      "e_died": "{{entrant}} died {{d}} s after going in.",
+      "e_fix_smoke_ring": "Your smoker smokes within 3 s before the entry. The dashed ring marks where the danger came from this round.",
+      "e_fix_smoke_plain": "Your smoker smokes within 3 s before the entry. There is no verified kill position this round, so no smoke spot is drawn.",
+      "e_fix_no_smoke": "Nobody on this roster has a smoke. Fix the composition first.",
+      "e_fix_no_smoke_ring": "Nobody on this roster has a smoke. Fix the composition first. The dashed ring marks where the danger came from this round.",
+      "e_fix_flash": "Flash or stun the moment the first player in peeks (the star marks timing, not a landing spot).",
+      "e_lim_ring": "The dashed ring is where the player who killed us stood, found in the replay afterwards. It does not mean the smoke must land there or that it would block a particular line. The ring size is a drawing radius.",
+      "e_lim_ring_no_smoke": "The dashed ring is where the player who killed us stood, found in the replay afterwards. It only marks where the danger came from. The ring size is a drawing radius.",
+      "e_lim_timing": "Only the timing is corrected, not positions. There is no wall data.",
+      "e_l_entrant": "{{who}} enters",
+      "e_l_dead": "{{who}} died",
+      "e_l_killer": "Killer {{who}}",
+      "e_l_ring": "Kill spot (found afterwards)",
+      "e_l_star": "Flash timing",
+      "e_mode": "Drawn correction: {{items}}",
+      "e_mode_ring": "smoke reference spot (kill position found afterwards)",
+      "e_mode_ring_no_smoke": "danger spot (kill position found afterwards)",
+      "e_mode_star": "flash timing",
+      "e_mode_band": "utility window",
+      "e_t_band": "Smoke and flash in these 3 s",
+      "e_t_band_no_smoke": "Utility in these 3 s",
+      "e_t_entry": "Entry",
+      "tl_dead": "{{who}} died",
+      "tl_in": "{{who}} in"
+    },
+    "overlay": {
+      "ghost": "Trade spot",
+      "ring": "Danger came from here (found in the replay afterwards)",
+      "hold_exec": "Wait for the smoke",
+      "hold_exec_no_smoker": "Wait at the doorstep",
+      "star": "Flash timing",
+      "hold_rotate": "Stay on site",
+      "ghost_cue": "Trade spot (static illustration, not a simulation)"
+    },
+    "head": {
+      "moments": "Key moments this round",
+      "left": "Left: the actual replay",
+      "right": "Right side",
+      "proof": "What is real",
+      "summary": "This round"
+    }
+  }
+}

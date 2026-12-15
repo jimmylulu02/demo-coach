@@ -1,0 +1,1993 @@
+{
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "string",
+      "enum": [
+        "2.1"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "zh-CN",
+        "en"
+      ]
+    },
+    "catalog_version": {
+      "type": "string"
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "match": {
+            "type": "string"
+          },
+          "map": {
+            "type": "string"
+          },
+          "queue": {
+            "type": "string"
+          },
+          "rounds_played": {
+            "type": "integer"
+          },
+          "score": {
+            "type": "object",
+            "properties": {
+              "us": {
+                "type": "integer"
+              },
+              "them": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "us",
+              "them"
+            ],
+            "additionalProperties": false
+          },
+          "first_side_us": {
+            "type": "string",
+            "enum": [
+              "attack",
+              "defense"
+            ]
+          },
+          "overtime": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "afk_penalty",
+                "kill_outlier"
+              ]
+            }
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "player": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "controller",
+                    "initiator",
+                    "duelist",
+                    "sentinel"
+                  ]
+                }
+              },
+              "required": [
+                "player",
+                "name",
+                "role"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "focus": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "player": {
+                "type": "string"
+              },
+              "facts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "enum": [
+                        "att_entry_first2",
+                        "att_exec_util",
+                        "att_postplant_util",
+                        "att_util_live",
+                        "def_rotate_to_hit",
+                        "def_setup_on_hit",
+                        "def_util_on_hit"
+                      ]
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "attack",
+                        "defense"
+                      ]
+                    },
+                    "n": {
+                      "type": "integer"
+                    },
+                    "of_n": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "side",
+                    "n",
+                    "of_n"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "economy": {
+                "type": "object",
+                "properties": {
+                  "rounds": {
+                    "type": "integer"
+                  },
+                  "solo_buy": {
+                    "type": "integer"
+                  },
+                  "solo_save": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rounds",
+                  "solo_buy",
+                  "solo_save"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "player",
+              "facts",
+              "economy"
+            ],
+            "additionalProperties": false
+          },
+          "rounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "r": {
+                  "type": "integer"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "attack",
+                    "defense"
+                  ]
+                },
+                "won": {
+                  "type": "boolean"
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "elimination",
+                    "defuse",
+                    "detonate",
+                    "time_expired"
+                  ]
+                },
+                "afk": {
+                  "type": "object",
+                  "properties": {
+                    "us": {
+                      "type": "boolean"
+                    },
+                    "them": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "us",
+                    "them"
+                  ],
+                  "additionalProperties": false
+                },
+                "buy": {
+                  "type": "object",
+                  "properties": {
+                    "us": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "pistol",
+                        "eco",
+                        "partial",
+                        "split",
+                        "full",
+                        "overtime",
+                        null
+                      ]
+                    },
+                    "them": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "pistol",
+                        "eco",
+                        "partial",
+                        "split",
+                        "full",
+                        "overtime",
+                        null
+                      ]
+                    }
+                  },
+                  "required": [
+                    "us",
+                    "them"
+                  ],
+                  "additionalProperties": false
+                },
+                "desync": {
+                  "type": "object",
+                  "properties": {
+                    "us": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "them": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "us",
+                    "them"
+                  ],
+                  "additionalProperties": false
+                },
+                "exec": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "team": {
+                      "type": "string",
+                      "enum": [
+                        "us",
+                        "them"
+                      ]
+                    },
+                    "site": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C"
+                      ]
+                    },
+                    "class": {
+                      "type": "string",
+                      "enum": [
+                        "rush",
+                        "default",
+                        "late"
+                      ]
+                    },
+                    "clock": {
+                      "type": "string"
+                    },
+                    "fake_site": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        null
+                      ]
+                    },
+                    "kinds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "smoke",
+                          "flash",
+                          "stun",
+                          "molly",
+                          "wall",
+                          "recon",
+                          "trap"
+                        ]
+                      }
+                    },
+                    "util_players": {
+                      "type": "integer"
+                    },
+                    "entrants": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "who": {
+                            "type": "string"
+                          },
+                          "clock": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "who",
+                          "clock"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "entry": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "who": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "controller",
+                            "initiator",
+                            "duelist",
+                            "sentinel"
+                          ]
+                        },
+                        "clock": {
+                          "type": "string"
+                        },
+                        "support_s": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "support_last_s": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "support_kinds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "smoke",
+                              "flash",
+                              "stun",
+                              "molly",
+                              "wall",
+                              "recon",
+                              "trap"
+                            ]
+                          }
+                        },
+                        "support_by": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "dry": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "self_only": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "flash_for": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "self_flash": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "second_s": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "mate_m": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "died_s": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "traded_3s": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "traded_5s": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "kill": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "who",
+                        "role",
+                        "clock",
+                        "support_s",
+                        "support_last_s",
+                        "support_kinds",
+                        "support_by",
+                        "dry",
+                        "self_only",
+                        "flash_for",
+                        "self_flash",
+                        "second_s",
+                        "mate_m",
+                        "died_s",
+                        "traded_3s",
+                        "traded_5s",
+                        "kill"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "team",
+                    "site",
+                    "class",
+                    "clock",
+                    "fake_site",
+                    "kinds",
+                    "util_players",
+                    "entrants",
+                    "entry"
+                  ],
+                  "additionalProperties": false
+                },
+                "plant": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "team": {
+                      "type": "string",
+                      "enum": [
+                        "us",
+                        "them"
+                      ]
+                    },
+                    "site": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C"
+                      ]
+                    },
+                    "clock": {
+                      "type": "string"
+                    },
+                    "post_util": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "team",
+                    "site",
+                    "clock",
+                    "post_util"
+                  ],
+                  "additionalProperties": false
+                },
+                "def": {
+                  "type": "object",
+                  "properties": {
+                    "team": {
+                      "type": "string",
+                      "enum": [
+                        "us",
+                        "them"
+                      ]
+                    },
+                    "at15": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "A": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "B": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "C": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "A",
+                        "B",
+                        "C"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "empty15": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "A",
+                          "B",
+                          "C"
+                        ]
+                      }
+                    },
+                    "on_site": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "util": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "left_early": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "who": {
+                            "type": "string"
+                          },
+                          "from": {
+                            "type": "string"
+                          },
+                          "to": {
+                            "type": "string"
+                          },
+                          "left": {
+                            "type": "string"
+                          },
+                          "arrived": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "attackers_seen": {
+                            "type": "integer"
+                          },
+                          "att_util_there": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "who",
+                          "from",
+                          "to",
+                          "left",
+                          "arrived",
+                          "attackers_seen",
+                          "att_util_there"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "team",
+                    "at15",
+                    "empty15",
+                    "on_site",
+                    "util",
+                    "left_early"
+                  ],
+                  "additionalProperties": false
+                },
+                "retake": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "team": {
+                      "type": "string",
+                      "enum": [
+                        "us",
+                        "them"
+                      ]
+                    },
+                    "alive": {
+                      "type": "integer"
+                    },
+                    "anchors": {
+                      "type": "integer"
+                    },
+                    "anchor_players": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "arrivals": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "who": {
+                            "type": "string"
+                          },
+                          "t": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "who",
+                          "t"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "util_before": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "first_alone": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "defused": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "team",
+                    "alive",
+                    "anchors",
+                    "anchor_players",
+                    "arrivals",
+                    "util_before",
+                    "first_alone",
+                    "defused"
+                  ],
+                  "additionalProperties": false
+                },
+                "deaths": {
+                  "type": "object",
+                  "properties": {
+                    "us": {
+                      "type": "integer"
+                    },
+                    "us_traded_3s": {
+                      "type": "integer"
+                    },
+                    "them": {
+                      "type": "integer"
+                    },
+                    "them_traded_3s": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "us",
+                    "us_traded_3s",
+                    "them",
+                    "them_traded_3s"
+                  ],
+                  "additionalProperties": false
+                },
+                "kills": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "t": {
+                        "type": "string"
+                      },
+                      "killer": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "victim": {
+                        "type": "string"
+                      },
+                      "traded_3s": {
+                        "type": "boolean"
+                      },
+                      "place": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "mate_m": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "t",
+                      "killer",
+                      "victim",
+                      "traded_3s",
+                      "place",
+                      "mate_m"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "r",
+                "side",
+                "won",
+                "result",
+                "afk",
+                "buy",
+                "desync",
+                "exec",
+                "plant",
+                "def",
+                "retake",
+                "deaths",
+                "kills"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "match",
+          "map",
+          "queue",
+          "rounds_played",
+          "score",
+          "first_side_us",
+          "overtime",
+          "flags",
+          "players",
+          "focus",
+          "rounds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "execute",
+              "entry",
+              "trade",
+              "post_plant",
+              "defense_setup",
+              "rotation",
+              "retake",
+              "economy",
+              "composition"
+            ]
+          },
+          "short": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "solo_queue_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "pro",
+              "high_rank",
+              "both"
+            ]
+          },
+          "sides": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attack",
+                "defense"
+              ]
+            }
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "controller",
+                "initiator",
+                "duelist",
+                "sentinel"
+              ]
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "low"
+            ]
+          },
+          "source_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pro_data",
+                "pro_coach",
+                "coaching_guide",
+                "game_rule",
+                "definition"
+              ]
+            }
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "buy.label",
+                    "death_context.nearest_teammate_m",
+                    "def.at15",
+                    "def.empty15",
+                    "def.left_early",
+                    "def.on_site",
+                    "def.util",
+                    "economy.desync",
+                    "entrants",
+                    "entry.clock",
+                    "entry.died_s",
+                    "entry.dry",
+                    "entry.first",
+                    "entry.flash_for",
+                    "entry.kill",
+                    "entry.mate_m",
+                    "entry.role",
+                    "entry.second_s",
+                    "entry.self_flash",
+                    "entry.self_only",
+                    "entry.support_by",
+                    "entry.support_kinds",
+                    "entry.support_last_s",
+                    "entry.support_s",
+                    "entry.traded_3s",
+                    "entry.traded_5s",
+                    "entry.who",
+                    "exec.class",
+                    "exec.fake_site",
+                    "exec.kinds",
+                    "exec.site",
+                    "exec.util_players",
+                    "plant.post_util",
+                    "plant.site",
+                    "retake.alive",
+                    "retake.anchors",
+                    "retake.arrivals",
+                    "retake.defused",
+                    "retake.first_alone",
+                    "retake.util_before",
+                    "round.deaths_traded",
+                    "comp.them",
+                    "comp.us"
+                  ]
+                },
+                "polarity": {
+                  "type": "string",
+                  "enum": [
+                    "not_done",
+                    "done",
+                    "context"
+                  ]
+                },
+                "when": {
+                  "$ref": "#/$defs/cond_or_null"
+                },
+                "only_if": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "enum": [
+                          "buy.label",
+                          "death_context.nearest_teammate_m",
+                          "def.at15",
+                          "def.empty15",
+                          "def.left_early",
+                          "def.on_site",
+                          "def.util",
+                          "economy.desync",
+                          "entrants",
+                          "entry.clock",
+                          "entry.died_s",
+                          "entry.dry",
+                          "entry.first",
+                          "entry.flash_for",
+                          "entry.kill",
+                          "entry.mate_m",
+                          "entry.role",
+                          "entry.second_s",
+                          "entry.self_flash",
+                          "entry.self_only",
+                          "entry.support_by",
+                          "entry.support_kinds",
+                          "entry.support_last_s",
+                          "entry.support_s",
+                          "entry.traded_3s",
+                          "entry.traded_5s",
+                          "entry.who",
+                          "exec.class",
+                          "exec.fake_site",
+                          "exec.kinds",
+                          "exec.site",
+                          "exec.util_players",
+                          "plant.post_util",
+                          "plant.site",
+                          "retake.alive",
+                          "retake.anchors",
+                          "retake.arrivals",
+                          "retake.defused",
+                          "retake.first_alone",
+                          "retake.util_before",
+                          "round.deaths_traded",
+                          "comp.them",
+                          "comp.us"
+                        ]
+                      },
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "eq",
+                          "in",
+                          "lt",
+                          "le",
+                          "gt",
+                          "ge",
+                          "present",
+                          "empty",
+                          "contains",
+                          "contains_any",
+                          "lacks",
+                          "lacks_all",
+                          "contains_value_of",
+                          "lt_field"
+                        ]
+                      },
+                      "value": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "array"
+                        ],
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "op"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "key",
+                "polarity",
+                "when",
+                "only_if"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "thresholds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "definition",
+                    "game_rule",
+                    "measured",
+                    "coaching_rule_of_thumb"
+                  ]
+                },
+                "fact": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "buy.label",
+                    "death_context.nearest_teammate_m",
+                    "def.at15",
+                    "def.empty15",
+                    "def.left_early",
+                    "def.on_site",
+                    "def.util",
+                    "economy.desync",
+                    "entrants",
+                    "entry.clock",
+                    "entry.died_s",
+                    "entry.dry",
+                    "entry.first",
+                    "entry.flash_for",
+                    "entry.kill",
+                    "entry.mate_m",
+                    "entry.role",
+                    "entry.second_s",
+                    "entry.self_flash",
+                    "entry.self_only",
+                    "entry.support_by",
+                    "entry.support_kinds",
+                    "entry.support_last_s",
+                    "entry.support_s",
+                    "entry.traded_3s",
+                    "entry.traded_5s",
+                    "entry.who",
+                    "exec.class",
+                    "exec.fake_site",
+                    "exec.kinds",
+                    "exec.site",
+                    "exec.util_players",
+                    "plant.post_util",
+                    "plant.site",
+                    "retake.alive",
+                    "retake.anchors",
+                    "retake.arrivals",
+                    "retake.defused",
+                    "retake.first_alone",
+                    "retake.util_before",
+                    "round.deaths_traded",
+                    "comp.them",
+                    "comp.us",
+                    null
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "value",
+                "unit",
+                "kind",
+                "fact"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "min_evidence": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "rounds",
+                  "matches"
+                ]
+              },
+              "n": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "unit",
+              "n"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "topic",
+          "short",
+          "text",
+          "solo_queue_note",
+          "scope",
+          "sides",
+          "roles",
+          "confidence",
+          "source_kinds",
+          "facts",
+          "thresholds",
+          "min_evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "aggregates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "principle": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "of": {
+            "type": "integer"
+          },
+          "not_done": {
+            "type": "integer"
+          },
+          "done": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "not_done_won": {
+            "type": "integer"
+          },
+          "done_won": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "buy.label",
+                    "death_context.nearest_teammate_m",
+                    "def.at15",
+                    "def.empty15",
+                    "def.left_early",
+                    "def.on_site",
+                    "def.util",
+                    "economy.desync",
+                    "entrants",
+                    "entry.clock",
+                    "entry.died_s",
+                    "entry.dry",
+                    "entry.first",
+                    "entry.flash_for",
+                    "entry.kill",
+                    "entry.mate_m",
+                    "entry.role",
+                    "entry.second_s",
+                    "entry.self_flash",
+                    "entry.self_only",
+                    "entry.support_by",
+                    "entry.support_kinds",
+                    "entry.support_last_s",
+                    "entry.support_s",
+                    "entry.traded_3s",
+                    "entry.traded_5s",
+                    "entry.who",
+                    "exec.class",
+                    "exec.fake_site",
+                    "exec.kinds",
+                    "exec.site",
+                    "exec.util_players",
+                    "plant.post_util",
+                    "plant.site",
+                    "retake.alive",
+                    "retake.anchors",
+                    "retake.arrivals",
+                    "retake.defused",
+                    "retake.first_alone",
+                    "retake.util_before",
+                    "round.deaths_traded",
+                    "comp.them",
+                    "comp.us"
+                  ]
+                },
+                "of": {
+                  "type": "integer"
+                },
+                "not_done": {
+                  "type": "integer"
+                },
+                "done": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "key",
+                "of",
+                "not_done",
+                "done"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "counts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "focus": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "principle",
+          "scope",
+          "of",
+          "not_done",
+          "done",
+          "not_done_won",
+          "done_won",
+          "keys",
+          "counts",
+          "focus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assessment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "strengths": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "thin": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "na": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "scope",
+          "issues",
+          "strengths",
+          "thin",
+          "na"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "principle": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "not_done": {
+            "$ref": "#/$defs/rounds"
+          },
+          "done": {
+            "$ref": "#/$defs/rounds"
+          }
+        },
+        "required": [
+          "principle",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "language",
+    "catalog_version",
+    "matches",
+    "catalog",
+    "aggregates",
+    "assessment",
+    "verdicts"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "cond": {
+      "type": "object",
+      "properties": {
+        "all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cond"
+          }
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cond"
+          }
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "eq",
+            "in",
+            "lt",
+            "le",
+            "gt",
+            "ge",
+            "present",
+            "empty",
+            "contains",
+            "contains_any",
+            "lacks",
+            "lacks_all",
+            "contains_value_of",
+            "lt_field"
+          ]
+        },
+        "field": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "cond_or_null": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cond"
+          }
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cond"
+          }
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "eq",
+            "in",
+            "lt",
+            "le",
+            "gt",
+            "ge",
+            "present",
+            "empty",
+            "contains",
+            "contains_any",
+            "lacks",
+            "lacks_all",
+            "contains_value_of",
+            "lt_field"
+          ]
+        },
+        "field": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "rounds": {
+      "type": "object",
+      "properties": {
+        "buy.label": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "death_context.nearest_teammate_m": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "def.at15": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "def.empty15": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "def.left_early": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "def.on_site": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "def.util": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "economy.desync": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entrants": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.clock": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.died_s": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.dry": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.first": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.flash_for": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.kill": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.mate_m": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.role": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.second_s": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.self_flash": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.self_only": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.support_by": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.support_kinds": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.support_last_s": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.support_s": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.traded_3s": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.traded_5s": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "entry.who": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "exec.class": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "exec.fake_site": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "exec.kinds": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "exec.site": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "exec.util_players": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "plant.post_util": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "plant.site": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "retake.alive": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "retake.anchors": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "retake.arrivals": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "retake.defused": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "retake.first_alone": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "retake.util_before": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "round.deaths_traded": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "comp.them": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "comp.us": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

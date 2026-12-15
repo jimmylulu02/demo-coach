@@ -1,0 +1,202 @@
+{
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "string",
+      "enum": [
+        "2.1"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "zh-CN",
+        "en"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "principle": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fix_you": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          },
+          "replay": {
+            "type": "object",
+            "properties": {
+              "match": {
+                "type": "string"
+              },
+              "round": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "fact": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "match",
+              "round",
+              "fact"
+            ],
+            "additionalProperties": false
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "principle",
+          "title",
+          "observed",
+          "why",
+          "steps",
+          "fix_you",
+          "evidence",
+          "replay",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "principle": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "keep": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "you": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        },
+        "required": [
+          "principle",
+          "title",
+          "observed",
+          "why",
+          "keep",
+          "you",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next_match": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "language",
+    "summary",
+    "issues",
+    "strengths",
+    "next_match"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "match": {
+          "type": "string"
+        },
+        "round": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fact": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "match",
+        "round",
+        "fact"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

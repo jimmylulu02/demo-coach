@@ -1,0 +1,193 @@
+# Windows installer and draft GitHub release.
+#
+#   Tag v<version> (for example v1.0.0): release gate, unsigned NSIS build, then (job "sign") Authenticode through
+#   SignPath when it is on and the updater signature over the final installer, then a DRAFT release with the installer,
+#   its .sig, latest.json and SHA256SUMS.txt. A person reviews and publishes the draft.
+#   Run workflow (manual): a dry run that publishes nothing. Without "sign" it only builds (no secrets, no "release"
+#   environment) and keeps the unsigned installer as a workflow artifact; with "sign" it also signs and keeps all four
+#   release files.
+#
+# The signing key never meets dependency code: the build job has no secrets; in the sign job only the sign-updater step
+# holds the key, and it runs nothing but the pinned Tauri CLI (installed alone, without the key, by signer-install).
+# The rules (asset names, signature check, latest.json, checksums, release notes) live in
+# vrf-coach/app/scripts/release-assets.mjs, with unit tests.
+#
+# Secrets (environment "release", used by the sign job only): TAURI_SIGNING_PRIVATE_KEY,
+# TAURI_SIGNING_PRIVATE_KEY_PASSWORD; SIGNPATH_API_TOKEN when SignPath is on. Repository variables: SIGNPATH_ENABLED
+# ('true' turns Authenticode signing on; default off), SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG,
+# SIGNPATH_SIGNING_POLICY_SLUG, SIGNPATH_ARTIFACT_CONFIGURATION_SLUG.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: Sign the installer and the updater files (needs the release environment). Nothing is published either way.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Windows installer (unsigned)
+    runs-on: windows-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+    env:
+      DC_SIGN: ${{ github.event_name == 'push' || inputs.sign }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Git settings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No caches in release builds: every dependency comes from the lock files.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: vrf-coach/app/.nvmrc
+
+      - name: Environment
+        run: node vrf-coach/app/scripts/ci.mjs env
+
+      - name: Rust 1.86.0
+        run: rustup toolchain install 1.86.0 --profile minimal --component rustfmt
+
+      - name: Release gate
+        # tag: version, NSIS only, updater public key and endpoint, WebView2, languages, release notes; dry run: the
+        # same for a signed run, the structure without the public key otherwise
+        run: node vrf-coach/app/scripts/release-assets.mjs gate
+
+      - name: Build the NSIS installer (Riot images required, --locked)
+        run: node vrf-coach/app/scripts/release-assets.mjs build
+
+      - name: The app and vrfkit need no Visual C++ runtime DLL
+        run: node vrf-coach/app/scripts/release-assets.mjs check-binaries
+
+      - name: Collect the installer
+        run: node vrf-coach/app/scripts/release-assets.mjs collect --out "$RUNNER_TEMP/release"
+
+      - name: Keep the unsigned installer
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-installer
+          path: ${{ runner.temp }}/release/*-setup.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  sign:
+    name: Signatures and updater files
+    needs: build
+    if: github.event_name == 'push' || inputs.sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: read
+      actions: read # SignPath fetches the unsigned installer artifact with the job token
+    env:
+      DC_SIGNPATH: ${{ vars.SIGNPATH_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: vrf-coach/app/.nvmrc
+
+      - name: The signing key is configured
+        # a boolean only: the key itself reaches the sign-updater step and nothing else
+        run: node vrf-coach/app/scripts/release-assets.mjs key-check
+        env:
+          DC_SIGNING_KEY_SET: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-installer
+          path: ${{ runner.temp }}/release
+
+      # SignPath (off unless vars.SIGNPATH_ENABLED is 'true'): Authenticode first, then the updater signature over the
+      # signed file, so the .sig matches the bytes users download.
+      - name: Authenticode signature (SignPath)
+        if: env.DC_SIGNPATH == 'true'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: ${{ runner.temp }}/signed
+
+      - name: Install the pinned Tauri CLI alone (no key)
+        run: node vrf-coach/app/scripts/release-assets.mjs signer-install --out "$RUNNER_TEMP/signer"
+
+      - name: Updater signature over the final installer
+        run: |
+          if [ "$DC_SIGNPATH" = "true" ]; then signed=(--signed "$RUNNER_TEMP/signed"); else signed=(); fi
+          node vrf-coach/app/scripts/release-assets.mjs sign-updater --dir "$RUNNER_TEMP/release" --signer "$RUNNER_TEMP/signer" "${signed[@]}"
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: latest.json and SHA256SUMS.txt
+        run: node vrf-coach/app/scripts/release-assets.mjs manifest --dir "$RUNNER_TEMP/release"
+
+      - name: Check the four release files
+        run: node vrf-coach/app/scripts/release-assets.mjs verify --dir "$RUNNER_TEMP/release"
+
+      - name: Keep the release files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Draft GitHub release
+    needs: sign
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # create the draft release and upload its files
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: vrf-coach/app/.nvmrc
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: ${{ runner.temp }}/release
+
+      - name: Draft release with the installer, .sig, latest.json and SHA256SUMS.txt
+        run: node vrf-coach/app/scripts/release-assets.mjs publish --dir "$RUNNER_TEMP/release" --tag "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,83 @@
+{
+  "principle": {
+    "exec_smoke_and_flash": {
+      "short": "Smoke and flash the hit",
+      "text": "A site hit usually needs at least one smoke and one flash or stun to cover the angles the first player in cannot clear alone. Walking in on aim alone hands the defenders a duel they have already set up."
+    },
+    "entry_not_dry": {
+      "short": "No dry entries",
+      "text": "The first player in waits until the smoke is up and the flash has popped. Going before the utility works is no better than peeking with nothing at all.",
+      "solo_queue_note": "In solo queue, say the trigger before the hit, such as “I go when the smoke lands”, so teammates know when to follow."
+    },
+    "exec_chain_tight": {
+      "short": "One tight chain",
+      "text": "Utility, entry and trade should land as one chain within two or three seconds. Utility thrown long before anyone moves gives the defenders time to recover."
+    },
+    "entry_flash_timing": {
+      "short": "Swing on the flash",
+      "text": "A teammate's flash should pop as the entry reaches the corner or doorway, and the entry swings the moment it pops. A beat late and the flash is wasted.",
+      "solo_queue_note": "Without voice, the entry can hold at the edge until the flash comes, or ping before going in."
+    },
+    "entry_trade_spacing": {
+      "short": "Close enough to trade",
+      "text": "The second and third players stay close enough to re-peek the angle that killed the entry straight away. If the entry dies and nobody trades, the hit has failed; a trade here means the killer dies within 3 seconds."
+    },
+    "postplant_keep_util": {
+      "short": "Keep utility after the plant",
+      "text": "Hold at least one piece of utility after the plant to stop the defuse. Used then, it is worth far more than the same piece thrown earlier."
+    },
+    "def_setup_cover": {
+      "short": "Every site covered",
+      "text": "A default defense keeps a player or utility on every site; on two-site maps that is often two, one in mid, two. Leaving a site completely empty should be a read you are sure of, not a habit.",
+      "solo_queue_note": "In solo queue, check the minimap at the start of the round and fill whichever site has nobody."
+    },
+    "def_rotate_on_signals": {
+      "short": "Rotate on clear signs",
+      "text": "Leaving your site because one or two attackers showed elsewhere hands them a numbers advantage. Rotate once the hit is clear: several attackers seen, utility going down, the spike heard dropping.",
+      "solo_queue_note": "Solo, you rarely know what teammates saw; check the minimap or ask before you leave."
+    },
+    "retake_together": {
+      "short": "Retake together",
+      "text": "On a retake, gather, use utility first and then go in together; trickling in one by one is how retakes are lost. The spike runs 45 seconds and a full defuse takes 7, so there is time to wait for the others.",
+      "solo_queue_note": "Without voice, watch the minimap until teammates arrive and go in behind the first piece of utility."
+    },
+    "econ_buy_together": {
+      "short": "Buy together",
+      "text": "The team buys, saves or forces together. When some buy and others save, this round is weak and the next round's money is broken as well.",
+      "solo_queue_note": "In solo queue, type “save” or “buy” in the buy phase, or check teammates' credits before deciding."
+    },
+    "comp_has_controller": {
+      "short": "Play a controller",
+      "text": "At pro level nearly every map sees teams field a controller; at the latest Champions, Omen alone had a 77% pick rate. Without a controller there are no smokes to cut angles on a site hit.",
+      "solo_queue_note": "If nobody picks a controller in solo queue, consider filling it yourself."
+    }
+  },
+  "topic": {
+    "execute": "Site hit",
+    "entry": "Entry",
+    "trade": "Trading",
+    "post_plant": "Post-plant",
+    "defense_setup": "Defensive setup",
+    "rotation": "Rotations",
+    "retake": "Retakes",
+    "economy": "Economy",
+    "composition": "Composition"
+  },
+  "source_kind": {
+    "pro_data": "Pro match data",
+    "pro_coach": "Pro coach",
+    "coaching_guide": "Coaching rule of thumb",
+    "game_rule": "Game rule",
+    "definition": "Stats-site definition"
+  },
+  "threshold_kind": {
+    "measured": "Pro match data",
+    "coaching_rule_of_thumb": "Coaching rule of thumb",
+    "game_rule": "Game rule",
+    "definition": "Stats-site definition"
+  },
+  "confidence": {
+    "medium": "Medium confidence",
+    "low": "Low confidence"
+  }
+}

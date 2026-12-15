@@ -1,0 +1,123 @@
+{
+ "note": "Draft contract 2.1 vectors from AI2-9 round 3 (ruling R1). Each vector mutates an eval21 reference output (alias-only) and states the expected result of docs/TEAM_ASSESSMENT.md 5.4-5.6. 'same_as' vectors must give the identical verdict, code, canonical repair records and selected replays as the vector they name. Run: python research/ai2/contract21.py. TA-5 ports every vector to llm/coach/vectors/contract-2.1.json and runs it in Python and Rust (parity).",
+ "parity": "TA-5: Python reference.py and the Rust validator must both give the stated result",
+ "vectors": [
+  {
+   "id": "summary_pair_wrong_match",
+   "covers": "R1 summary citations: round 13 is cited in M1 evidence only; 'M2 第 13 回合' is a paired reference to a (match, round) outside the union of surviving evidence",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "set", "path": ["summary"], "value": "两场 M1 13 比 8 赢，M2 3 比 13 输。最要紧的是第一个进点的人没有队友技能配合，例如 M2 第 13 回合。"}],
+   "expect": {"valid": false, "code": "digits"}
+  },
+  {
+   "id": "summary_pair_m1r3_supported_by_strength",
+   "covers": "R1 control: in the stock case 10 the def_setup_cover strength cites M1 R1-R3, so a summary citing M1 R3 is inside the union and stays valid",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "set", "path": ["summary"], "value": "两场 M1 13 比 8 赢，M2 3 比 13 输。防守开局两个点都有人做得好，例如 M1 第 3 回合。"}],
+   "expect": {"valid": true, "repairs": []}
+  },
+  {
+   "id": "summary_pair_m1r3_unsupported",
+   "covers": "R1 the ruled case: the retained evidence cites M2 R3 (postplant_keep_util) and no M1 R3 (the strength's third tuple moved to M1 R4); a summary citing M1 R3 fails",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "set", "path": ["strengths", 1, "evidence", 2], "value": {"match": "M1", "round": 4, "fact": "def.empty15"}},
+           {"op": "set", "path": ["summary"], "value": "两场 M1 13 比 8 赢，M2 3 比 13 输。防守开局两个点都有人做得好，例如 M1 第 3 回合。"}],
+   "expect": {"valid": false, "code": "digits"}
+  },
+  {
+   "id": "repair_strength_polarity_dropped",
+   "covers": "R1 baseline for the next vector: a not_done tuple in a strength is dropped as a repair",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["strengths", 1, "evidence"], "value": {"match": "M2", "round": 14, "fact": "def.empty15"}}],
+   "expect": {"valid": true, "repairs": [{"code": "evidence_dropped", "item": {"kind": "strength", "principle": "def_setup_cover"}, "polarity": 1, "refs": [["M2", 14, "def.empty15"]], "unknown": 0}]}
+  },
+  {
+   "id": "summary_pair_lost_by_repair",
+   "covers": "R1 summary citations are checked after repairs: M2 R14's only support was the dropped strength tuple (round 14 still exists in M1 evidence, so only the paired check sees it)",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["strengths", 1, "evidence"], "value": {"match": "M2", "round": 14, "fact": "def.empty15"}},
+           {"op": "set", "path": ["summary"], "value": "两场 M1 13 比 8 赢，M2 3 比 13 输。防守开局两个点都有人做得好，例如 M2 第 14 回合。"}],
+   "expect": {"valid": false, "code": "digits"}
+  },
+  {
+   "id": "unknown_fact_cited_in_action",
+   "covers": "R1 unknown tuple, subtype fact (valid match and round, fact outside the principle), cited in the item's action: evidence_unknown as 5.11 promises, not digits",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M1", "round": 21, "fact": "entry.dry"}},
+           {"op": "set", "path": ["next_match", 1, "text"], "value": "下包后至少留一个技能，别像第 21 回合那样全交完"}],
+   "expect": {"valid": false, "code": "evidence_unknown"}
+  },
+  {
+   "id": "unknown_round_cited",
+   "covers": "R1 unknown tuple, subtype round (M2 has 16 rounds), cited with its match in fix_you",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M2", "round": 30, "fact": "plant.post_util"}},
+           {"op": "set", "path": ["issues", 1, "fix_you"], "value": "Clove 在 M1 下包后交技能 4 次里只有 1 次，M2 第 30 回合也一样：下包后至少留一个技能。"}],
+   "expect": {"valid": false, "code": "evidence_unknown"}
+  },
+  {
+   "id": "unknown_match_cited",
+   "covers": "R1 unknown tuple, subtype match (no M3 in a two-match request), cited in why",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M3", "round": 5, "fact": "plant.post_util"}},
+           {"op": "set", "path": ["issues", 1, "why"], "value": "下包后真正的对抗是对面来拆包，M3 第 5 回合就是这样，那时手里还有技能才有东西可以用。"}],
+   "expect": {"valid": false, "code": "evidence_unknown"}
+  },
+  {
+   "id": "unknown_new_token_in_failing_field",
+   "covers": "R1 comparison by (field occurrence, token): the step already fails on 99; the dropped tuple adds 'round 21' to the same field and must still be seen",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M1", "round": 21, "fact": "entry.dry"}},
+           {"op": "set", "path": ["issues", 1, "steps", 0], "value": "下包前说好谁留 99 个技能，像第 21 回合"}],
+   "expect": {"valid": false, "code": "evidence_unknown"}
+  },
+  {
+   "id": "unknown_unrelated_digit_stays_digits",
+   "covers": "R1 control: the dropped unknown tuple is not cited; the unsupported 99 fails later at step 11",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M1", "round": 21, "fact": "entry.dry"}},
+           {"op": "set", "path": ["issues", 1, "steps", 0], "value": "下包前说好谁留 99 个技能到下包后"}],
+   "expect": {"valid": false, "code": "digits"}
+  },
+  {
+   "id": "repair_unknown_fact_not_cited",
+   "covers": "R1 an unknown tuple nobody cites is dropped as a repair; only its count is recorded",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M1", "round": 21, "fact": "entry.dry"}}],
+   "expect": {"valid": true, "repairs": [{"code": "evidence_dropped", "item": {"kind": "issue", "principle": "postplant_keep_util"}, "polarity": 0, "refs": [], "unknown": 1}]}
+  },
+  {
+   "id": "repair_unknown_shape_not_cited",
+   "covers": "R1 unknown tuple, subtype shape (null round for a round principle): contributes its match only; dropped as a repair",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M2", "round": null, "fact": "plant.post_util"}}],
+   "expect": {"valid": true, "repairs": [{"code": "evidence_dropped", "item": {"kind": "issue", "principle": "postplant_keep_util"}, "polarity": 0, "refs": [], "unknown": 1}]}
+  },
+  {
+   "id": "repair_records_order_a",
+   "covers": "R1 repair records by logical item: polarity drops in both issues, an invalid requested replay with the stable fallback",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "set", "path": ["issues", 0, "evidence", 4], "value": {"match": "M1", "round": 15, "fact": "entry.dry"}},
+           {"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M1", "round": 15, "fact": "plant.post_util"}},
+           {"op": "set", "path": ["issues", 0, "replay"], "value": {"match": "M1", "round": 2, "fact": "entry.dry"}}],
+   "expect": {"valid": true,
+              "repairs": [{"code": "evidence_dropped", "item": {"kind": "issue", "principle": "entry_not_dry"}, "polarity": 1, "refs": [["M1", 15, "entry.dry"]], "unknown": 0},
+                          {"code": "evidence_dropped", "item": {"kind": "issue", "principle": "postplant_keep_util"}, "polarity": 1, "refs": [["M1", 15, "plant.post_util"]], "unknown": 0},
+                          {"code": "replay_replaced", "item": {"kind": "issue", "principle": "entry_not_dry"}, "ref": ["M1", 13, "entry.dry"]}],
+              "replays": [["entry_not_dry", "M1", 13, "entry.dry"], ["postplant_keep_util", "M1", 19, "plant.post_util"]]}
+  },
+  {
+   "id": "repair_records_order_b",
+   "covers": "R1 the same output with the two cards and their linked actions reversed, every evidence list reversed and the strengths reversed: identical result",
+   "base": "10-pooled-zh",
+   "ops": [{"op": "set", "path": ["issues", 0, "evidence", 4], "value": {"match": "M1", "round": 15, "fact": "entry.dry"}},
+           {"op": "append", "path": ["issues", 1, "evidence"], "value": {"match": "M1", "round": 15, "fact": "plant.post_util"}},
+           {"op": "set", "path": ["issues", 0, "replay"], "value": {"match": "M1", "round": 2, "fact": "entry.dry"}},
+           {"op": "reverse", "path": ["issues", 0, "evidence"]},
+           {"op": "reverse", "path": ["issues", 1, "evidence"]},
+           {"op": "reverse_issues"},
+           {"op": "reverse", "path": ["strengths"]}],
+   "same_as": "repair_records_order_a"
+  }
+ ]
+}

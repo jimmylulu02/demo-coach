@@ -1,0 +1,301 @@
+map_codename,super_region,region_en,region_zh,super_en,super_zh,x,y,z
+Ascent,A,Garden,花园,A,A区,3773.7,-7551.4,570.4
+Ascent,A,Lobby,大厅,A,A区,4489.0,-3014.1,400
+Ascent,A,Main,大道,A,A区,5321.6,-4710.1,400.0
+Ascent,A,Rafters,高台,A,A区,6129.9,-8210,806.1
+Ascent,A,Site,部署区,A,A区,6153.6,-6626.2,500.0
+Ascent,A,Tree,树木,A,A区,3980.9,-5938.8,400.0
+Ascent,A,Window,窗口,A,A区,4023.0,-8180.7,803.0
+Ascent,A,Wine,酒庄,A,A区,7358.7,-4689.3,300.0
+Ascent,AttackerSide,Spawn,重生点,Attacker Side,攻方,60,50,190
+Ascent,B,Boat House,船屋,B,B区,-4484.8,-7763.4,-105.1
+Ascent,B,Lobby,大厅,B,B区,-1490.6,-1390.0,200.0
+Ascent,B,Main,大道,B,B区,-1983.7,-5840.8,100
+Ascent,B,Site,部署区,B,B区,-2344.1,-7548.5,99.3
+Ascent,DefenderSide,Spawn,重生点,Defender Side,守方,1995.2,-9744.9,300.0
+Ascent,Mid,Bottom,坡底,Mid,中区,1122.2,-5951.7,200.0
+Ascent,Mid,Catwalk,窄道,Mid,中区,2315.8,-4127.3,415.8
+Ascent,Mid,Courtyard,庭院,Mid,中区,1222.7,-4586.6,200.1
+Ascent,Mid,Cubby,小房间,Mid,中区,3387.3,-5129.8,400.0
+Ascent,Mid,Link,小道,Mid,中区,-632.1,-4280.3,200.0
+Ascent,Mid,Market,市场,Mid,中区,1089.1,-7363.2,307.0
+Ascent,Mid,Pizza,比萨,Mid,中区,1801.6,-7262.2,300.0
+Ascent,Mid,Top,坡顶,Mid,中区,2753.9,-2129.6,400
+Bonsai,A,Back,后房,A,A区,7345.0,-7858.0,-0.0
+Bonsai,A,Lobby,大厅,A,A区,6814.2,-2457.7,300
+Bonsai,A,Main,大道,A,A区,6280.0,-4492.8,200.0
+Bonsai,A,Rafters,高台,A,A区,5434.7,-6258.4,550.0
+Bonsai,A,Ramps,坡道,A,A区,4330,-4750,590
+Bonsai,A,Screens,屏幕,A,A区,5648.7,-8868.6,200.0
+Bonsai,A,Sewer,下水道,A,A区,4862.6,-2367.3,59.3
+Bonsai,A,Site,部署区,A,A区,6588.7,-6761.1,100.0
+Bonsai,A,Tower,塔楼,A,A区,4636.8,-6748.2,650.0
+Bonsai,AttackerSide,Spawn,重生点,Attacker Side,攻方,1902.0,59.6,300.0
+Bonsai,B,Alley,小巷,B,B区,-1158.0,-8066.3,400.0
+Bonsai,B,Back,后房,B,B区,-3107.2,-7417.3,300.0
+Bonsai,B,Garage,车库,B,B区,-2190.8,-3848.0,300.0
+Bonsai,B,Link,小道,B,B区,-27.7,-2369.8,350.0
+Bonsai,B,Lobby,大厅,B,B区,-1271.6,-1983.6,300.0
+Bonsai,B,Rafters,高台,B,B区,-637.1,-6070.6,922.3
+Bonsai,B,Site,部署区,B,B区,-2167.2,-6264.8,400.0
+Bonsai,B,Stairs,台阶,B,B区,1061.5,-6761.0,840.0
+Bonsai,B,Tower,塔楼,B,B区,168.9,-5290.2,900
+Bonsai,DefenderSide,Spawn,重生点,Defender Side,守方,2142.4,-8965.0,500.0
+Bonsai,Mid,Bottom,坡底,Mid,中区,1922.7,-2899.5,450
+Bonsai,Mid,Mail,邮箱,Mid,中区,1155.3,-4808.6,800.0
+Bonsai,Mid,Top,坡顶,Mid,中区,2022.0,-4596.9,650.0
+Bonsai,Mid,Vent,通风口,Mid,中区,3155.2,-5338.5,650
+Canyon,A,Dish,卫星天线,A,A区,11296.7,1391.7,622.6
+Canyon,A,Door,门,A,A区,5807.9,1940.5,602.0
+Canyon,A,Drop,下坡,A,A区,9306.8,2826.2,850.0
+Canyon,A,Gate,大门,A,A区,12962,1565,450
+Canyon,A,Hall,大堂,A,A区,5063.5,2057.7,600.0
+Canyon,A,Link,小道,A,A区,8578,1302,650
+Canyon,A,Main,大道,A,A区,5878.8,3451.0,550.0
+Canyon,A,Rope,绳索,A,A区,6638.8,1052.6,493.1
+Canyon,A,Site,部署区,A,A区,8125.8,3373.8,550.0
+Canyon,AttackerSide,Bridge,桥,Attacker Side,攻方,13204,-756,253
+Canyon,AttackerSide,Spawn,重生点,Attacker Side,攻方,4345.6,-948.5,307.2
+Canyon,B,Arcade,拱廊,B,B区,10181,-4179,500
+Canyon,B,Bench,长椅,B,B区,11473,-2897,400
+Canyon,B,Canteen,餐厅,B,B区,7111,-3138,547
+Canyon,B,Generator,发电机,B,B区,8362,-3380,550
+Canyon,B,Link,小道,B,B区,9198,-2741,650
+Canyon,B,Main,大道,B,B区,5967,-5343,425
+Canyon,B,Site,部署区,B,B区,8178,-5942,747
+Canyon,B,Tower,塔楼,B,B区,9155,-5601,1000
+Canyon,B,Tree,树木,B,B区,4965,-4109,300
+Canyon,B,Tunnel,隧道,B,B区,7402,-4058,109
+Canyon,DefenderSide,Spawn,重生点,Defender Side,守方,9156,-677,650
+Duality,A,Bath,澡堂,A,A区,9106.5,4449.7,100.0
+Duality,A,Cubby,小房间,A,A区,8605.2,174.9,200.0
+Duality,A,Exit,出口,A,A区,7550.4,5874.5,200.0
+Duality,A,Lamps,灯,A,A区,10649.5,79.9,204.4
+Duality,A,Link,小道,A,A区,6365.6,-1007.0,200.1
+Duality,A,Lobby,大厅,A,A区,6113.2,3158.8,102.3
+Duality,A,Short,短道,A,A区,7983.3,804.0,200.0
+Duality,A,Site,部署区,A,A区,10747.9,2664.4,100.0
+Duality,A,Teleporter,传送器,A,A区,9432.3,489.9,200.0
+Duality,A,Tower,塔楼,A,A区,12872.6,2556.8,400.0
+Duality,AttackerSide,Cave,洞,Attacker Side,攻方,3920.4,256.9,102.1
+Duality,AttackerSide,Spawn,重生点,Attacker Side,攻方,161.6,77.5,-189.9
+Duality,B,Elbow,拐角,B,B区,11212.9,-7095.3,303.8
+Duality,B,Exit,出口,B,B区,8921.4,-1763.2,506.0
+Duality,B,Fountain,喷泉,B,B区,5737.1,-5390.4,106.6
+Duality,B,Garden,花园,B,B区,9144.1,-5598.1,300.0
+Duality,B,Hall,大堂,B,B区,12981.9,-4941.8,300.0
+Duality,B,Link,小道,B,B区,6361.6,-2621.2,301.0
+Duality,B,Long,长道,B,B区,7666.7,-6512.8,267.9
+Duality,B,Short,短道,B,B区,7424.1,-3056.5,361.0
+Duality,B,Site,部署区,B,B区,11108.1,-4831.5,366.9
+Duality,B,Teleporter,传送器,B,B区,9027.8,-7223.8,300.0
+Duality,B,Window,窗口,B,B区,8826.8,-4309.4,500.0
+Duality,DefenderSide,Spawn,重生点,Defender Side,守方,14641.9,-1017.7,100.0
+Foxtrot,A,Bridge,桥,A,A区,8400,3525,1100
+Foxtrot,A,Lobby,大厅,A,A区,-1250,3400,200
+Foxtrot,A,Pyramids,金字塔,A,A区,5200,5450,200
+Foxtrot,A,Ramp,坡道,A,A区,7300,2725,1100
+Foxtrot,A,Shop,商店,A,A区,2150,4250,200
+Foxtrot,A,Site,部署区,A,A区,4825,6325,200
+Foxtrot,AttackerSide,Spawn,重生点,Attacker Side,攻方,-575,-450,200
+Foxtrot,B,Back,后房,B,B区,7550,-5675,200
+Foxtrot,B,Elbow,拐角,B,B区,4675,-2900,200
+Foxtrot,B,Main,大道,B,B区,3550,-4450,200
+Foxtrot,B,Site,部署区,B,B区,6450,-5650,200
+Foxtrot,B,Tunnel,隧道,B,B区,6450,-1450,200
+Foxtrot,B,Wall,墙,B,B区,8550,-3000,200
+Foxtrot,B,Window,窗口,B,B区,2225,-4175,200
+Foxtrot,DefenderSide,Arches,拱门,Defender Side,守方,9400,-1300,1100
+Foxtrot,DefenderSide,Spawn,重生点,Defender Side,守方,8900,3525,1100
+Foxtrot,Mid,Bottom,坡底,Mid,中区,1575,475,200
+Foxtrot,Mid,Cannon,大炮,Mid,中区,2900,-1850,200
+Foxtrot,Mid,Hall,大堂,Mid,中区,4256.6,2491.0,212.8
+Foxtrot,Mid,Nest,高台,Mid,中区,8650,275,200
+Foxtrot,Mid,Pillar,柱子,Mid,中区,4175,475,200
+Foxtrot,Mid,Top,坡顶,Mid,中区,6175,525,200
+Foxtrot,Mid,Wood Doors,木门,Mid,中区,4825,2550,500
+Infinity,A,Bridge,窄桥,A,A区,5700,-375,900
+Infinity,A,Link,小道,A,A区,2800,-2450,1075
+Infinity,A,Lobby,大厅,A,A区,3250,3400,975
+Infinity,A,Main,大道,A,A区,3800,1650,975
+Infinity,A,Secret,密道,A,A区,3775,-3850,1025
+Infinity,A,Security,保安室,A,A区,4900,-2975,950
+Infinity,A,Site,部署区,A,A区,4300,-200,800
+Infinity,A,Tower,瞭望台,A,A区,3025,-125,1350
+Infinity,A,Vent,通风口,A,A区,1700,-325,1325
+Infinity,AttackerSide,Spawn,重生点,Attacker Side,攻方,950,4950,850
+Infinity,B,Danger,险路,B,B区,-5850,700,625
+Infinity,B,Link,小道,B,B区,-2000,-2350,925
+Infinity,B,Lobby,大厅,B,B区,-3650,4025,400
+Infinity,B,Main,大道,B,B区,-4450,1525,525
+Infinity,B,Nest,高台,B,B区,-4975,2150,900
+Infinity,B,Site,部署区,B,B区,-4425,-1175,700
+Infinity,B,Tower,瞭望台,B,B区,-3925,-2500,1100
+Infinity,DefenderSide,Spawn,重生点,Defender Side,守方,950,-5275,1125
+Infinity,Mid,Bend,拐角,Mid,中区,-1700,1075,950
+Infinity,Mid,Bottom,坡底,Mid,中区,-400,575,975
+Infinity,Mid,Catwalk,天桥,Mid,中区,600,525,1300
+Infinity,Mid,Library,图书馆,Mid,中区,-325,-600,975
+Infinity,Mid,Top,坡顶,Mid,中区,775,-2375,1075
+Jam,A,Door,通道门,A,A区,5608.8,5203.9,232.6
+Jam,A,Drop,下坡,A,A区,9516.4,6092.9,232.6
+Jam,A,Hut,小屋,A,A区,7917.5,5557.3,232.6
+Jam,A,Link,小道,A,A区,6011.1,2087.7,167.2
+Jam,A,Lobby,大厅,A,A区,2686.0,2927.2,232.7
+Jam,A,Main,大道,A,A区,5288.3,4159.8,232.6
+Jam,A,Root,树根,A,A区,4401.1,3294.2,232.7
+Jam,A,Rubble,碎石,A,A区,4401.1,4918.2,232.7
+Jam,A,Site,部署区,A,A区,7735.5,5557.3,232.6
+Jam,A,Stairs,台阶,A,A区,8257.9,3860.9,232.6
+Jam,A,Top,高地,A,A区,9260.3,5045.6,80.4
+Jam,A,Tree,树,A,A区,6149.5,5557.3,232.6
+Jam,AttackerSide,Spawn,重生点,Attacker Side,攻方,1401.3,777.3,232.6
+Jam,B,Main,大道,B,B区,4876.8,-47.9,167.2
+Jam,B,Pillars,柱子,B,B区,3565.4,668.2,167.2
+Jam,B,Site,部署区,B,B区,6368.0,668.2,167.2
+Jam,B,Upper,上层,B,B区,7682.9,1517.4,167.2
+Jam,C,Bend,弯道,C,C区,5657.5,-5281.4,80.4
+Jam,C,Door,通道门,C,C区,4818.7,-1752.8,232.6
+Jam,C,Gravel,碎石路,C,C区,8936.9,-1752.3,80.4
+Jam,C,Hall,走廊,C,C区,7902.1,-4265.9,80.4
+Jam,C,Link,小道,C,C区,7504.1,-1377.9,71.6
+Jam,C,Lobby,大厅,C,C区,1403.6,-1576.6,100.2
+Jam,C,Main,大道,C,C区,5311.3,-3148.2,74.6
+Jam,C,Mound,土丘,C,C区,3863.7,-1576.6,125.1
+Jam,C,Site,部署区,C,C区,6676.7,-4265.9,80.4
+Jam,C,Waterfall,瀑布,C,C区,6719.8,-1994.3,71.6
+Jam,DefenderSide,Spawn,重生点,Defender Side,守方,9686.8,1697.8,80.4
+Juliett,A,Alley,巷道,A,A区,3400,3600,-200
+Juliett,A,Elbow,拐角,A,A区,200,4200,-200
+Juliett,A,Link,小道,A,A区,2200,3000,-200
+Juliett,A,Lobby,大厅,A,A区,-1800,2000,-200
+Juliett,A,Main,大道,A,A区,-400,2200,-200
+Juliett,A,Site,部署区,A,A区,1000,3200,-200
+Juliett,AttackerSide,Spawn,重生点,Attacker Side,攻方,-6025,-400,-200
+Juliett,B,Boba,奶茶店,B,B区,2200,-4800,-200
+Juliett,B,Lobby,大厅,B,B区,-3400,-2600,-200
+Juliett,B,Main,大道,B,B区,-2000,-5650,-200
+Juliett,B,Market,市场,B,B区,-200,-3400,-200
+Juliett,B,Site,部署区,B,B区,-600,-5850,-200
+Juliett,DefenderSide,Spawn,重生点,Defender Side,守方,3805.5,-1989.1,-198.5
+Juliett,Mid,Bottom,坡底,Mid,中区,-1800,-2025,-200
+Juliett,Mid,Courtyard,庭院,Mid,中区,-600,-1200,-200
+Juliett,Mid,Tiles,红砖路,Mid,中区,-1800,400,-200
+Juliett,Mid,Top,坡顶,Mid,中区,2000,-2000,-200
+Pitt,A,Art,画架,A,A区,4561.9,3406.9,265.2
+Pitt,A,Dugout,低地,A,A区,7660.7,5854.1,308.5
+Pitt,A,Flowers,花店,A,A区,9264.0,2507.3,497.4
+Pitt,A,Link,小道,A,A区,6055.2,3782.7,265.1
+Pitt,A,Main,主门,A,A区,6368.6,3825,300.0
+Pitt,A,Restaurant,餐厅,A,A区,4430.5,2813.1,300
+Pitt,A,Secret,隐藏,A,A区,10458.1,3831.5,300.9
+Pitt,A,Site,部署区,A,A区,6613.8,5569.5,308.5
+Pitt,AttackerSide,Spawn,重生点,Attacker Side,攻方,-550,-600,1000
+Pitt,B,Club,夜店,B,B区,800,-1450,475
+Pitt,B,Hall,走廊,B,B区,7495.6,-4954.1,250.0
+Pitt,B,Link,小道,B,B区,4503.4,-591.6,265.2
+Pitt,B,Main,主门,B,B区,4050,-4375,250
+Pitt,B,Ramp,坡道,B,B区,1750,-3800,250
+Pitt,B,Screen,屏幕,B,B区,6260.4,-5000.9,250.0
+Pitt,B,Site,部署区,B,B区,5800,-2850,250
+Pitt,B,Tower,塔楼,B,B区,8533.4,-2851.4,761.9
+Pitt,B,Tunnel,地道,B,B区,8973.2,-2155.1,497.4
+Pitt,DefenderSide,Records,唱片店,Defender Side,守方,8973.2,-1470.3,497.4
+Pitt,DefenderSide,Spawn,重生点,Defender Side,守方,11092.5,378.8,397.4
+Pitt,DefenderSide,Water,排水沟,Defender Side,守方,7808.0,1800.0,367.7
+Pitt,Mid,Connector,路口,Mid,中区,6047.0,1800.0,497.4
+Pitt,Mid,Doors,门,Mid,中区,4701.2,597.2,687.3
+Pitt,Mid,Plaza,广场,Mid,中区,2750,-325,775
+Pitt,Mid,Shops,商店,Mid,中区,800,-1450,775
+Pitt,Mid,Top,高地,Mid,中区,2075,725,1000
+Plummet,A,Art,画架,A,A区,9525,9925,350
+Plummet,A,Cave,洞穴,A,A区,9525,12125,350
+Plummet,A,Garden,花园,A,A区,7675,9925,200
+Plummet,A,Hall,大堂,A,A区,9525,8600,350
+Plummet,A,Link,小道,A,A区,8250,8050,200
+Plummet,A,Lobby,大厅,A,A区,3175.0,8625,200
+Plummet,A,Main,大道,A,A区,5500,8625,200
+Plummet,A,Site,部署区,A,A区,7675,11600,200
+Plummet,AttackerSide,Spawn,重生点,Attacker Side,攻方,1100,-100,200
+Plummet,B,Drop,下坡,B,B区,9850,75.0,325
+Plummet,B,Gym,健身房,B,B区,10525,3100.0,675
+Plummet,B,Link,小道,B,B区,7500,3775,425
+Plummet,B,Lobby,大厅,B,B区,5125,3225,100
+Plummet,B,Main,大道,B,B区,6500,1850.0,425
+Plummet,B,Site,部署区,B,B区,8550,1375.0,325
+Plummet,B,Tower,高台,B,B区,10175,1450.0,675
+Plummet,B,Trophy,奖杯,B,B区,9075,3675.0,425
+Plummet,DefenderSide,Spawn,重生点,Defender Side,守方,12075,6175,675
+Plummet,Mid,Bend,拐角,Mid,中区,6475,7850,425
+Plummet,Mid,Bottom,坡底,Mid,中区,7500,5825,425
+Plummet,Mid,Fountain,喷泉,Mid,中区,5675,6175,425
+Plummet,Mid,Tiles,青砖路,Mid,中区,4960.9,4233.6,425
+Plummet,Mid,Top,坡顶,Mid,中区,4025,6525,425
+Plummet,Mid,Window,窗户,Mid,中区,8700,5825,675
+Port,A,Belt,带状区,A,A区,-7200,-850,100
+Port,A,Nest,高台,A,A区,-6650,900,1675
+Port,A,Pipes,管道,A,A区,-6150,450,100
+Port,A,Rafters,高台,A,A区,-6450,4250,500
+Port,A,Screen,屏幕,A,A区,-5100,3325,100
+Port,A,Site,部署区,A,A区,-6400,3200,200
+Port,AttackerSide,Spawn,重生点,Attacker Side,攻方,-3925,-4450,600.0
+Port,B,Back,后房,B,B区,251,4269,100
+Port,B,Cubby,小房间,B,B区,1050,-975,100.0
+Port,B,Fence,栅栏,B,B区,363,3595,72
+Port,B,Garage,车库,B,B区,-1250,-1425,100.0
+Port,B,Green,绿箱,B,B区,-450,-700,100
+Port,B,Hall,大堂,B,B区,300,3050,500
+Port,B,Hut,小屋,B,B区,-1425,4400,450.0
+Port,B,Kitchen,厨房,B,B区,-2221.4,3403.6,479.4
+Port,B,Orange,橙箱,B,B区,-632,1700,100
+Port,B,Site,部署区,B,B区,1725,2575,100.0
+Port,B,Snow Pile,雪堆,B,B区,-1775,2500,100
+Port,B,Snowman,雪人,B,B区,2250,3960.3,100.0
+Port,B,Tube,管道,B,B区,-2300,1275,462.5
+Port,B,Yellow,黄箱,B,B区,2050,-25,100
+Port,DefenderSide,Spawn,重生点,Defender Side,守方,-3750,7075,329.5
+Port,Mid,Blue,蓝箱,Mid,中区,-2825,975,100
+Port,Mid,Boiler,锅炉,Mid,中区,-3375,2925,270.8
+Port,Mid,Pallet,平台,Mid,中区,-4450,1775,100
+Rook,A,Crane,吊车,A,A区,4236.1,-4045.0,600
+Rook,A,Elbow,拐角,A,A区,5583.3,-2074.5,700
+Rook,A,Link,小道,A,A区,1783.3,-1049.5,675
+Rook,A,Lobby,大厅,A,A区,4333.3,2600.5,700
+Rook,A,Main,大道,A,A区,5933.3,1225.5,700
+Rook,A,Pocket,死角,A,A区,5583.3,-799.5,700
+Rook,A,Site,部署区,A,A区,3458.3,-1824.5,700
+Rook,A,Yard,庭院,A,A区,4333.3,-799.5,700
+Rook,AttackerSide,Spawn,重生点,Attacker Side,攻方,-25,5675,575
+Rook,B,Arch,拱门,B,B区,-3098.6,-4399.5,600
+Rook,B,Elbow,拐角,B,B区,-5591.7,-2924.5,700
+Rook,B,Link,小道,B,B区,-1291.7,-1824.5,700
+Rook,B,Lobby,大厅,B,B区,-1666.7,2775.5,700
+Rook,B,Main,大道,B,B区,-2716.7,750.5,700
+Rook,B,Site,部署区,B,B区,-2716.7,-1174.5,700
+Rook,B,Tower,高台,B,B区,-3516.7,-2924.5,700
+Rook,DefenderSide,Spawn,重生点,Defender Side,守方,8.3,-5749.5,700
+Rook,Mid,Bottom,坡底,Mid,中区,133.3,175.5,700
+Rook,Mid,Stairs,台阶,Mid,中区,133.3,-1474.5,700
+Rook,Mid,Top,坡顶,Mid,中区,133.3,-1824.5,700
+Rook,Mid,Window,窗口,Mid,中区,133.3,-3099.5,700
+Triad,A,Garden,花园,A,A区,3100.3,-4683.6,300.0
+Triad,A,Link,小道,A,A区,4244.4,-10715.7,300.0
+Triad,A,Lobby,大厅,A,A区,3438.5,-6260.4,300.0
+Triad,A,Long,长道,A,A区,6209.7,-6901.1,100
+Triad,A,Sewer,下水道,A,A区,3452.9,-7915.7,0.0
+Triad,A,Site,部署区,A,A区,6309.3,-9225.7,300
+Triad,A,Tower,塔楼,A,A区,6721.4,-10472.5,900.0
+Triad,AttackerSide,Spawn,重生点,Attacker Side,攻方,1741.8,-2642.8,278.3
+Triad,B,Back,后房,B,B区,1966.2,-10664.8,300.0
+Triad,B,Site,部署区,B,B区,1884.7,-9231.3,700.1
+Triad,C,Cubby,小房间,C,C区,-2119.8,-6561.6,200.0
+Triad,C,Garage,车库,C,C区,180.1,-7999.6,100.0
+Triad,C,Link,小道,C,C区,-87.8,-10004.4,300.0
+Triad,C,Lobby,大厅,C,C区,-1642.2,-5720.3,100.9
+Triad,C,Long,长道,C,C区,-3356.8,-5990.9,100.0
+Triad,C,Site,部署区,C,C区,-2378.1,-9010.6,200.0
+Triad,C,Window,窗口,C,C区,-10.1,-8993.2,300
+Triad,DefenderSide,Spawn,重生点,Defender Side,守方,2946.3,-12714.7,300.0
+Triad,Mid,Courtyard,庭院,Mid,中区,1822.1,-6712.7,94.9
+Triad,Mid,Doors,门,Mid,中区,151.1,-6262.9,95.4
+Triad,Mid,Window,窗口,Mid,中区,1950.2,-5567.9,300.0

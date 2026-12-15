@@ -1,0 +1,137 @@
+{
+ "contract": "2.1",
+ "language": "zh-CN",
+ "summary": "这场莲华古城加时 16 比 14 赢下，主要问题是人常常一个一个倒下：进攻倒下的人很少在 3 秒内被补回，回防也是先后进点。先改跟进距离和补枪，其次是技能交完马上进点。",
+ "issues": [
+  {
+   "principle": "entry_trade_spacing",
+   "title": "跟紧一点，倒下就补",
+   "observed": "我方进攻倒下 52 次，只有 10 次在 3 秒内被补回。\n第 15 回合全起，我方倒下 5 人没有一个被补回，我方不死鸟 0:49 倒在 A 连接时最近的队友在 34 米外。\n第 18 回合我方不死鸟 1:30 第一个进 C，1:09 到 0:52 对面幽影连杀我方 5 人，我方幽影倒在 C 走廊时离最近的队友 22 米。\n第 20 回合我方不死鸟 1:00 进 C 后没有第二个人跟进，0:36 倒在 C 瀑布时最近的队友在 34 米外。",
+   "why": "倒下的人没被补回，就是白白少一个人。两个人离得近，第一个倒下时第二个能马上把对面换掉。",
+   "steps": [
+    "进点两人一组，第二个人贴着第一个人走",
+    "第一个人倒下，第二个人马上打同一个位置",
+    "离队友太远时先停在点外，等人跟上再进"
+   ],
+   "fix_you": "这场你第一个进点 6 次，进攻倒下 10 次只被补回 2 次。出去前看一眼小地图，身后有人再进；没人跟就先停在点外打标记。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 15,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 18,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 20,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M1",
+     "round": 18,
+     "fact": "death_context.nearest_teammate_m"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 18,
+    "fact": "round.deaths_traded"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "exec_chain_tight",
+   "title": "技能交完马上进点",
+   "observed": "有队友技能配合的 6 次进点里，5 次最后一个技能比进点早了 3 秒以上，中位 7.0 秒。\n第 15 回合我方幽影的烟比我方不死鸟 1:05 进 A 早了 8.7 秒。\n第 21 回合我方猎枭的侦察早了 9.4 秒，我方不死鸟 1:27 才进 C。\n第 24 回合我方不死鸟的闪光早了 7.7 秒，我方猎枭 1:27 进 C。",
+   "why": "技能刚落地就进，才能趁它还管用的时候打。隔太久再进，技能就很难帮上忙。",
+   "steps": [
+    "控场或先锋交技能前先喊一声，让第一个人准备好",
+    "最后一个技能落地后 3 秒内进点",
+    "技能交早了就在点外停下重配，不要慢慢摸进去"
+   ],
+   "fix_you": "这场你第一个进点 4 次，其中 3 次和队友的技能隔得太久；你给队友交技能 2 次。交完闪光就跟着进。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 15,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 21,
+     "fact": "entry.support_last_s"
+    },
+    {
+     "match": "M1",
+     "round": 24,
+     "fact": "entry.support_last_s"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 21,
+    "fact": "entry.support_last_s"
+   },
+   "confidence": "low"
+  },
+  {
+   "principle": "retake_together",
+   "title": "回防先交技能，一起进",
+   "observed": "对面在我方防守时下包 8 次，我方只拆掉 2 次；有人回防的 6 个回合里，5 次第一个人到点前没有我方技能。\n第 9 回合我方贤者 +0.8 秒先到 A，第二个人到之前就倒下。\n第 25 回合我方不死鸟 +6.7 秒、奇乐 +14.7 秒分两批进 B。\n加时第 27 回合我方还有 4 人，奇乐、不死鸟、猎枭分别在 +1.2、+9.2、+15.2 秒进 C，之前没有技能，最后没拆掉。",
+   "why": "包下了有 45 秒，全拆只要 7 秒，时间够等队友。一个一个进点，对面每次只用对付一个人。",
+   "steps": [
+    "下包后活着的人先到同一侧点外集合",
+    "控场或先锋先往点里交技能",
+    "第一个技能落地后一起进点，别一个人先摸进去"
+   ],
+   "fix_you": "你这场回防到点 2 次，其中 1 次第一个到。先看小地图等最近的队友靠过来，交了闪光再跟着进。",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 9,
+     "fact": "retake.first_alone"
+    },
+    {
+     "match": "M1",
+     "round": 25,
+     "fact": "retake.util_before"
+    },
+    {
+     "match": "M1",
+     "round": 27,
+     "fact": "retake.util_before"
+    },
+    {
+     "match": "M1",
+     "round": 27,
+     "fact": "retake.arrivals"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 27,
+    "fact": "retake.util_before"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "进点两人走近，第一个倒下马上补同一个位置"
+  },
+  {
+   "issue": 1,
+   "text": "技能落地 3 秒内就进点"
+  },
+  {
+   "issue": 2,
+   "text": "回防先集合，技能落地再一起进"
+  }
+ ]
+}

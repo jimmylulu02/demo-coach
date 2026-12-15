@@ -1,0 +1,13 @@
+Demo Coach for Valorant
+Copyright © 2026 Demo Coach for Valorant contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Agent portraits and minimaps shown in the app are Riot Games assets. They belong
+to Riot Games, are not part of this product's source code and are not covered by
+its license. Demo Coach for Valorant isn't endorsed by Riot Games.
+
+This product includes third-party open-source software. The components are
+listed in THIRD_PARTY_LIST.md and their license texts, copyright and NOTICE texts
+are in THIRD_PARTY_LICENSES.txt; both are installed with the app. The replay
+reader vrfkit ships with its own LICENSE and NOTICE.md.

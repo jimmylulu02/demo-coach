@@ -1,0 +1,176 @@
+{
+ "contract": "2.1",
+ "language": "en",
+ "summary": "Three matches: 13 to 8, 5 to 13 and 3 to 13. The habits that repeat are mixed buys and no utility kept after the plant, and deaths on attack were rarely traded. Holding both sites early on defense went well in M1 and M2.",
+ "issues": [
+  {
+   "principle": "econ_buy_together",
+   "title": "Buy together or save together",
+   "observed": "Across the three matches, 11 of 52 rounds were not a team buy, 6 of them split buys.\nM2 R10 and R12 were split buys: some of us bought, some saved.\nIn M2 R6 one player bought or saved on their own.\nIn M3, R4 and R7 were split buys as well.",
+   "why": "A split buy sends a half-armed team into the round, and the next round's money is out of step too.",
+   "steps": [
+    "Check everyone's money in the buy phase first",
+    "Save as a team if two or more can't afford rifles",
+    "Type the call in chat so solo players follow it"
+   ],
+   "fix_you": "In M2 you bought alone twice in 16 rounds. Before buying, look at the team's money and follow the call in chat.",
+   "evidence": [
+    {
+     "match": "M2",
+     "round": 6,
+     "fact": "economy.desync"
+    },
+    {
+     "match": "M2",
+     "round": 10,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M2",
+     "round": 12,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M3",
+     "round": 4,
+     "fact": "buy.label"
+    },
+    {
+     "match": "M3",
+     "round": 7,
+     "fact": "buy.label"
+    }
+   ],
+   "replay": {
+    "match": "M2",
+    "round": 10,
+    "fact": "buy.label"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "postplant_keep_util",
+   "title": "Keep one ability for after the plant",
+   "observed": "After 6 of 10 plants nobody used any utility for the rest of the round.\nM1 R13: we planted A at 1:11 and used no utility after.\nM1 R20: we planted B at 0:50 and again used no utility.\nM1 R21: we planted A at 1:13 with no utility after.\nM3 R12: we planted B at 0:58 and nothing followed.",
+   "why": "After the plant the fight is over the defuse. Utility saved for that moment is worth more than the same utility thrown early.",
+   "steps": [
+    "Agree before the plant who keeps one ability",
+    "Hold that ability after the plant until you hear the defuse",
+    "Use it when the defuse starts, then play the spike together"
+   ],
+   "fix_you": "In M3 you were alive for 1 plant and used no utility after it, 0 of 1. As Clove, keep one smoke for after the plant.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 13,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M1",
+     "round": 20,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M1",
+     "round": 21,
+     "fact": "plant.post_util"
+    },
+    {
+     "match": "M3",
+     "round": 12,
+     "fact": "plant.post_util"
+    }
+   ],
+   "replay": {
+    "match": "M1",
+    "round": 20,
+    "fact": "plant.post_util"
+   },
+   "confidence": "medium"
+  },
+  {
+   "principle": "entry_trade_spacing",
+   "title": "Stay close enough to trade",
+   "observed": "Only 11 of 85 attack deaths across the three matches were traded within 3 seconds.\nM2 R14: enemy Jett killed our Cypher and Phoenix at A Main at 1:35, and none of our 5 deaths was traded.\nM2 R15: our Phoenix entered A at 1:21 and died 1.5 seconds later, untraded.\nM3 R2 and R4: all 5 of us died with no trade, most of them at A Hall.",
+   "why": "An untraded death hands the defenders a free player. A second player close behind can win the same angle back right away.",
+   "steps": [
+    "Send one player right behind the first entrant",
+    "Swing the same angle at once when the first player drops",
+    "Hold outside site if nobody is close enough to follow"
+   ],
+   "fix_you": "In M2 you entered first once and died untraded; you died 5 times on attack with none traded. Let a teammate move up beside you before you take the first fight.",
+   "evidence": [
+    {
+     "match": "M2",
+     "round": 14,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M2",
+     "round": 15,
+     "fact": "entry.traded_3s"
+    },
+    {
+     "match": "M3",
+     "round": 2,
+     "fact": "round.deaths_traded"
+    },
+    {
+     "match": "M3",
+     "round": 4,
+     "fact": "round.deaths_traded"
+    }
+   ],
+   "replay": {
+    "match": "M2",
+    "round": 15,
+    "fact": "entry.traded_3s"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "strengths": [
+  {
+   "principle": "def_setup_cover",
+   "title": "Both sites held early",
+   "observed": "In M1 and M2, all 12 defense rounds of each match had both sites held at the early check, for example M1 R1 (A 2, B 2) and M2 R5 (A 1, B 2).",
+   "why": "With someone on each site early, that player can call where the attack is coming and give teammates time to rotate.",
+   "keep": [
+    "Keep one player on each site until the hit shows itself",
+    "Next, group up before retaking when they do plant"
+   ],
+   "you": "In M2 you used utility on the hit site in 4 of 6 hits.",
+   "evidence": [
+    {
+     "match": "M1",
+     "round": 1,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M2",
+     "round": 5,
+     "fact": "def.empty15"
+    },
+    {
+     "match": "M2",
+     "round": 10,
+     "fact": "def.empty15"
+    }
+   ]
+  }
+ ],
+ "next_match": [
+  {
+   "issue": 0,
+   "text": "Match the team buy; if two can't buy, everyone saves"
+  },
+  {
+   "issue": 1,
+   "text": "Before you plant, agree who keeps one ability"
+  },
+  {
+   "issue": 2,
+   "text": "Stay close enough behind the entry to trade at once"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "_doc": "TD-2 R8: one clock for every displayed round time. Rust (stat::round_time / tenths, engine/tests/round_clock.rs) and TypeScript (app/src/round-clock.ts, app/tests/round-clock.test.ts) must both give `want`. ms are relative to the buy phase's end (buy_end = 50000 here); plant null = no plant.",
+  "buy_end": 50000,
+  "time": [
+    {"ms": 50000, "plant": null, "want": "1:40"},
+    {"ms": 50001, "plant": null, "want": "1:40"},
+    {"ms": 50600, "plant": null, "want": "1:40", "why": "R8 counter-example 03a473ff Red R8: 600 ms after the barrier"},
+    {"ms": 50999, "plant": null, "want": "1:40"},
+    {"ms": 51000, "plant": null, "want": "1:39"},
+    {"ms": 51001, "plant": null, "want": "1:39"},
+    {"ms": 49500, "plant": null, "want": "1:41", "why": "before the barrier (buy phase utility)"},
+    {"ms": 20000, "plant": null, "want": "2:10"},
+    {"ms": 109999, "plant": null, "want": "0:41"},
+    {"ms": 110000, "plant": null, "want": "0:40"},
+    {"ms": 149000, "plant": null, "want": "0:01"},
+    {"ms": 149001, "plant": null, "want": "0:01"},
+    {"ms": 150000, "plant": null, "want": "0:00"},
+    {"ms": 160000, "plant": null, "want": "0:00", "why": "after the timer: never negative"},
+    {"ms": 99999, "plant": 100000, "want": "0:51", "why": "1 ms before the plant: still the countdown"},
+    {"ms": 100000, "plant": 100000, "want": "+0.0"},
+    {"ms": 100049, "plant": 100000, "want": "+0.0"},
+    {"ms": 100050, "plant": 100000, "want": "+0.1"},
+    {"ms": 102449, "plant": 100000, "want": "+2.4"},
+    {"ms": 102450, "plant": 100000, "want": "+2.5", "why": "half away from zero, not banker's rounding"},
+    {"ms": 145000, "plant": 100000, "want": "+45.0"},
+    {"ms": 148203, "plant": 100000, "want": "+48.2"}
+  ],
+  "tenths": [
+    {"ms": 0, "want": "0.0"},
+    {"ms": 49, "want": "0.0"},
+    {"ms": 50, "want": "0.1"},
+    {"ms": 2450, "want": "2.5"},
+    {"ms": 2550, "want": "2.6"},
+    {"ms": -50, "want": "-0.1"},
+    {"ms": -2450, "want": "-2.5"},
+    {"ms": 9007, "want": "9.0"},
+    {"ms": 15562, "want": "15.6"}
+  ]
+}

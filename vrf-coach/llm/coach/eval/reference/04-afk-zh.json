@@ -1,0 +1,122 @@
+{
+  "contract": "2.0",
+  "language": "zh-CN",
+  "summary": "这场裂变峡谷 3 比 13 失利，其中我方有 3 个进攻回合因挂机已排除出统计。在正常人数的回合里，主要问题是进攻空手进点和倒下补不上枪，再加上几回合经济分歧；先解决进点前给烟铺垫和跟进补枪。",
+  "issues": [
+    {
+      "principle": "entry_trade_spacing",
+      "title": "跟进到位，倒下马上补枪",
+      "observed": "排除 3 个挂机回合后，我方进攻阵亡 37 次，只有 4 次在 3 秒内补回来，跟进中位间隔 3.5 秒，阵亡时离最近队友中位 10.5 米。\n第 1 回合快攻 B 与第 11 回合都是 5 死 0 补；第 2、4 回合在 A 大堂同样 5 死 0 补，且雷兹和暮蝶倒下时最近队友直线距离只有 6 到 7 米，依然没人及时补上。\n这说明不只是站位拉散，人离得近时也没有同步反拉补枪。",
+      "fix_team": "进攻不仅要两人一组保持跟进距离，人离得近时更要同步行动：第一个人接枪或倒下，身边的第二个人立刻反拉同一个位置补枪，不要缩在掩体后错失 3 秒补枪窗口。",
+      "fix_you": "你进攻阵亡 8 次只被补回 2 次。作为控场暮蝶，交完烟后紧跟队友推进，别落太远也别和队伍脱节单走。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 1,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 2,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 4,
+          "fact": "round.deaths_traded"
+        },
+        {
+          "match": "M1",
+          "round": 11,
+          "fact": "round.deaths_traded"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 4,
+        "fact": "round.deaths_traded"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "entry_not_dry",
+      "title": "等烟和闪落位再进点",
+      "observed": "排除 3 个挂机回合后，7 次进攻启动里有 5 次是完全没等队友道具就干拉进点，其中只赢下 1 次。\n第 1、6、7 回合芮娜分别在 1:25、1:28、1:20 干拉进 B，第 3 回合 0:22 干拉进 A，前面都没有队友道具铺垫。\n绝大多数时候第一个进点的人都在空手接枪，队友道具没有落到进点前面。",
+      "fix_team": "第一个进点的人（芮娜或雷兹）在拐角等半拍，确认控场的烟和先锋（盖可）的闪光落地后再冲；道具位看到决斗到点口就提前给道具，不要等进点了才交。",
+      "fix_you": "你是全队唯一的控场，7 次启动里你作为进点前支援的次数是 0。打点前先把烟封进包点再让决斗进，别在没有队友配合时自己先冲。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 1,
+          "fact": "entry.dry"
+        },
+        {
+          "match": "M1",
+          "round": 3,
+          "fact": "entry.dry"
+        },
+        {
+          "match": "M1",
+          "round": 6,
+          "fact": "entry.dry"
+        },
+        {
+          "match": "M1",
+          "round": 7,
+          "fact": "entry.dry"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 6,
+        "fact": "entry.dry"
+      },
+      "confidence": "medium"
+    },
+    {
+      "principle": "econ_buy_together",
+      "title": "全队统一买枪或存钱",
+      "observed": "在 13 个非挂机回合里，我方出现了 3 次有人买枪有人存钱的分歧购买（第 4、5、7 回合），其中第 4、7 回合都输掉了，第 5 回合赢了下来。\n全队全起只有 1 个回合，经常半起或分歧，导致进攻火力不齐。由于本场非挂机样本偏小，这一条把握较低。",
+      "fix_team": "购买阶段先看全队经济，凑不够步枪配轻甲的 3300 就一起存，能起就全队一起买或一起强起，避免一边起长枪一边拿手枪。",
+      "fix_you": "你在 11 个可判定经济回合里没有单独脱节。单排时可以在购买阶段早点打一句这回合起还是存，帮队友统一节奏。",
+      "evidence": [
+        {
+          "match": "M1",
+          "round": 4,
+          "fact": "buy.label"
+        },
+        {
+          "match": "M1",
+          "round": 5,
+          "fact": "buy.label"
+        },
+        {
+          "match": "M1",
+          "round": 7,
+          "fact": "buy.label"
+        }
+      ],
+      "replay": {
+        "match": "M1",
+        "round": 7,
+        "fact": "buy.label"
+      },
+      "confidence": "low"
+    }
+  ],
+  "strengths": [],
+  "next_match": [
+    {
+      "issue": 0,
+      "text": "进攻两人紧跟，队友倒下马上反拉同一个位置补枪。"
+    },
+    {
+      "issue": 1,
+      "text": "玩控场先把烟落位再让决斗进点，别空手干拉。"
+    },
+    {
+      "issue": 2,
+      "text": "购买阶段先统一喊买或存，全队步调一致。"
+    }
+  ]
+}

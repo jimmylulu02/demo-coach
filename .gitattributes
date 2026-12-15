@@ -1,0 +1,12 @@
+# Same line endings on Windows and Mac
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.vrf binary
+*.parquet binary
+*.png binary
+*.ico binary
+*.icns binary
+*.woff2 binary
+# Signed test data: the updater signature covers these exact bytes
+vrf-coach/app/tests/updater-fixture/** -text

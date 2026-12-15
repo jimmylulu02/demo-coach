@@ -1,0 +1,130 @@
+{
+  "_doc": "TD-2 level facts whitelist (docs/TACTICS_LEVELS.md 6). One schema for the stored rows, the match row and the reader response. Node forms: a leaf type string ('label', 'cell', 'site', 'lane', 'map', 'ms', 'n', 's', 'm', 'bool', 'form', 'lanes', 'weapon', 'enum:a|b'; closed name lists in vocab.json), '?' suffix = nullable; {'obj': {...}} closed object, every key required; {'list': node, 'max': n}; {'map': 'lane', 'of': node} (the at15 lane counts); {'tag': key, 'variants': {value: node}}; {'ref': name} (nullable only when the definition is, or when the ref node itself carries 'null': true); any node object may carry 'null': true. 'response' is the reader's whole response (tactics_levels). List bounds: per-player lists 5 (five players); per-event lists (deep deaths, ultimate events) 200 and the time point list 1000 are sanity bounds far above any round (each extra life after a death needs a revive; Jett's Blade Storm writes one ultimate event per knife, 15 seen in one round); a row over a bound fails the import, it is never truncated (fix 2, B4).",
+  "version": 1,
+  "rules": "team-levels/1",
+  "alias_keys": ["x", "y", "z", "u", "v", "uv", "xy", "pos", "plant_u", "plant_v"],
+  "alias_prefix": ["pos_"],
+  "alias_suffix": ["_x", "_y", "_z"],
+  "defs": {
+    "attack_row": {"obj": {
+      "r": "n",
+      "side": "enum:attack",
+      "timing": {"obj": {
+        "cls": "enum:none|exec_only|dry|self_only|tight|early",
+        "site": "site?",
+        "exec_t": "ms?",
+        "entry_t": "ms?",
+        "entrant": "label?",
+        "kinds": {"list": "enum:smoke|flash|molly|stun|wall|recon", "max": 6},
+        "last_s": "s?",
+        "support_kinds": {"list": "enum:smoke|flash|molly|stun|wall|recon", "max": 6},
+        "support_by": {"list": "label", "max": 5},
+        "smoke_before": "bool?",
+        "smoke_after": "bool?"
+      }},
+      "entry_none": "enum?:no_exec|no_entry|after_plant",
+      "entry": {"null": true, "obj": {
+        "order": {"list": {"obj": {"who": "label", "t": "ms", "via": "cell?", "seen4": "cell?"}}, "max": 5},
+        "pre_in": "n",
+        "second_s": "s?",
+        "mate_m": "m?",
+        "died_s": "s?",
+        "traded_3s": "bool?",
+        "ways": "n?"
+      }},
+      "coverage": {"null": true, "obj": {
+        "site": "site",
+        "cells": {"list": "cell", "max": 24},
+        "smoke": {"list": "cell", "max": 24},
+        "other": {"list": "cell", "max": 24},
+        "none": {"list": "cell", "max": 24}
+      }},
+      "spread30": {"null": true, "obj": {"label": "form", "lanes": "lanes"}},
+      "decision": {"null": true, "obj": {"last_util_t": "ms?", "exec_t": "ms"}},
+      "util_order": {"null": true, "obj": {
+        "exec_t": "ms",
+        "entry_t": "ms?",
+        "items": {"list": {"obj": {"t": "ms", "who": "label", "kind": "enum:smoke|flash|molly|stun|wall|recon"}}, "max": 6},
+        "more": "n"
+      }},
+      "lurk": {"list": {"obj": {"who": "label", "t": "ms", "cell": "cell?", "died_pre_exec": "bool", "kills": "n"}}, "max": 5},
+      "post_plant": {"null": true, "obj": {"site": "site", "alive": "n", "measured": "n", "near": "n", "spread_m": "m"}},
+      "man_up": {"null": true, "obj": {"exec_s": "s?", "planted": "bool"}},
+      "first": {"ref": "first"},
+      "ult": {"ref": "ult"},
+      "buy": {"ref": "buy"},
+      "timeline": {"ref": "timeline"}
+    }},
+    "defense_row": {"obj": {
+      "r": "n",
+      "side": "enum:defense",
+      "def": {"obj": {"opp_site": "site?", "util": "bool?"}},
+      "deep": {"null": true, "list": {"obj": {"who": "label", "by": "label?", "t": "ms", "cell": "cell", "traded": "bool", "opening": "bool"}}, "max": 200},
+      "stack": {"obj": {"evaluable": "bool", "hits": {"list": {"obj": {"t": "ms", "a": "label", "b": "label", "cell": "cell?"}}, "max": 10}}},
+      "empty15": {"list": "lane", "max": 4},
+      "at15": {"null": true, "map": "lane", "of": "n"},
+      "anchor": {"null": true, "obj": {
+        "site": "site",
+        "n": "n",
+        "anchors": {"list": {"obj": {"who": "label", "held_s": "s", "how": "enum:died|left|unknown|round_end", "kills": "n"}}, "max": 5},
+        "mate": {"null": true, "obj": {"who": "label", "s": "s"}}
+      }},
+      "retake": {"null": true, "obj": {
+        "n": "n",
+        "first_s": "s",
+        "who": {"list": "label", "max": 5},
+        "via": {"list": "cell?", "max": 5},
+        "seen4": {"list": "cell?", "max": 5},
+        "ways": "n?"
+      }},
+      "first": {"ref": "first"},
+      "ult": {"ref": "ult"},
+      "buy": {"ref": "buy"},
+      "timeline": {"ref": "timeline"}
+    }},
+    "first": {"null": true, "obj": {
+      "t": "ms", "killer": "label?", "victim": "label?", "ours_died": "bool", "traded": "bool", "mate_m": "m?", "cell": "cell?"
+    }},
+    "ult": {"obj": {"n": "n", "post_plant": "n", "who": {"list": "label", "max": 200}}},
+    "buy": {"obj": {
+      "ours": "enum?:pistol|eco|partial|split|full|overtime",
+      "theirs": "enum?:pistol|eco|partial|split|full|overtime"
+    }},
+    "timeline": {"list": {"tag": "k", "variants": {
+      "kill": {"obj": {"t": "ms", "k": "enum:kill", "seek": "bool", "a": "label?", "b": "label?", "w": "weapon?", "cell": "cell?"}},
+      "util": {"obj": {"t": "ms", "k": "enum:util", "seek": "bool", "a": "label", "kind": "enum:smoke|flash|molly|stun|wall|recon|trap|move|heal|decoy|other", "ult": "bool", "cell": "cell?"}},
+      "plant": {"obj": {"t": "ms", "k": "enum:plant", "seek": "bool", "site": "site", "ours": "bool"}},
+      "defuse": {"obj": {"t": "ms", "k": "enum:defuse", "seek": "bool", "ours": "bool"}},
+      "entry": {"obj": {"t": "ms", "k": "enum:entry", "seek": "bool", "a": "label", "n": "n", "site": "site"}},
+      "arrival": {"obj": {"t": "ms", "k": "enum:arrival", "seek": "bool", "a": "label", "n": "n"}},
+      "left": {"obj": {"t": "ms", "k": "enum:left", "seek": "bool", "a": "label", "from": "lane?", "to": "lane?"}},
+      "setup15": {"obj": {"t": "ms", "k": "enum:setup15", "seek": "bool", "label": "form", "lanes": "lanes"}}
+    }}, "max": 1000},
+    "pick": {"obj": {"r": "n", "why": {"list": "enum:pistol|bad|sim|fill", "max": 3}}},
+    "response": {"tag": "read", "variants": {
+      "ok": {"obj": {
+        "version": "n",
+        "read": "enum:ok",
+        "team": "enum:Red|Blue",
+        "map": "map",
+        "match": {"null": true, "ref": "match_row"},
+        "rounds": {"list": {"tag": "side", "variants": {"attack": {"ref": "attack_row"}, "defense": {"ref": "defense_row"}}}, "max": 99},
+        "invalid": {"list": {"obj": {"r": "n"}}, "max": 100},
+        "picks": {"null": true, "obj": {"cap": "n", "one_side": "bool", "rounds": {"list": {"ref": "pick"}, "max": 12}}}
+      }},
+      "missing": {"obj": {"version": "n", "read": "enum:missing", "team": "enum:Red|Blue", "reason": "enum:no_table|no_rows"}},
+      "old_version": {"obj": {"version": "n", "read": "enum:old_version", "team": "enum:Red|Blue"}},
+      "unsupported_map": {"obj": {"version": "n", "read": "enum:unsupported_map", "team": "enum:Red|Blue"}}
+    }},
+    "match_row": {"obj": {
+      "r": "n",
+      "side": "enum:match",
+      "timing": {"obj": {"exec": "n", "tight": "n", "early": "n", "dry": "n", "self_only": "n", "exec_only": "n"}},
+      "deep": {"obj": {"n": "n", "traded": "n"}},
+      "stack_rounds": "n",
+      "formations": {"obj": {"n_def": "n", "top": "form?", "top_n": "n", "run": "n", "run_label": "form?"}},
+      "clutch": {"obj": {"n": "n", "won": "n"}},
+      "ult": {"obj": {"n": "n", "after_end": "n"}}
+    }}
+  }
+}

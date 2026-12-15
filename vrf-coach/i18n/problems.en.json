@@ -1,0 +1,265 @@
+{
+  "family": {
+    "position": "Positioning",
+    "awareness": "Awareness",
+    "support": "Trading",
+    "movement": "Shooting on the move",
+    "crosshair": "Crosshair placement",
+    "first_shot": "First shot",
+    "spray": "Spray control",
+    "headshot": "Headshots",
+    "recovery": "Recovery after a miss",
+    "gunfight": "Gunfights",
+    "opening": "Opening duels",
+    "economy": "Team economy"
+  },
+  "problem": {
+    "position": {
+      "title": "Dying alone, or too early",
+      "why": "{{value}}% of your deaths happen with the nearest living teammate more than 20 m away (lobby {{peer}}%, {{n}} deaths): nobody trades you and the enemy gets a free kill. Straight-line distance ignores walls, and deliberate lurks count too.",
+      "why_by_metric": {
+        "positioning_early_death_pct_attack": "In {{value}}% of your attack rounds you died within 20 s of the barrier dropping with no trade (lobby {{peer}}%, {{n}} attack rounds): those rounds are won far less often. Deaths that got traded do not count."
+      },
+      "fix": "Habit: stay within 10 m of a teammate when you take a site or clear an angle, and follow when they go first instead of probing alone. Drill: next match, note your distance to the nearest teammate on every death and aim for fewer lone deaths than this time."
+    },
+    "awareness": {
+      "title": "Dying without shooting back",
+      "why": "In {{value}}% of your deaths you never shot at your killer in the 3 s before (lobby {{peer}}%, {{n}} deaths): usually a flank, a hit from behind or an angle you did not expect. Deaths while flashed or controlled by abilities count too.",
+      "fix": "Habit: pre-aim the nearest uncleared angle before you swing out instead of exposing yourself and then looking for the enemy. Drill: in deathmatch, after every death think about where the killer came from, and do not die from the same angle twice in 10 minutes."
+    },
+    "support": {
+      "title": "Deaths nobody trades",
+      "why": "In {{value}}% of your deaths a teammate was still alive but nobody traded you within 3 s (lobby {{peer}}%, {{n}} deaths): without a trade the enemy simply nets a kill. That also depends on where your teammates are and how fast they react.",
+      "fix": "Habit: peek and enter sites within 10 m of a teammate so that whoever gets shot first is traded right away. Drill: next match, stay within 1 s behind your teammate on every entry, and aim for one more trade kill than this match."
+    },
+    "movement": {
+      "title": "Firing the first shot before you are set",
+      "why": "{{value}}% of your first shots were fired while you were still moving (lobby {{peer}}%, n = {{n}}): moving first shots hit about half as often as stopped ones. Ability movement counts as moving.",
+      "why_by_metric": {
+        "trigger_decel_first_shot_pct": "{{value}}% of your first shots were fired halfway through a counter-strafe, before you had fully stopped (lobby {{peer}}%, n = {{n}}): these have the lowest hit rate of all, and waiting a tick or two fixes it."
+      },
+      "fix": "Habit: release the move key, tap the opposite key to stop, and fire only once the crosshair has settled. Drill: on the Range, counter-strafe and tap-fire at a bot 20 m away, and aim for at least 25 of 30 shots fired while fully stopped."
+    },
+    "crosshair": {
+      "title": "Crosshair not where the enemy appears",
+      "why": "0.3 s before you fire, your crosshair is on average {{value}}° off the enemy's head (lobby {{peer}}°, {{n}} fights): if it starts in the wrong place you have to flick for the first shot. Walls are invisible here, so an enemy still behind a wall counts as off.",
+      "why_by_metric": {
+        "aim_crosshair_pitch_abs": "0.3 s before you fire, your crosshair height is on average {{value}}° away from the enemy's head (lobby {{peer}}°, {{n}} fights): with the height wrong you must move up or down before the first shot."
+      },
+      "fix": "Habit: keep the crosshair at head height while moving and pre-aim along the wall at the spot where someone could appear. Drill: in deathmatch, put the crosshair on head level before every corner you peek, and do not look at the floor for 10 minutes."
+    },
+    "first_shot": {
+      "title": "Low first-shot accuracy",
+      "why": "Your first-shot accuracy is {{value}}% (lobby {{peer}}%, n = {{n}}): when the first bullet misses, later bullets have to make up for it and the enemy gets time to shoot back. Probing shots through walls also count as misses.",
+      "fix": "Habit: stop and settle the crosshair before the first shot, and hold fire if you are not sure. Drill: in deathmatch, tap-fire a rifle and judge only the first bullet of each burst, aiming for 5 points higher first-shot accuracy than usual over 10 minutes.",
+      "why_by_metric": {
+        "aim_flick_hit_pct": "Your first-shot accuracy on flicks is {{value}}% (lobby {{peer}}%, n = {{n}}): when the crosshair starts far from the enemy, the flick often misses and the enemy gets time to shoot back.",
+        "aim_precise_hit_pct": "When your crosshair is already on target or needs only a small adjustment, your first-shot accuracy is {{value}}% (lobby {{peer}}%, n = {{n}}): this is the easiest shot to land; common causes of a miss are firing before you have stopped or tapping too fast."
+      }
+    },
+    "spray": {
+      "title": "Sprays that run too long at range",
+      "why": "{{value}}% of your sprays beyond 10 m ran too long (lobby {{peer}}%, {{n}} sprays): past 5 bullets at 10–20 m, or 3 at 20 m and more, accuracy drops sharply. Suppressive fire and wall spam count as excess here.",
+      "why_by_metric": {
+        "trigger_excess_bullet_pct": "{{value}}% of the bullets in your sprays beyond 10 m went past the useful length (lobby {{peer}}%, {{n}} bullets): those extra bullets are mostly wasted. Suppressive fire and wall spam count too."
+      },
+      "fix": "Habit: beyond 10 m fire 2–3 bullet taps or short bursts, release so the crosshair resets, then go again instead of holding the spray. Drill: on the Range, fire five 3-bullet bursts at a bot 25 m away, and aim for better accuracy than when you hold the trigger."
+    },
+    "headshot": {
+      "title": "Low headshot rate",
+      "why": "Your headshot rate is {{value}}% (lobby {{peer}}%, {{n}} hits): a head hit does several times the body damage, so fewer headshots means more bullets per kill. Wallbangs and the end of long sprays naturally lower it.",
+      "fix": "Habit: keep the crosshair at head height and do not drag it down while firing. Drill: in deathmatch, use only a rifle and aim only at heads for 10 minutes, with a target of 3 points above your usual headshot rate."
+    },
+    "recovery": {
+      "title": "Cannot recover after a missed first shot",
+      "why": "After your first shot misses, you land a hit in only {{value}}% of fights (lobby {{peer}}%, {{n}} fights): a missed first shot gives the enemy an extra beat. Enemies who step behind cover count as no recovery.",
+      "why_by_metric": {
+        "aim_recovery_ms": "After your first shot misses it usually takes you {{value}} ms to land a hit (lobby {{peer}} ms, {{n}} fights): that extra beat gives the enemy a chance to shoot back."
+      },
+      "fix": "Habit: after a miss do not flail, see how far off the crosshair is and make a small correction before the next tap. Drill: in deathmatch, stop spraying after a missed first shot and re-tap after correcting, aiming to hit in half of those fights."
+    },
+    "gunfight": {
+      "title": "Losing gunfights",
+      "why": "You win only {{value}}% of gunfights where both sides shoot (lobby {{peer}}%, n = {{n}}): in the few hundred milliseconds after the first shot, whoever has the better aim, position and cover wins. Check your first-shot and crosshair results for the cause.",
+      "why_by_metric": {
+        "duels_ttk_ms": "When you win a gunfight it takes a median of {{value}} ms from first shot to kill (lobby {{peer}} ms, n = {{n}}): the slower the kill, the more chances the enemy has to hit back. Weapon, armor and distance also affect this."
+      },
+      "fix": "Habit: stop the moment you see an enemy, and use a shoulder peek around cover instead of standing in the open trading shots. Drill: in deathmatch, counter-strafe before every shot for 10 minutes, with the target of no kill while running."
+    },
+    "opening": {
+      "title": "Losing opening duels",
+      "why": "You win only {{value}}% of the duels that decide the first kill of a round (lobby {{peer}}%, n = {{n}}): lose it and your team plays the round a man down. Entry players lose more of these, which is expected.",
+      "fix": "Habit: unless it is your role, do not take the first duel alone; wait for a teammate's ability or swing together. Drill: in deathmatch, fight only once pre-aimed, and aim to land the first bullet in one of every three first encounters in 10 minutes."
+    },
+    "economy": {
+      "title": "Buying out of step with the team",
+      "why": "In {{value}}% of rounds your buy did not match the team's (lobby {{peer}}%, {{n}} rounds): buying a rifle alone while the team saves, or saving alone while they buy, puts team firepower or economy out of step. A deliberate sniper buy also counts.",
+      "fix": "Habit: check your teammates' credits before buying: save when they save, buy when they buy, and drop a weapon if you can afford it. Drill: next match, say 'buy' or 'save' in every buy phase, and finish the match without a single solo buy or solo save."
+    }
+  },
+  "weak": {
+    "position": {
+      "title": "Slightly more lone or early deaths than the lobby"
+    },
+    "awareness": {
+      "title": "Slightly more deaths without shooting back than the lobby"
+    },
+    "support": {
+      "title": "Slightly fewer of your deaths get traded than the lobby"
+    },
+    "movement": {
+      "title": "Slightly more first shots before you are set than the lobby"
+    },
+    "crosshair": {
+      "title": "Crosshair placement slightly behind the lobby"
+    },
+    "first_shot": {
+      "title": "First-shot accuracy slightly below the lobby"
+    },
+    "spray": {
+      "title": "Sprays at range slightly longer than the lobby's"
+    },
+    "headshot": {
+      "title": "Headshot rate slightly below the lobby"
+    },
+    "recovery": {
+      "title": "Recovery after a missed first shot slightly weaker than the lobby"
+    },
+    "gunfight": {
+      "title": "Slightly behind the lobby in gunfights"
+    },
+    "opening": {
+      "title": "Opening duels slightly weaker than the lobby"
+    },
+    "economy": {
+      "title": "Buys slightly more out of step than the lobby"
+    }
+  },
+  "strength": {
+    "position": {
+      "title": "Solid positioning, rarely alone",
+      "why": "Only {{value}}% of your deaths happen with the nearest living teammate more than 20 m away (lobby {{peer}}%, {{n}} deaths): staying close means even your deaths get traded.",
+      "why_by_metric": {
+        "positioning_early_death_pct_attack": "Only {{value}}% of your attack rounds include an early untraded death in the first 20 s (lobby {{peer}}%, {{n}} attack rounds): you do not give up a man early."
+      }
+    },
+    "awareness": {
+      "title": "Rarely caught off guard",
+      "why": "Only {{value}}% of your deaths came without you shooting back (lobby {{peer}}%, {{n}} deaths): most of your deaths are face-to-face fights, not flanks or hits from behind."
+    },
+    "support": {
+      "title": "Your deaths usually get traded",
+      "why": "Only {{value}}% of your deaths go untraded within 3 s (lobby {{peer}}%, {{n}} deaths): your positioning works with your teammates, so a death is rarely free."
+    },
+    "movement": {
+      "title": "Settled first shots",
+      "why": "Only {{value}}% of your first shots were fired while moving (lobby {{peer}}%, n = {{n}}): shooting from a stop is what keeps the first shot accurate.",
+      "why_by_metric": {
+        "trigger_decel_first_shot_pct": "Only {{value}}% of your first shots were fired halfway through a counter-strafe (lobby {{peer}}%, n = {{n}}): your stops are clean and your timing is right."
+      }
+    },
+    "crosshair": {
+      "title": "Strong crosshair placement",
+      "why": "0.3 s before you fire, your crosshair is on average only {{value}}° off the enemy's head (lobby {{peer}}°, {{n}} fights): it is already in position, so the first shot rarely needs a flick.",
+      "why_by_metric": {
+        "aim_crosshair_pitch_abs": "0.3 s before you fire, your crosshair height is on average only {{value}}° from the enemy's head (lobby {{peer}}°, {{n}} fights): the height is right, so no adjusting up or down."
+      }
+    },
+    "first_shot": {
+      "title": "Accurate first shots",
+      "why": "Your first-shot accuracy is {{value}}% (lobby {{peer}}%, n = {{n}}): landing the first bullet means shorter fights and less time for the enemy to shoot back.",
+      "why_by_metric": {
+        "aim_flick_hit_pct": "Your first-shot accuracy on flicks is {{value}}% (lobby {{peer}}%, n = {{n}}): you land the first bullet even when the crosshair starts far from the enemy.",
+        "aim_precise_hit_pct": "When your crosshair is already on target or needs only a small adjustment, your first-shot accuracy is {{value}}% (lobby {{peer}}%, n = {{n}}): you land the easy first shots."
+      }
+    },
+    "spray": {
+      "title": "Disciplined sprays",
+      "why": "Only {{value}}% of your sprays beyond 10 m ran too long (lobby {{peer}}%, {{n}} sprays): you let go in time and your bullets land inside the useful range.",
+      "why_by_metric": {
+        "trigger_excess_bullet_pct": "Only {{value}}% of the bullets in your sprays beyond 10 m went past the useful length (lobby {{peer}}%, {{n}} bullets): nearly every bullet lands in the useful range."
+      }
+    },
+    "headshot": {
+      "title": "High headshot rate",
+      "why": "Your headshot rate is {{value}}% (lobby {{peer}}%, {{n}} hits): more headshots means fewer bullets per kill."
+    },
+    "recovery": {
+      "title": "Recovers after a miss",
+      "why": "After a missed first shot you still land a hit in {{value}}% of fights (lobby {{peer}}%, {{n}} fights): you correct quickly after a mistake.",
+      "why_by_metric": {
+        "aim_recovery_ms": "After a missed first shot you usually land a hit in {{value}} ms (lobby {{peer}} ms, {{n}} fights): you correct quickly after a mistake."
+      }
+    },
+    "gunfight": {
+      "title": "Winning gunfights",
+      "why": "You win {{value}}% of gunfights where both sides shoot (lobby {{peer}}%, n = {{n}}): in the few hundred milliseconds after the first shot you are usually the one left standing.",
+      "why_by_metric": {
+        "duels_ttk_ms": "When you win a gunfight it takes a median of {{value}} ms from first shot to kill (lobby {{peer}} ms, n = {{n}}): kills come fast, so the enemy gets no time to shoot back."
+      }
+    },
+    "opening": {
+      "title": "Winning opening duels",
+      "why": "You win {{value}}% of the duels that decide the first kill of a round (lobby {{peer}}%, n = {{n}}): taking the first kill gives your team a man advantage."
+    },
+    "economy": {
+      "title": "In step with the team economy",
+      "why": "Only {{value}}% of your rounds had a buy out of step with the team (lobby {{peer}}%, {{n}} rounds): when everyone buys or saves together, firepower stays concentrated."
+    }
+  },
+  "summary": {
+    "no_clear_problem": "Compared with the other players in these games you have no clear weakness; your relatively weakest areas are: {{areas}}."
+  },
+  "metric": {
+    "aim_hs_pct": "Headshot rate (all guns)",
+    "aim_hs_pct_rifle": "Headshot rate (Rifle)",
+    "aim_hs_pct_sidearm": "Headshot rate (Sidearm)",
+    "aim_hs_pct_smg": "Headshot rate (SMG)",
+    "aim_hs_pct_sniper_rifle": "Headshot rate (Sniper)",
+    "aim_hs_pct_machine_gun": "Headshot rate (Machine gun)",
+    "aim_accuracy_rifle": "Accuracy (Rifle)",
+    "aim_accuracy_sidearm": "Accuracy (Sidearm)",
+    "aim_accuracy_smg": "Accuracy (SMG)",
+    "aim_accuracy_sniper_rifle": "Accuracy (Sniper)",
+    "aim_accuracy_machine_gun": "Accuracy (Machine gun)",
+    "aim_accuracy_shotgun": "Accuracy (Shotgun)",
+    "aim_first_bullet_pct_rifle": "First-bullet accuracy (Rifle)",
+    "aim_first_bullet_pct_sidearm": "First-bullet accuracy (Sidearm)",
+    "aim_first_bullet_pct_smg": "First-bullet accuracy (SMG)",
+    "aim_first_bullet_pct_sniper_rifle": "First-bullet accuracy (Sniper)",
+    "aim_first_bullet_pct_machine_gun": "First-bullet accuracy (Machine gun)",
+    "aim_first_bullet_pct_shotgun": "First-bullet accuracy (Shotgun)",
+    "aim_crosshair_angle": "Crosshair placement error (0.3 s before firing)",
+    "aim_crosshair_pitch_abs": "Crosshair height error",
+    "aim_crosshair_pitch_bias": "Crosshair too low / too high",
+    "aim_flick_share": "Fights opened with a flick",
+    "aim_flick_hit_pct": "First-shot accuracy on flicks",
+    "aim_precise_hit_pct": "First-shot accuracy when pre-aimed",
+    "aim_recovery_pct": "Hits after a missed first shot",
+    "aim_recovery_ms": "Time to land a hit after a miss",
+    "trigger_moving_first_shot_pct_rifle": "First shots fired while moving (Rifle)",
+    "trigger_moving_first_shot_pct_sniper_rifle": "First shots fired while moving (Sniper)",
+    "trigger_moving_first_shot_pct_sidearm": "First shots fired while moving (Sidearm)",
+    "trigger_decel_first_shot_pct_rifle": "First shots fired before stopping (Rifle)",
+    "trigger_decel_first_shot_pct_sniper_rifle": "First shots fired before stopping (Sniper)",
+    "trigger_decel_first_shot_pct_sidearm": "First shots fired before stopping (Sidearm)",
+    "trigger_still_hit_pct_rifle": "First-shot accuracy when stopped (rifle)",
+    "trigger_moving_hit_pct_rifle": "First-shot accuracy while moving (rifle)",
+    "trigger_settle_ms": "Time from stopping to the first shot",
+    "trigger_long_spray_pct": "Sprays too long for the distance",
+    "trigger_excess_bullet_pct": "Bullets past the useful spray length",
+    "duels_opening_win_pct": "Opening duel win rate",
+    "duels_opening_attempts": "Opening duels taken",
+    "duels_untraded_death_pct": "Deaths not traded",
+    "duels_trade_kills": "Trade kills",
+    "duels_no_return_fire_pct": "Deaths without shooting back",
+    "duels_mutual_win_pct": "Win rate in two-way gunfights",
+    "duels_ttk_ms": "Time to kill (first shot to kill)",
+    "positioning_isolated_death_pct": "Isolated deaths (nearest teammate > 20 m)",
+    "positioning_teammate_dist_m": "Distance to nearest teammate at death",
+    "positioning_early_death_pct_attack": "Attack rounds with an early untraded death",
+    "economy_desync_pct": "Rounds bought out of step with the team",
+    "economy_solo_buys": "Bought alone while the team saved",
+    "economy_solo_saves": "Saved alone while the team bought"
+  }
+}

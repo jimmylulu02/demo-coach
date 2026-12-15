@@ -1,0 +1,46 @@
+{
+  "checked_on": "2026-11-18",
+  "max_output_tokens": 8192,
+  "coach_max_output_tokens": 32768,
+  "coach_typical_output_tokens": {"simple": 6000, "default": 9000, "detailed": 12000},
+  "default_provider": "anthropic",
+  "providers": {
+    "anthropic": {
+      "model": "claude-sonnet-5-5",
+      "tested": true,
+      "url": "https://api.anthropic.com/v1/messages",
+      "input_usd_per_million": 2.0,
+      "output_usd_per_million": 10.0,
+      "pricing": "standard_uncached",
+      "api_version": "2026-10-21",
+      "coach_effort": "medium",
+      "coach_progress": {"default": {"text_bytes": 30000, "reasoning_bytes": 0}, "models": {"claude-sonnet-5-5": {"text_bytes": 6000, "reasoning_bytes": 0}}}
+    },
+    "deepseek": {
+      "model": "deepseek-flash",
+      "tested": true,
+      "url": "https://api.deepseek.com/chat/completions",
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 1.2,
+      "pricing": "peak_uncached",
+      "coach_thinking": "enabled",
+      "coach_progress": {"default": {"text_bytes": 30000, "reasoning_bytes": 30000}, "models": {}}
+    },
+    "openai": {
+      "model": "gpt-6.1-sol",
+      "tested": false,
+      "url": "https://api.openai.com/v1/responses",
+      "input_usd_per_million": 2.0,
+      "output_usd_per_million": 10.0,
+      "pricing": "standard_uncached",
+      "coach_effort": "medium",
+      "also_priced": ["gpt-6.2-sol"],
+      "long_request": {
+        "above_input_tokens": 272000,
+        "input_usd_per_million": 4.0,
+        "output_usd_per_million": 15.0
+      },
+      "coach_progress": {"default": {"text_bytes": 30000, "reasoning_bytes": 0}, "models": {}}
+    }
+  }
+}

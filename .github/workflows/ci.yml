@@ -1,0 +1,125 @@
+# Tests and checks on every push to main and every pull request. The steps themselves live in
+# vrf-coach/app/scripts/ci.mjs, so a local run executes exactly the same commands:
+#   node vrf-coach/app/scripts/ci.mjs all
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-15 with Xcode 16.2: DuckDB's bundled C++ needs the macOS 15.2 SDK (newer SDKs break its build).
+        os: [windows-latest, macos-15]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Git settings (Windows)
+        if: runner.os == 'Windows'
+        # .gitattributes keeps LF in the checkout; long paths for the deep node_modules and cargo folders
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: vrf-coach/app/.nvmrc
+          cache: npm
+          cache-dependency-path: vrf-coach/app/package-lock.json
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12" # the TypeScript tests run a few standard-library Python scripts
+
+      - name: Xcode 16.2 (macOS 15.2 SDK)
+        if: runner.os == 'macOS'
+        run: |
+          if [ ! -d /Applications/Xcode_16.2.app ]; then
+            echo "::error::Xcode 16.2 is not on this runner image"; ls -d /Applications/Xcode*; exit 1
+          fi
+          sudo xcode-select -s /Applications/Xcode_16.2.app
+          echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
+          xcrun --sdk macosx --show-sdk-version
+
+      - name: Environment
+        # VRF_COACH_HOME, CARGO_TARGET_DIR and caches in the runner's temp folder; on Windows, Git's GNU tools off PATH
+        run: node vrf-coach/app/scripts/ci.mjs env
+
+      - name: Rust 1.86.0
+        run: rustup toolchain install 1.86.0 --profile minimal --component rustfmt
+
+      - name: Cargo registry cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-${{ runner.os }}-${{ hashFiles('vrf-coach/app/src-tauri/Cargo.lock', 'vrf-coach/engine/Cargo.lock', 'vrf-coach/scripts/vrfkit.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+
+      - name: npm ci and generated sources
+        run: node vrf-coach/app/scripts/ci.mjs setup
+
+      - name: TypeScript tests
+        run: node vrf-coach/app/scripts/ci.mjs ts
+
+      - name: Type check and offline build (without Riot images)
+        run: node vrf-coach/app/scripts/ci.mjs build
+
+      - name: App Rust tests (--locked; builds the vrfkit sidecar from the pinned source)
+        run: node vrf-coach/app/scripts/ci.mjs app-rust
+
+      - name: Engine tests (--locked)
+        run: node vrf-coach/app/scripts/ci.mjs engine
+
+      - name: Third-party list is up to date
+        run: node vrf-coach/app/scripts/ci.mjs third-party
+
+      - name: Release configuration (structure)
+        run: node vrf-coach/app/scripts/ci.mjs release-config
+
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: vrf-coach/app/.nvmrc
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: vrf-coach/requirements.txt
+
+      - name: Environment
+        run: node vrf-coach/app/scripts/ci.mjs env
+
+      - name: Python tests
+        run: node vrf-coach/app/scripts/ci.mjs python

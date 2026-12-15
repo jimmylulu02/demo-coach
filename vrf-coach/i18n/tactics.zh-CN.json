@@ -1,0 +1,295 @@
+{
+  "column": {
+    "round": "回合",
+    "score": "比分",
+    "setup": "启动铺垫",
+    "execute": "启动时间",
+    "site": "打点",
+    "plant": "下包",
+    "result": "结果",
+    "defense": "防守"
+  },
+  "side": {
+    "attack": "进攻",
+    "defense": "防守"
+  },
+  "team": {
+    "Red": "红方",
+    "Blue": "蓝方"
+  },
+  "empty": "—",
+  "sep": "，",
+  "class": {
+    "rush": "快攻",
+    "default": "默认后启动",
+    "late": "晚启动",
+    "none": "未启动"
+  },
+  "no_exec": {
+    "lost_players": "默认阶段减员",
+    "small_plant": "小规模下包",
+    "eco": "经济局",
+    "won_on_picks": "靠击杀赢",
+    "no_commit": "未集体进点"
+  },
+  "kind": {
+    "smoke": "烟",
+    "wall": "墙",
+    "flash": "闪",
+    "molly": "火",
+    "stun": "控制",
+    "recon": "侦察",
+    "trap": "陷阱",
+    "heal": "治疗",
+    "move": "位移",
+    "decoy": "诱饵",
+    "other": "技能"
+  },
+  "lane": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "Mid": "中路",
+    "AttackerSide": "攻方侧",
+    "DefenderSide": "守方侧"
+  },
+  "lane_short": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "Mid": "中"
+  },
+  "region": {
+    "Alley": "小巷",
+    "Arcade": "拱廊",
+    "Arch": "拱门",
+    "Arches": "拱门",
+    "Art": "画架",
+    "Back": "后房",
+    "Bath": "澡堂",
+    "Belt": "带状区",
+    "Bench": "长椅",
+    "Bend": "弯道",
+    "Blue": "蓝箱",
+    "Boat House": "船屋",
+    "Boba": "奶茶店",
+    "Boiler": "锅炉",
+    "Bottom": "坡底",
+    "Bridge": "桥",
+    "Cannon": "大炮",
+    "Canteen": "餐厅",
+    "Catwalk": "天桥",
+    "Cave": "洞",
+    "Club": "夜店",
+    "Connector": "路口",
+    "Courtyard": "庭院",
+    "Crane": "吊车",
+    "Cubby": "小房间",
+    "Danger": "险路",
+    "Dish": "卫星天线",
+    "Door": "门",
+    "Doors": "门",
+    "Drop": "下坡",
+    "Dugout": "低地",
+    "Elbow": "拐角",
+    "Exit": "出口",
+    "Fence": "栅栏",
+    "Flowers": "花店",
+    "Fountain": "喷泉",
+    "Garage": "车库",
+    "Garden": "花园",
+    "Gate": "大门",
+    "Generator": "发电机",
+    "Gravel": "碎石路",
+    "Green": "绿箱",
+    "Gym": "健身房",
+    "Hall": "大堂",
+    "Hut": "小屋",
+    "Kitchen": "厨房",
+    "Lamps": "灯",
+    "Library": "图书馆",
+    "Link": "连接",
+    "Lobby": "大厅",
+    "Long": "长道",
+    "Mail": "邮箱",
+    "Main": "大",
+    "Market": "市场",
+    "Mound": "土丘",
+    "Nest": "高台",
+    "Orange": "橙箱",
+    "Pallet": "平台",
+    "Pillar": "柱子",
+    "Pillars": "柱子",
+    "Pipes": "管道",
+    "Pizza": "比萨",
+    "Plaza": "广场",
+    "Pocket": "死角",
+    "Pyramids": "金字塔",
+    "Rafters": "高台",
+    "Ramp": "坡道",
+    "Ramps": "坡道",
+    "Records": "唱片店",
+    "Restaurant": "餐厅",
+    "Root": "树根",
+    "Rope": "绳索",
+    "Rubble": "碎石",
+    "Screen": "屏幕",
+    "Screens": "屏幕",
+    "Secret": "密道",
+    "Security": "保安室",
+    "Sewer": "下水道",
+    "Shop": "商店",
+    "Shops": "商店",
+    "Short": "短道",
+    "Site": "点",
+    "Snow Pile": "雪堆",
+    "Snowman": "雪人",
+    "Spawn": "出生点",
+    "Stairs": "台阶",
+    "Teleporter": "传送器",
+    "Tiles": "砖路",
+    "Top": "坡顶",
+    "Tower": "塔楼",
+    "Tree": "树木",
+    "Trophy": "奖杯",
+    "Tube": "管道",
+    "Tunnel": "隧道",
+    "Upper": "上层",
+    "Vent": "通风口",
+    "Wall": "墙",
+    "Water": "排水沟",
+    "Waterfall": "瀑布",
+    "Window": "窗口",
+    "Wine": "酒庄",
+    "Wood Doors": "木门",
+    "Yard": "庭院",
+    "Yellow": "黄箱"
+  },
+  "region_map": {
+    "Ascent": {
+      "Catwalk": "窄道"
+    },
+    "Infinity": {
+      "Bend": "拐角",
+      "Bridge": "窄桥",
+      "Tower": "瞭望台"
+    },
+    "Jam": {
+      "Door": "通道门",
+      "Hall": "走廊",
+      "Top": "高地",
+      "Tree": "树"
+    },
+    "Juliett": {
+      "Alley": "巷道",
+      "Tiles": "红砖路"
+    },
+    "Pitt": {
+      "Hall": "走廊",
+      "Main": "主门",
+      "Secret": "隐藏",
+      "Top": "高地",
+      "Tunnel": "地道"
+    },
+    "Plummet": {
+      "Bend": "拐角",
+      "Cave": "洞穴",
+      "Tiles": "青砖路",
+      "Tower": "高台",
+      "Window": "窗户"
+    },
+    "Rook": {
+      "Tower": "高台"
+    }
+  },
+  "place": "{{lane}} {{region}}",
+  "place_site": "{{lane}} 点",
+  "place_lane": "{{lane}}",
+  "item": {
+    "utility": {
+      "one": "{{agent}} {{kind}} {{place}}",
+      "many": "{{agent}} {{kind}}×{{n}} {{place}}"
+    },
+    "fake": {
+      "utility": "{{site}}交技能未进点",
+      "players": "两个人以上先后摸进 {{site}}，其他人没跟上",
+      "utility_players": "{{site}}交技能、进人但未集体进点",
+      "pulled": "（拉走 {{n}} 人）"
+    },
+    "mid_control": "控中 {{seconds}} 秒",
+    "lurk": {
+      "alone": "{{agent}} 在 {{place}} 单独",
+      "kills": "{{agent}} 在 {{place}} 单独（之后 {{kills}} 杀）"
+    },
+    "opening": {
+      "kill": "首杀 {{place}}（{{agent}} 杀 {{other}}）",
+      "death": "首死 {{place}}（{{agent}} 被 {{other}} 杀）"
+    },
+    "push": "{{agent}} 前压 {{place}}"
+  },
+  "execute": {
+    "done": "{{clock}} {{class}}（{{players}} 人）",
+    "none": "—（{{reason}}）"
+  },
+  "score_cell": "{{own}}-{{opp}}",
+  "site_cell": {
+    "plain": "{{site}}",
+    "rotated": "{{from}} → {{site}}"
+  },
+  "plant_cell": {
+    "after_end": "回合结束后下包 {{site}}",
+    "planted": "{{clock}} 下包 {{site}}",
+    "none": "未下包",
+    "numbers": "，下包后 {{own}}v{{opp}}"
+  },
+  "result": {
+    "elimination": {
+      "won": "全歼",
+      "lost": "被全歼"
+    },
+    "defuse": {
+      "won": "拆包",
+      "lost": "拆包"
+    },
+    "detonate": {
+      "won": "爆炸",
+      "lost": "爆炸"
+    },
+    "time_expired": {
+      "won": "时间耗尽",
+      "lost": "时间耗尽"
+    }
+  },
+  "result_cell": {
+    "won": "赢（{{how}}）",
+    "lost": "输（{{how}}）"
+  },
+  "defense": {
+    "spread": "站位 {{formation}}（{{lanes}}）",
+    "mid_extra": "另有 {{n}} 人在中路",
+    "spawn": "{{n}} 人在出生点",
+    "stack": "堆 {{lane}}",
+    "rotations": "转点 {{n}} 次",
+    "retake": "{{n}} 人回防，第一个下包后 {{seconds}} 秒到",
+    "post_plant": "下包后 {{own}}v{{opp}}"
+  },
+  "pattern_key": {
+    "none": "未进点"
+  },
+  "pattern_setup": {
+    "opening_kill": "启动前先拿首杀",
+    "opening_death": "启动前被拿首杀",
+    "mid_control": "先控中",
+    "fake": "{{site}}交技能未进点"
+  },
+  "pattern": {
+    "exec_site": "进攻 {{of_n}} 回合，{{n}} 次打 {{key}}",
+    "exec_class": "进攻 {{of_n}} 回合里 {{n}} 次{{key}}（赢 {{won}}）",
+    "setup_to_site": "{{setup}}的 {{of_n}} 回合里，{{n}} 次打 {{key}}（赢 {{won}}）",
+    "formation_15": "防守 {{of_n}} 回合里 {{n}} 次 15 秒站位 {{key}}（赢 {{won}}）",
+    "stack_15": "防守 {{of_n}} 回合里 {{n}} 次堆 {{key}}（赢 {{won}}）",
+    "exec_none": "进攻 {{of_n}} 回合，{{n}} 次没有进点",
+    "setup_to_none": "{{setup}}的 {{of_n}} 回合里，{{n}} 次没有进点（赢 {{won}}）"
+  },
+  "unsupported_map": "这张地图暂不支持回合复盘"
+}

@@ -1,0 +1,28 @@
+{
+  "Blue": [
+    {"principle": "exec_smoke_and_flash", "verdict": "bad", "tier": "B", "placement": "list", "rounds": [13, 14, 16, 19]},
+    {"principle": "entry_not_dry", "verdict": "good", "tier": "A", "placement": "card", "rounds": [13, 14, 15, 16, 17, 18, 19]},
+    {"principle": "exec_chain_tight", "verdict": "bad", "tier": "B", "placement": "card", "rounds": [13, 14, 17, 18]},
+    {"principle": "entry_flash_timing", "verdict": "bad", "tier": "B", "placement": "trend", "rounds": [13, 14, 15, 16, 17, 18, 19]},
+    {"principle": "entry_trade_spacing", "verdict": "bad", "tier": "B", "placement": "list_hidden", "rounds": [15, 18]},
+    {"principle": "postplant_keep_util", "verdict": "bad", "tier": "B", "placement": "list", "rounds": [13, 14]},
+    {"principle": "def_setup_cover", "verdict": "good", "tier": "B", "placement": "list", "rounds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]},
+    {"principle": "def_rotate_on_signals", "verdict": "none", "tier": null, "placement": null, "rounds": []},
+    {"principle": "retake_together", "verdict": "bad", "tier": "B", "placement": "list", "rounds": [5, 6, 9, 10]},
+    {"principle": "econ_buy_together", "verdict": "bad", "tier": "B", "placement": "card", "rounds": [2, 8, 10, 16]},
+    {"principle": "comp_has_controller", "verdict": "none", "tier": null, "placement": null, "rounds": []}
+  ],
+  "Red": [
+    {"principle": "exec_smoke_and_flash", "verdict": "bad", "tier": "A", "placement": "card", "rounds": [1, 2, 3, 5, 6, 7, 9, 10, 11]},
+    {"principle": "entry_not_dry", "verdict": "bad", "tier": "A", "placement": "card", "rounds": [1, 2, 5, 6, 7, 9, 10]},
+    {"principle": "exec_chain_tight", "verdict": "thin", "tier": null, "placement": null, "rounds": []},
+    {"principle": "entry_flash_timing", "verdict": "bad", "tier": "B", "placement": "trend", "rounds": [1, 2, 3, 5, 6, 7, 9, 10, 11, 12]},
+    {"principle": "entry_trade_spacing", "verdict": "bad", "tier": "B", "placement": "list", "rounds": [7, 8, 10]},
+    {"principle": "postplant_keep_util", "verdict": "good", "tier": "A", "placement": "card", "rounds": [2, 3, 5, 6, 9, 10, 11, 12]},
+    {"principle": "def_setup_cover", "verdict": "good", "tier": "B", "placement": "list", "rounds": [13, 14, 15, 16, 17, 19]},
+    {"principle": "def_rotate_on_signals", "verdict": "none", "tier": null, "placement": null, "rounds": []},
+    {"principle": "retake_together", "verdict": "thin", "tier": null, "placement": null, "rounds": []},
+    {"principle": "econ_buy_together", "verdict": "none", "tier": null, "placement": null, "rounds": []},
+    {"principle": "comp_has_controller", "verdict": "none", "tier": null, "placement": null, "rounds": []}
+  ]
+}

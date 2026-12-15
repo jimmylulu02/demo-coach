@@ -1,0 +1,9 @@
+# Every new issue goes through a form, so everyone sees the privacy reminder (no replays, Riot IDs or account IDs).
+blank_issues_enabled: false
+contact_links:
+  - name: Privacy notice / 隐私说明
+    url: https://github.com/jimmylulu02/demo-coach/blob/main/PRIVACY.en.md
+    about: What stays on your computer and what the optional AI coach sends. 中文版：PRIVACY.zh-CN.md
+  - name: Releases / 下载
+    url: https://github.com/jimmylulu02/demo-coach/releases
+    about: Installer, release notes and checksums. 安装程序、发布说明和校验值。
