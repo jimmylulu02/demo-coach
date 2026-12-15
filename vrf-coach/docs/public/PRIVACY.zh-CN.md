@@ -1,6 +1,6 @@
 # 隐私说明 — Demo Coach for Valorant
 
-适用于 Demo Coach for Valorant 1.0 及以后的版本，直到本说明更新为止。最后更新：{{RELEASE_DATE}}。
+适用于 Demo Coach for Valorant 1.0 及以后的版本，直到本说明更新为止。最后更新：2026 年 12 月 13 日。
 
 ## 简单说
 

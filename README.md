@@ -1,4 +1,4 @@
-<!-- Public repository README (English). The sync script copies this to README.md at the root of the public repository (with the screenshots folder); links use the public repository's root file names. P6-1d fills {{DISK_USE}} after measuring on Windows. Chinese version: README.zh-CN.md. -->
+<!-- Public repository README (English). The sync script copies this to README.md at the root of the public repository (with the screenshots folder); links use the public repository's root file names. Chinese version: README.zh-CN.md. -->
 
 # Demo Coach for Valorant
 
@@ -75,12 +75,12 @@ Before you click **Run anyway**, make sure the file is the one published here:
 
 - Windows 10 or Windows 11, 64-bit (x64).
 - Microsoft Edge WebView2 Runtime, which draws the app's window. Windows 11 already includes it. If it is missing (possible on Windows 10), the installer downloads and installs it from Microsoft, which needs an internet connection.
-- Disk space: about {{DISK_USE}} for the app. The replay cache needs more for each imported replay; you can clear it in Settings → Cache.
+- Disk space: about 70 MB for the app. The replay cache needs more for each imported replay; you can clear it in Settings → Cache.
 - An internet connection is needed only to download the app, for the WebView2 download when it is missing, when you press **Check for updates** (and install an update), and for the optional AI coach. Everything else works offline.
 - No Mac release in 1.0. VALORANT itself runs only on Windows.
 
 <!-- P6-1d: after the Windows 11 test run passes, add "Tested on Windows 11." to the first line above; add Windows 10 if it is tested there too. -->
-<!-- P6-1d: measure the installed size and the cache size of a typical replay on Windows, then replace {{DISK_USE}}. -->
+<!-- P6-1d: 70 MB is the sum of the files in the first Windows installer (67.4 MB); confirm it with step A12 of the Windows test, then delete this comment. -->
 
 ## Uninstall
 

@@ -2,6 +2,7 @@
 mod db;
 pub mod error;
 pub mod export;
+pub mod files;
 pub mod levels;
 pub mod owner;
 mod ranking;

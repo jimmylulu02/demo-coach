@@ -1,4 +1,4 @@
-<!-- 公开仓库 README（中文）。同步脚本把它放到公开仓库根目录的 README.zh-CN.md（连同 screenshots 文件夹）；链接都按公开仓库根目录的文件名写。P6-1d 在 Windows 上实测后填 {{DISK_USE}}。英文版在公开仓库里叫 README.md（源文件 README.en.md）。 -->
+<!-- 公开仓库 README（中文）。同步脚本把它放到公开仓库根目录的 README.zh-CN.md（连同 screenshots 文件夹）；链接都按公开仓库根目录的文件名写。英文版在公开仓库里叫 README.md（源文件 README.en.md）。 -->
 
 # Demo Coach for Valorant
 
@@ -77,12 +77,12 @@
 
 - Windows 10 或 Windows 11，64 位（x64）。
 - Microsoft Edge WebView2 运行时，App 的窗口靠它显示。Windows 11 自带。如果没有（部分 Windows 10 电脑），安装包会从微软下载安装，这一步需要联网。
-- 磁盘空间：App 本身约 {{DISK_USE}}。回放缓存每导入一场回放还要占一些空间，可以在“设置 → 缓存”里清空。
+- 磁盘空间：App 本身约 70 MB。回放缓存每导入一场回放还要占一些空间，可以在“设置 → 缓存”里清空。
 - 只有这些时候需要联网：下载 App；电脑缺 WebView2 时由安装包下载它；点**检查更新**（以及安装更新）；使用可选的 AI 教练。其他功能都能离线用。
 - 1.0 没有 Mac 版。VALORANT 本身也只能在 Windows 上运行。
 
 <!-- P6-1d：Windows 11 实测通过后，在上面第一条末尾加回“已在 Windows 11 上测试。”；如果也在 Windows 10 上测过，一并写上。 -->
-<!-- P6-1d：在 Windows 上实测安装后的大小和一场常见回放的缓存大小，替换 {{DISK_USE}}。 -->
+<!-- P6-1d：70 MB 是第一个 Windows 安装包里全部文件的大小（67.4 MB）；用 Windows 实测清单 A12 确认后删掉这条注释。 -->
 
 ## 卸载
 

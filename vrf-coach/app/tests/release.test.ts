@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -100,6 +101,11 @@ test("the updater public key is the release key (P6-1d)", () => {
   assert.equal(bytes.length, 42);
   assert.equal(bytes.subarray(0, 2).toString("latin1"), "Ed");
   assert.equal(Buffer.from(bytes.subarray(2, 10)).reverse().toString("hex").toUpperCase(), "C75409FE7E55276E");
+  // the whole key, not only its 8-byte number (an updater checks the 32 bytes after it)
+  assert.equal(
+    createHash("sha256").update(json("app/src-tauri/tauri.conf.json").plugins.updater.pubkey).digest("hex"),
+    "8fa3c3057f2ce28150eafc3f1ce5bf89a183f5a4125370be7fa4d2028b2aecf8",
+  );
   const asShipped = gate(() => {}, "--tag", TAG);
   assert.equal(asShipped.status, 0, asShipped.stdout + asShipped.stderr);
 });

@@ -14,6 +14,12 @@ export const withStaticCrt = (flags) =>
   /\+crt-static\b/.test(flags ?? "") ? flags : [flags, "-C target-feature=+crt-static"].filter(Boolean).join(" ");
 
 /**
+ * The exit code for a child process that ended with `code`: a child that was killed or never started has none (null or
+ * undefined), and that is a failure, never a success (a killed type check must not leave CI green, P6-1d).
+ */
+export const exitCode = (code) => code ?? 1;
+
+/**
  * `env`: the caller's environment; `home`: VRF_COACH_HOME; `source`: the app folder run.mjs runs from; `isStage`: true
  * when that is the mirror in VRF_COACH_HOME/app-workspace (it knows no checkout).
  */

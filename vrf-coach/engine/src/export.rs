@@ -174,7 +174,11 @@ pub fn export(
     }
     validate_manifest(&destination)?;
     cancel.check()?;
-    fs::rename(&destination, out)?;
+    // vrfkit has only just closed these files: on Windows an antivirus scan may still have one open (`files`).
+    if let Err(e) = crate::files::rename_dir(&destination, out, &|| cancel.is_cancelled()) {
+        cancel.check()?;
+        return Err(e.into());
+    }
     Ok(ExportSummary {
         directory: out.to_path_buf(),
         seconds: start.elapsed().as_secs_f64(),

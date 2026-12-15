@@ -13,6 +13,7 @@ import { appendFileSync, existsSync, mkdirSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { exitCode } from "./run-env.mjs";
 
 const script = fileURLToPath(import.meta.url);
 const app = path.resolve(path.dirname(script), "..");
@@ -95,7 +96,7 @@ function tee(command, args, { cwd = repo, env = process.env, shell = false } = {
       out += `\n${error.message}\n`;
       resolve({ status: 1, out });
     });
-    child.on("close", (status, signal) => resolve({ status: status ?? (signal ? 1 : 0), out }));
+    child.on("close", (status) => resolve({ status: exitCode(status), out }));
   });
 }
 const node = (args, opts) => tee(process.execPath, args, opts);

@@ -18,6 +18,8 @@ Object.assign(globalThis, {
 const handed: string[] = [];
 /** P6-1a fix: while an update is being installed the native side refuses new imports with this code. */
 let refusal: string | null = null;
+/** P6-1d: the settings file cannot be read (no access, a disk error). */
+let unreadable = false;
 const callbacks = new Map<number, (message: any) => void>();
 const listeners = new Map<string, number>();
 let nextCallback = 0;
@@ -33,8 +35,10 @@ Object.assign(window, {
       currentWindow: { label: "main" },
     },
     invoke: async (cmd: string, args: any) => {
-      if (cmd === "load_settings")
+      if (cmd === "load_settings") {
+        if (unreadable) throw "error.internal";
         return { lang: "en", theme: "dark", selected: {}, imported: [] };
+      }
       if (cmd === "plugin:event|listen") {
         listeners.set(args.event, args.handler);
         return args.handler;
@@ -134,6 +138,30 @@ test("files dropped while an update is being installed end as refused, none stay
     assert.equal(handed.length, before + 1);
   } finally {
     refusal = null;
+    await act(async () => root.unmount());
+  }
+});
+
+test("settings that cannot be read leave the loading screen: defaults, the settings banner, imports work (P6-1d)", async () => {
+  const host = window.document.createElement("div");
+  window.document.body.append(host);
+  const root = createRoot(host as unknown as HTMLElement);
+  unreadable = true;
+  await act(async () => {
+    root.render(createElement(Provider, null, createElement(Capture)));
+  });
+  try {
+    assert.equal(model.ready, true, "still loading");
+    assert.equal(model.error, "error.internal");
+    assert.deepEqual(model.settings.imported, []);
+    assert.equal(model.settings.theme, "system");
+    const before = handed.length;
+    await act(async () => {
+      model.addFiles(["/replays/without-settings.vrf"]);
+    });
+    assert.equal(handed.length, before + 1);
+  } finally {
+    unreadable = false;
     await act(async () => root.unmount());
   }
 });

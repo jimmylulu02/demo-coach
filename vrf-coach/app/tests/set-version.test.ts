@@ -154,6 +154,9 @@ test("Cargo.toml: only the [package] table's version counts, never a dependency'
   const k = V.cargoPackageSpan(commented);
   assert.equal(commented.slice(k[0], k[1]), "1.2.3");
   assert.equal(V.cargoPackageSpan('[dependencies]\nversion = "1"\n'), undefined, "no [package] table");
+  // a multi-line string could hold a line that looks like the field: refused, not guessed
+  for (const q of ['"""', "'''"])
+    assert.equal(V.cargoPackageSpan(toml(`description = ${q}\nversion = "9.9.9"\n${q}\nversion = "1.2.3"\n`)), undefined, q);
 
   const dir = copy();
   try {

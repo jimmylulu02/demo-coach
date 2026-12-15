@@ -1193,7 +1193,8 @@ impl<'a> KeptStaging<'a> {
         let renamed = if target.symlink_metadata().is_ok() {
             Err(std::io::ErrorKind::AlreadyExists.into())
         } else {
-            fs::rename(dir, &target)
+            // On Windows another program (an antivirus scan) may still have a staged file open: wait for it a little.
+            demo_coach_engine::files::rename_dir(dir, &target, &|| false)
         };
         if let Err(e) = renamed {
             self.record(e.kind());

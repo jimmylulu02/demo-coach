@@ -69,7 +69,8 @@ const groupSpan = (re) => (text) => re.exec(text)?.indices?.[1];
 const json = (...keys) => (text) => jsonStringSpan(text, keys);
 /**
  * `version = "…"` of a Cargo.toml's `[package]` table: [start, end), or undefined. Only inside that table (up to the
- * next table header), so a package without a version never yields a dependency's `version` (P6-1d-prep review 1).
+ * next table header), so a package without a version never yields a dependency's `version` (P6-1d-prep review 1). A
+ * `[package]` table with a multi-line string counts as having none: a line of that string could look like the field.
  */
 export function cargoPackageSpan(text) {
   const head = /^\[package\][ \t]*(?:#[^\r\n]*)?\r?$/m.exec(text);
@@ -77,6 +78,7 @@ export function cargoPackageSpan(text) {
   const from = head.index + head[0].length;
   const next = /^[ \t]*\[/m.exec(text.slice(from));
   const table = text.slice(from, next ? from + next.index : text.length);
+  if (/"""|'''/.test(table)) return undefined;
   const m = /^version[ \t]*=[ \t]*"([^"\r\n]+)"/dm.exec(table);
   return m ? [from + m.indices[1][0], from + m.indices[1][1]] : undefined;
 }

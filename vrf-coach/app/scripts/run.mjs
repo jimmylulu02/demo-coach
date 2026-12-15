@@ -14,7 +14,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync, spawn } from "node:child_process";
-import { runEnv } from "./run-env.mjs";
+import { runEnv, exitCode } from "./run-env.mjs";
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const home =
   process.env.VRF_COACH_HOME ||
@@ -136,7 +136,7 @@ if (
     [path.join(stage, "scripts/build-vrfkit.mjs"), ...process.argv.slice(3)],
     { cwd: stage, env, stdio: "inherit" },
   );
-  if (r.status !== 0) process.exit(r.status || 1);
+  if (r.status !== 0) process.exit(exitCode(r.status));
 }
 const pm = process.platform === "win32" ? "npm.cmd" : "npm";
 const installedLock = path.join(stage, "node_modules/.dc-lock");
@@ -160,7 +160,7 @@ if (
       shell: process.platform === "win32",
     },
   );
-  if (r.status) process.exit(r.status || 1);
+  if (r.status !== 0) process.exit(exitCode(r.status));
   writeFileSync(
     installedLock,
     readFileSync(path.join(stage, "package-lock.json")),
@@ -188,7 +188,7 @@ if (command === "dev" || command === "build") {
     ],
     { cwd: stage, env, stdio: "inherit" },
   );
-  if (r.status !== 0) process.exit(r.status || 1);
+  if (r.status !== 0) process.exit(exitCode(r.status));
 }
 const bin = (name) =>
   path.join(
@@ -211,7 +211,7 @@ if (command === "build") {
     stdio: "inherit",
     shell: process.platform === "win32",
   });
-  if (r.status) process.exit(r.status || 1);
+  if (r.status !== 0) process.exit(exitCode(r.status));
 }
 if (command === "rust-test" || command === "coach-eval") {
   const args =
@@ -239,7 +239,7 @@ if (command === "rust-test" || command === "coach-eval") {
       path.join(stage, "src-tauri/Cargo.lock"),
       path.join(source, "src-tauri/Cargo.lock"),
     );
-  process.exit(r.status ?? 1);
+  process.exit(exitCode(r.status));
 }
 const child = spawn(
   bin(command === "tauri" ? "tauri" : command === "test" ? "tsx" : "vite"),
@@ -279,5 +279,5 @@ child.on("exit", (code) => {
   const lock = path.join(stage, "src-tauri/Cargo.lock");
   if (!isStage && existsSync(lock))
     cpSync(lock, path.join(source, "src-tauri/Cargo.lock"));
-  process.exit(code || 0);
+  process.exit(exitCode(code));
 });

@@ -202,6 +202,10 @@ test("public texts: repository URL filled, no beta, unsigned without a signing c
     // every open note names the step that owns it
     for (const c of s.match(/<!--[\s\S]*?-->/g) ?? []) assert.doesNotMatch(c, /P6-1(?![a-d])|PLACEHOLDER|占位/, `${f}: ${c.slice(0, 80)}`);
   }
+  // the app shows these as they are (src/legal.tsx): nothing to fill in is left, in a release candidate either
+  for (const f of ["PRIVACY.en.md", "PRIVACY.zh-CN.md", "DISCLAIMER.en.md", "DISCLAIMER.zh-CN.md", "THIRD_PARTY_NOTICES.en.md", "THIRD_PARTY_NOTICES.zh-CN.md"])
+    assert.doesNotMatch(read(`docs/public/${f}`), /\{\{/, f);
+  const version: string = JSON.parse(read("app/src-tauri/tauri.conf.json")).version;
   for (const lang of ["en", "zh-CN"]) {
     const readme = read(`docs/public/README.${lang}.md`);
     assert.ok(readme.includes("https://github.com/jimmylulu02/demo-coach/releases/latest"));
@@ -209,8 +213,16 @@ test("public texts: repository URL filled, no beta, unsigned without a signing c
     assert.match(readme, lang === "en" ? /not code-signed/ : /没有代码签名/);
     assert.match(readme, lang === "en" ? /Windows 10 or Windows 11/ : /Windows 10 或 Windows 11/);
     assert.match(readme, /WebView2/);
-    assert.match(readme, /\{\{DISK_USE\}\}/);
-    assert.match(readme, /<!-- P6-1d: [^>]*Tested on Windows 11|<!-- P6-1d：[^>]*Windows 11/);
+    assert.match(readme, lang === "en" ? /about 70 MB for the app/ : /App 本身约 70 MB/);
+    // what a player reads: no claim of a Windows test while the reminder to add it after the real test is open, and
+    // the claim once it is gone; a final version has no open release step and no "not released" notice left
+    const seen = readme.replace(/<!--[\s\S]*?-->/g, "");
+    const reminder = /<!-- P6-1d[:：][^>]*Windows 11/.test(readme);
+    assert.equal(/Tested on Windows 1[01]|在 Windows 1[01][^。]*上测试/.test(seen), !reminder, `${lang}: the Windows test claim and its reminder`);
+    if (!version.includes("-")) {
+      assert.doesNotMatch(readme, /<!--[^>]*P6-1d/, `${lang}: an open release step`);
+      assert.doesNotMatch(seen, /Not released yet|还没有发布/, lang);
+    }
     // P6-1c: the build section is written for the public repository's layout and no longer waits for P6-1c
     assert.doesNotMatch(readme, /P6-1c/);
     const build = readme.slice(readme.indexOf(lang === "en" ? "## Build from source" : "## 从源代码构建"), readme.indexOf(lang === "en" ? "## License" : "## 许可证"));
@@ -324,8 +336,13 @@ test("P6-1b-fix: README FAQ, uninstall wording, signatures, guide text and notic
   }
   for (const s of [en, zh, notes]) assert.doesNotMatch(s, /never deletes it|is never removed|永远不会删/);
   // the P6-1d check covers markers and exports inside and outside the folders, with and without the tick
-  assert.match(en, /<!-- P6-1d: check on Windows that the uninstaller[^>]*marker file and an exported report inside and outside the two folders[^>]*with and without the tick/);
-  assert.match(zh, /<!-- P6-1d：在 Windows 上核对卸载后[^>]*标记文件[^>]*勾选和不勾选各卸载一次/);
+  // the reminder to check this on Windows stays in both languages until the test is done (the final version has none)
+  const open = [
+    /<!-- P6-1d: check on Windows that the uninstaller[^>]*marker file and an exported report inside and outside the two folders[^>]*with and without the tick/.test(en),
+    /<!-- P6-1d：在 Windows 上核对卸载后[^>]*标记文件[^>]*勾选和不勾选各卸载一次/.test(zh),
+  ];
+  assert.equal(open[0], open[1], "the uninstall reminder is open in one language only");
+  if (JSON.parse(read("app/src-tauri/tauri.conf.json")).version.includes("-")) assert.ok(open[0], "a release candidate still has it");
   // one Credential Manager entry per provider
   assert.match(en, /remove every entry whose name ends in `io\.github\.jimmylulu02\.democoach` \(one for each AI provider/);
   assert.match(zh, /删掉所有名称以 `io\.github\.jimmylulu02\.democoach` 结尾的项/);

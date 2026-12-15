@@ -104,6 +104,9 @@ test("the release body drops the notes' comments, fills the installer name and c
   assert.match(real, /\{\{EXE_FILE_NAME\}\}/);
   assert.match(real, /\{\{EXE_SHA256\}\}/);
   assert.deepEqual(R.FILLED_BY_WORKFLOW, ["EXE_FILE_NAME", "EXE_SHA256"]);
+  // the version in the config can be tagged: the gate a tag push runs accepts its notes (a manual dry run does not
+  // look at them, so a signed dry run could pass and the tag still fail; P6-1d fixes review 1)
+  assert.doesNotThrow(() => R.gateNotes(`v${conf.version}`, { productName: conf.productName, version: conf.version }));
 });
 
 // P6-1d-prep: a prerelease tag without notes of its own borrows the final release's notes, with one fixed line under
@@ -220,6 +223,7 @@ test("PE imports: a static C runtime passes, a vcruntime140 / msvcp140 dependenc
   assert.deepEqual(R.vcRuntimeImports(pe(["KERNEL32.dll", "VCRUNTIME140.dll", "vcruntime140_1.dll"])), ["VCRUNTIME140.dll", "vcruntime140_1.dll"]);
   assert.deepEqual(R.vcRuntimeImports(pe(["KERNEL32.dll"], ["MSVCP140.dll"])), ["MSVCP140.dll"]);
   assert.deepEqual(R.vcRuntimeImports(pe(["msvcp140_atomic_wait.dll", "VCRUNTIME140D.dll", "ucrtbased.dll"])), ["msvcp140_atomic_wait.dll", "VCRUNTIME140D.dll", "ucrtbased.dll"]);
+  assert.deepEqual(R.vcRuntimeImports(pe(["KERNEL32.dll", "VCOMP140.DLL"], ["vcomp140d.dll", "concrt140.dll"])), ["VCOMP140.DLL", "vcomp140d.dll", "concrt140.dll"]);
   assert.equal(R.peInfo(pe(["KERNEL32.dll"], [], true)).signed, true, "an Authenticode certificate table is seen");
   assert.throws(() => R.peInfo(Buffer.from("#!/bin/sh\n")), /not a valid PE file/);
 });

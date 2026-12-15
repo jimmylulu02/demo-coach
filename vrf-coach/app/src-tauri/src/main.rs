@@ -230,8 +230,24 @@ fn read_settings<R: Runtime>(app: &AppHandle<R>) -> Result<Value, String> {
     if !path.exists() {
         return Ok(json!({}));
     }
-    serde_json::from_slice(&std::fs::read(path).map_err(|_| "error.internal".to_owned())?)
-        .map_err(|_| "error.internal".to_owned())
+    let bytes = std::fs::read(path).map_err(|_| "error.internal".to_owned())?;
+    Ok(stored_settings(&bytes).unwrap_or_else(|| json!({})))
+}
+/// The settings in a settings file. None when it holds no JSON object: a power cut can leave it empty or cut off. The
+/// app then starts with its default settings, and the next save replaces the file, instead of never starting again.
+fn stored_settings(bytes: &[u8]) -> Option<Value> {
+    serde_json::from_slice(bytes).ok().filter(Value::is_object)
+}
+/// Writes the settings under another name, flushes them to the disk and renames them over the old file in one step
+/// (Windows too), so a crash or a power cut leaves the old settings or the new ones, never half a file.
+fn write_settings(path: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let tmp = path.with_extension("tmp");
+    let mut file = std::fs::File::create(&tmp)?;
+    file.write_all(bytes)?;
+    file.sync_all()?;
+    drop(file);
+    std::fs::rename(tmp, path)
 }
 #[tauri::command]
 fn load_settings(app: tauri::AppHandle, state: State<Arc<Service>>) -> Result<Value, String> {
@@ -294,15 +310,37 @@ fn public_settings(settings: &Value) -> Result<Value, String> {
 }
 #[cfg(test)]
 mod settings_tests {
-    use super::public_settings;
+    use super::{public_settings, stored_settings, write_settings};
     use serde_json::{json, Value};
 
     /// What `save_settings` writes (pretty JSON of the public settings) and `load_settings` reads back.
     fn round_trip(settings: &Value) -> Value {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("settings.json");
-        std::fs::write(&path, serde_json::to_vec_pretty(&public_settings(settings).unwrap()).unwrap()).unwrap();
-        serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap()
+        write_settings(&path, &serde_json::to_vec_pretty(&public_settings(settings).unwrap()).unwrap()).unwrap();
+        stored_settings(&std::fs::read(path).unwrap()).unwrap()
+    }
+
+    /// P6-1d: a power cut can leave the file empty, cut off or full of zero bytes; it then counts as no settings.
+    #[test]
+    fn a_damaged_settings_file_counts_as_none() {
+        for damaged in [&b""[..], b"{\"lang\": \"zh-", &[0u8; 64][..], b"[]", b"null", b"\"en\""] {
+            assert_eq!(stored_settings(damaged), None, "{damaged:?}");
+        }
+        assert_eq!(stored_settings(b"{\"lang\": \"en\"}"), Some(json!({"lang": "en"})));
+    }
+
+    /// The new file takes the old one's place in one step (Windows too), also over a leftover of a cut-off save.
+    #[test]
+    fn a_save_replaces_the_settings_file_and_leaves_nothing_else() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("settings.json");
+        std::fs::write(dir.path().join("settings.tmp"), b"cut off, and longer than the new text").unwrap();
+        for text in [&b"{\"lang\": \"zh-CN\"}"[..], b"{}"] {
+            write_settings(&path, text).unwrap();
+            assert_eq!(std::fs::read(&path).unwrap(), text);
+        }
+        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
     }
 
     /// TD-2: `tacticsDetail` round-trips for each level next to the unchanged `ai.detail`; absent stays absent (the
@@ -338,7 +376,7 @@ fn save_settings<R: Runtime>(
     ai: State<Arc<llm::Llm>>,
     coach: State<Arc<Coach>>,
 ) -> Result<(), String> {
-    // On Windows the old file is removed before the new one is renamed into place: never cut off in between.
+    // Not while an update installs: it closes the app.
     let _pass = gate.enter(work::APP)?;
     let mut clean = public_settings(&settings)?;
     let previous = read_settings(&app)?;
@@ -357,16 +395,8 @@ fn save_settings<R: Runtime>(
     }
     let path = settings_path(&app)?;
     std::fs::create_dir_all(path.parent().unwrap()).map_err(|_| "error.internal")?;
-    let tmp = path.with_extension("tmp");
-    std::fs::write(
-        &tmp,
-        serde_json::to_vec_pretty(&clean).map_err(|_| "error.internal")?,
-    )
-    .map_err(|_| "error.internal")?;
-    if cfg!(windows) && path.exists() {
-        std::fs::remove_file(&path).map_err(|_| "error.internal")?;
-    }
-    std::fs::rename(tmp, path).map_err(|_| "error.internal".to_owned())?;
+    let bytes = serde_json::to_vec_pretty(&clean).map_err(|_| "error.internal")?;
+    write_settings(&path, &bytes).map_err(|_| "error.internal".to_owned())?;
     if coach_changed {
         coach.invalidate();
     }

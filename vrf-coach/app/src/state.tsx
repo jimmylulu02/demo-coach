@@ -61,7 +61,12 @@ function useModel() {
     let off: (() => void) | undefined;
     let dropOff: (() => void) | undefined;
     void (async () => {
-      const saved = await loadSettings();
+      // Settings that cannot be read must not keep the app on its loading screen: it starts with the defaults and
+      // shows the settings banner (P6-1d).
+      const saved = await loadSettings().catch((e): Record<string, any> => {
+        setError(String(e));
+        return {};
+      });
       const loaded = { ...defaults, ...saved, lang: startLang(saved.lang, webviewLanguages()) };
       if (disposed) return;
       // The saved language at once (P6-1d-prep review 3): the loading text and the page's `lang` (screen readers)

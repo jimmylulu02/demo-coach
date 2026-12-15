@@ -138,6 +138,21 @@ test("run.mjs gives rust-test the checkout as VRF_COACH_REPO when the shell did 
   assert.match(read("src-tauri/src/coach/tests21.rs"), /std::env::var_os\("VRF_COACH_REPO"\)/);
 });
 
+test("a child process that was killed or never started is a failure (P6-1d: a killed type check left CI green)", () => {
+  assert.equal(RUN.exitCode(0), 0);
+  assert.equal(RUN.exitCode(3), 3);
+  for (const none of [null, undefined]) assert.equal(RUN.exitCode(none), 1);
+  for (const f of ["scripts/run.mjs", "scripts/ci.mjs", "scripts/release-assets.mjs", "scripts/build-vrfkit.mjs", "scripts/check-windows-pdf.mjs"]) {
+    const s = read(f);
+    assert.doesNotMatch(s, /if \(\w+\.status\)/, `${f}: a missing status must not read as success`);
+    assert.doesNotMatch(s, /\b(?:code|status) (?:\|\||\?\?) (?:0|\()/, `${f}: a missing status must not become 0`);
+  }
+  // the runner itself: a child killed by a signal ends it with a failure
+  const run = read("scripts/run.mjs");
+  assert.match(run, /child\.on\("exit", \(code\) => \{[\s\S]*?process\.exit\(exitCode\(code\)\);\n\}\);/);
+  assert.equal((run.match(/process\.exit\(exitCode\(r\.status\)\)/g) ?? []).length, 5);
+});
+
 // On Windows the pathname of a file URL is "/D:/…", which opens as "D:\\D:\\…" (first Windows CI run, P6-1d).
 test("files are opened with fileURLToPath, never through a file URL's pathname", () => {
   for (const dir of ["tests", "scripts"])

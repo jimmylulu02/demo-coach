@@ -1,6 +1,6 @@
 # Privacy notice — Demo Coach for Valorant
 
-Applies to Demo Coach for Valorant version 1.0 and later until this notice changes. Last updated: {{RELEASE_DATE}}.
+Applies to Demo Coach for Valorant version 1.0 and later until this notice changes. Last updated: December 13, 2026.
 
 ## In short
 

@@ -445,7 +445,7 @@ export function peInfo(buf) {
   return { imports, signed };
 }
 // The Visual C++ runtime DLLs are not part of Windows (the Universal CRT, api-ms-win-crt-*.dll / ucrtbase.dll, is).
-export const VC_RUNTIME_DLL = /^(vcruntime\d+(_\d+)?d?|msvcp\d+(_[a-z0-9_]+)?d?|ucrtbased|msvcr\d+d?|concrt\d+|vccorlib\d+)\.dll$/i;
+export const VC_RUNTIME_DLL = /^(vcruntime\d+(_\d+)?d?|msvcp\d+(_[a-z0-9_]+)?d?|ucrtbased|msvcr\d+d?|concrt\d+|vccorlib\d+|vcomp\d+d?|vcamp\d+d?)\.dll$/i;
 export const vcRuntimeImports = (buf) => peInfo(buf).imports.filter((n) => VC_RUNTIME_DLL.test(n));
 
 // ---------- the run ----------
