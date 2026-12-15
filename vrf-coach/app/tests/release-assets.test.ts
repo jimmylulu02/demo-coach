@@ -419,7 +419,10 @@ test("sign-updater: the pinned CLI signs the final file with the key and a minim
   assert.deepEqual(readdirSync(dir).sort(), [w.asset, `${w.asset}.sig`]);
   const seen = w.seen();
   assert.deepEqual(seen.args, ["signer", "sign", "--app-version", "1.0.0", path.join(dir, w.asset)]);
-  assert.deepEqual(Object.keys(seen.env).filter((k) => !["PATH", "HOME", "TAURI_SIGNING_PRIVATE_KEY", "TAURI_SIGNING_PRIVATE_KEY_PASSWORD", "CI", "__CF_USER_TEXT_ENCODING"].includes(k)), [], "no token, no NODE_OPTIONS");
+  // Windows gives every child process these, whatever environment the parent names (libuv); they hold no secret
+  const windows = ["HOMEDRIVE", "HOMEPATH", "LOGONSERVER", "SYSTEMDRIVE", "SYSTEMROOT", "TEMP", "USERDOMAIN", "USERNAME", "USERPROFILE", "WINDIR"];
+  const allowed = ["PATH", "HOME", "TAURI_SIGNING_PRIVATE_KEY", "TAURI_SIGNING_PRIVATE_KEY_PASSWORD", "CI", "__CF_USER_TEXT_ENCODING", ...(process.platform === "win32" ? windows : [])];
+  assert.deepEqual(Object.keys(seen.env).filter((k) => !allowed.includes(k)), [], "no token, no NODE_OPTIONS");
   assert.equal(seen.cwd, w.signer, "the signer runs in its own folder, not the checkout");
   // the manifest and the four-file check
   R.writeManifest({ dir, settings: w.settings, pubDate: "2026-12-20T10:00:00Z" });

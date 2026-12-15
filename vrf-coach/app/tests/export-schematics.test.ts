@@ -13,6 +13,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { Window } from "happy-dom";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -31,7 +32,7 @@ const home = process.env.VRF_COACH_HOME || path.join(homedir(), ".vrf-coach");
 const qa = path.join(home, "qa/TA-4/phase3");
 const LANGS: Lang[] = ["zh-CN", "en"];
 const read = (p: string) => readFileSync(p, "utf8");
-const ref = (f: string) => read(new URL(`../../pipeline/ref/${f}`, import.meta.url).pathname);
+const ref = (f: string) => read(fileURLToPath(new URL(`../../pipeline/ref/${f}`, import.meta.url)));
 const callouts = parseMapCallouts(ref("map_minimap.csv"), ref("map_callouts.csv"));
 
 // high-entropy synthetic account IDs, as export.test.ts (the eight-character scan must not hit SVG digits)

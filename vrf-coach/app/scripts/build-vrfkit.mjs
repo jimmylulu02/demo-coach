@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { withStaticCrt } from "./run-env.mjs";
 const app = realpathSync(process.cwd());
 if (/onedrive/i.test(app))
   throw Error(
@@ -65,14 +66,12 @@ if (!target || !/^[a-zA-Z0-9_-]+$/.test(target))
 // A separate target directory prevents target-specific executables being confused with the engine.
 const targetDir = path.join(home, "vrfkit-target");
 // P6-1c: on Windows (MSVC) link the C runtime statically, or vrfkit.exe needs vcruntime140.dll, which a clean Windows
-// does not have (the app gets the same through STATIC_VCRUNTIME in run.mjs; release-assets.mjs check-binaries checks both).
+// does not have (the app gets the same from run-env.mjs; release-assets.mjs check-binaries checks both).
 const crtStatic = (triple) => triple.endsWith("-windows-msvc");
 const buildEnv = crtStatic(target)
   ? {
       ...process.env,
-      RUSTFLAGS: [process.env.RUSTFLAGS, "-C target-feature=+crt-static"]
-        .filter(Boolean)
-        .join(" "),
+      RUSTFLAGS: withStaticCrt(process.env.RUSTFLAGS),
     }
   : process.env;
 run(

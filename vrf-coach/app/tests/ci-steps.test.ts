@@ -2,7 +2,7 @@
 // and the Windows builds link the Visual C++ runtime statically (run.mjs for the app, build-vrfkit.mjs for vrfkit).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -64,7 +64,7 @@ test("the CI environment keeps generated files in the runner's temp folder and G
   assert.match(read("scripts/ci.mjs"), /\n  console\.log\(`CI-SUMMARY \$\{JSON\.stringify\(results\)\}`\);\n/);
 });
 
-test("Windows builds link the Visual C++ runtime statically: STATIC_VCRUNTIME for the app, +crt-static for vrfkit", () => {
+test("Windows builds link the Visual C++ runtime statically: STATIC_VCRUNTIME and +crt-static for the app, +crt-static for vrfkit", () => {
   // tauri-build 2.6.3 (pinned) reads only the STATIC_VCRUNTIME variable; Tauri CLI 2.12 no longer sets it
   assert.match(read("src-tauri/Cargo.toml"), /^tauri-build = \{ version = "=2\.6\.3"/m);
   assert.match(read("scripts/run.mjs"), /const env = runEnv\(\{ env: process\.env, home, source, isStage, command \}\);/);
@@ -72,9 +72,15 @@ test("Windows builds link the Visual C++ runtime statically: STATIC_VCRUNTIME fo
   assert.equal(RUN.runEnv({ ...args, platform: "win32" }).STATIC_VCRUNTIME, "true");
   assert.equal(RUN.runEnv({ ...args, platform: "win32", env: { STATIC_VCRUNTIME: "false" } }).STATIC_VCRUNTIME, "false", "an explicit value wins");
   assert.equal(RUN.runEnv({ ...args, platform: "darwin" }).STATIC_VCRUNTIME, undefined);
+  // DuckDB's C++ follows only the target feature (the cc crate's /MT); without it the app imports MSVCP140.dll
+  const flag = "-C target-feature=+crt-static";
+  assert.equal(RUN.runEnv({ ...args, platform: "win32" }).RUSTFLAGS, flag);
+  assert.equal(RUN.runEnv({ ...args, platform: "win32", env: { RUSTFLAGS: "-D warnings" } }).RUSTFLAGS, `-D warnings ${flag}`);
+  assert.equal(RUN.runEnv({ ...args, platform: "win32", env: { RUSTFLAGS: flag } }).RUSTFLAGS, flag, "added once");
+  assert.equal("RUSTFLAGS" in RUN.runEnv({ ...args, platform: "darwin" }), false);
   const vrfkit = read("scripts/build-vrfkit.mjs");
   assert.match(vrfkit, /const crtStatic = \(triple\) => triple\.endsWith\("-windows-msvc"\);/);
-  assert.match(vrfkit, /"-C target-feature=\+crt-static"/);
+  assert.match(vrfkit, /RUSTFLAGS: withStaticCrt\(process\.env\.RUSTFLAGS\)/);
   assert.match(vrfkit, /source,\s*false,\s*buildEnv,\s*\);/, "the vrfkit cargo build gets the flags");
   // the release build sets it too and checks the result before packaging
   const release = read("scripts/release-assets.mjs");
@@ -102,7 +108,8 @@ test("the app's Rust tests get this checkout and a Python, and a symbolically li
   // Tauri refuses to start a binary whose path holds a symbolic link (macOS only)
   const dir = realpathSync(mkdtempSync(path.join(tmpdir(), "ci-link-")));
   try {
-    symlinkSync(path.join(dir, "real"), path.join(dir, "link"));
+    mkdirSync(path.join(dir, "real"));
+    symlinkSync(path.join(dir, "real"), path.join(dir, "link"), "junction"); // Windows: a junction needs no rights
     assert.equal(CI.macSymlinkedTarget(path.join(dir, "real", "target"), "darwin"), null);
     assert.match(CI.macSymlinkedTarget(path.join(dir, "link", "target"), "darwin"), /reached through a symbolic link/);
     assert.equal(CI.macSymlinkedTarget(path.join(dir, "link", "target"), "win32"), null);
@@ -112,12 +119,13 @@ test("the app's Rust tests get this checkout and a Python, and a symbolically li
 });
 
 test("run.mjs gives rust-test the checkout as VRF_COACH_REPO when the shell did not set it (P6-1c-fix C1)", () => {
-  const source = path.join(path.sep, "r", "checkout", "vrf-coach", "app");
-  const home = path.join(path.sep, "h", ".vrf-coach");
+  const checkout = path.resolve(path.sep, "r", "checkout"); // with the drive letter on Windows
+  const source = path.join(checkout, "vrf-coach", "app");
+  const home = path.resolve(path.sep, "h", ".vrf-coach");
   const base = { home, source, isStage: false, platform: "darwin" };
   const env = (command: string, e: Record<string, string> = {}, extra = {}) => RUN.runEnv({ ...base, env: e, command, ...extra });
-  assert.equal(env("rust-test").VRF_COACH_REPO, path.join(path.sep, "r", "checkout"));
-  assert.equal(env("coach-eval").VRF_COACH_REPO, path.join(path.sep, "r", "checkout"));
+  assert.equal(env("rust-test").VRF_COACH_REPO, checkout);
+  assert.equal(env("coach-eval").VRF_COACH_REPO, checkout);
   assert.equal(env("rust-test", { VRF_COACH_REPO: "/elsewhere" }).VRF_COACH_REPO, "/elsewhere", "the shell's value wins");
   assert.equal(env("rust-test", {}, { isStage: true }).VRF_COACH_REPO, undefined, "the mirror knows no checkout");
   assert.equal(env("test").VRF_COACH_REPO, undefined, "only the commands whose tests read the checkout");
@@ -128,4 +136,11 @@ test("run.mjs gives rust-test the checkout as VRF_COACH_REPO when the shell did 
   assert.equal(e.PATH, "/usr/bin");
   // the Rust tests that read it
   assert.match(read("src-tauri/src/coach/tests21.rs"), /std::env::var_os\("VRF_COACH_REPO"\)/);
+});
+
+// On Windows the pathname of a file URL is "/D:/…", which opens as "D:\\D:\\…" (first Windows CI run, P6-1d).
+test("files are opened with fileURLToPath, never through a file URL's pathname", () => {
+  for (const dir of ["tests", "scripts"])
+    for (const f of readdirSync(path.join(app, dir)).filter((n) => /\.(ts|tsx|js|mjs)$/.test(n)))
+      assert.doesNotMatch(read(`${dir}/${f}`), /import\.meta\.url\)+\.pathname/, `${dir}/${f}`);
 });

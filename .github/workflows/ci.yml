@@ -79,24 +79,32 @@ jobs:
           restore-keys: cargo-${{ runner.os }}-
 
       - name: npm ci and generated sources
+        id: setup
         run: node vrf-coach/app/scripts/ci.mjs setup
 
+      # Every check below runs even when an earlier one failed, so one run shows all that is broken.
       - name: TypeScript tests
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: node vrf-coach/app/scripts/ci.mjs ts
 
       - name: Type check and offline build (without Riot images)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: node vrf-coach/app/scripts/ci.mjs build
 
       - name: App Rust tests (--locked; builds the vrfkit sidecar from the pinned source)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: node vrf-coach/app/scripts/ci.mjs app-rust
 
       - name: Engine tests (--locked)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: node vrf-coach/app/scripts/ci.mjs engine
 
       - name: Third-party list is up to date
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: node vrf-coach/app/scripts/ci.mjs third-party
 
       - name: Release configuration (structure)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: node vrf-coach/app/scripts/ci.mjs release-config
 
   python:
