@@ -69,7 +69,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEM3NTQwOUZFN0U1NTI3NkUKUldSdUoxVisvZ2xVeHhFbVZiVytCUFA0RmFJRnZDZGpQeUY5RkpMNmlHZXJTQXdEN0x2WW1rbjkK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ1NjM4NjE2OUQ4N0Q2NjEKUldSaDFvZWRGb1pqUlZzbFVvVVdIN3pMN0xoMGVVcmI4a0l1d2JyL1lCODM0eEd6VFZkMEhsaWUK",
       "endpoints": [
         "https://github.com/jimmylulu02/demo-coach/releases/latest/download/latest.json"
       ],

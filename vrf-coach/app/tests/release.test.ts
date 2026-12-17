@@ -96,15 +96,15 @@ const withKey = (dir: string) => conf(dir, (c) => (c.plugins.updater.pubkey = ke
 test("the updater public key is the release key (P6-1d)", () => {
   const text = Buffer.from(json("app/src-tauri/tauri.conf.json").plugins.updater.pubkey, "base64").toString("utf8");
   const [comment, body] = text.trim().split("\n");
-  assert.equal(comment, "untrusted comment: minisign public key: C75409FE7E55276E");
+  assert.equal(comment, "untrusted comment: minisign public key: 456386169D87D661");
   const bytes = Buffer.from(body, "base64");
   assert.equal(bytes.length, 42);
   assert.equal(bytes.subarray(0, 2).toString("latin1"), "Ed");
-  assert.equal(Buffer.from(bytes.subarray(2, 10)).reverse().toString("hex").toUpperCase(), "C75409FE7E55276E");
+  assert.equal(Buffer.from(bytes.subarray(2, 10)).reverse().toString("hex").toUpperCase(), "456386169D87D661");
   // the whole key, not only its 8-byte number (an updater checks the 32 bytes after it)
   assert.equal(
     createHash("sha256").update(json("app/src-tauri/tauri.conf.json").plugins.updater.pubkey).digest("hex"),
-    "8fa3c3057f2ce28150eafc3f1ce5bf89a183f5a4125370be7fa4d2028b2aecf8",
+    "39945c4079605aefea2471e15fdb14834f4256d7a2ae9446222b7f43e566069f",
   );
   const asShipped = gate(() => {}, "--tag", TAG);
   assert.equal(asShipped.status, 0, asShipped.stdout + asShipped.stderr);
