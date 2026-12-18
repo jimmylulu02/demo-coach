@@ -175,7 +175,7 @@ Yes, but a `.vrf` file contains the account IDs of all ten players. Screenshots 
 
 ## Feedback and bugs
 
-Open an issue at https://github.com/jimmylulu02/demo-coach/issues. Please include the app version (Settings → About), what you did and what you expected. **Don't attach `.vrf` files to public issues** — they contain other players' account IDs. Screenshots and exported reports are fine.
+Send suggestions and bug reports using the [GitHub feedback form (public)](https://github.com/jimmylulu02/demo-coach/issues/new/choose). Please include the app version (Settings → About), what you did and what you expected. The form is public: don't post personal details, and **don't attach `.vrf` files** — they contain other players' account IDs. Screenshots and exported reports are fine. You can also copy the link in the app under Settings → Support & feedback.
 
 ## Build from source
 

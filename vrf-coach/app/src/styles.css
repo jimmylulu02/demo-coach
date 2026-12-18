@@ -1221,21 +1221,8 @@ ol.ta-steps { list-style: decimal; }
   .rr-tools .rr-back { margin-left: 0; }
 }
 
-/* TA-6 proto rev 1 (4): the usage guide in Settings */
+/* POL-1: Settings keeps a link card to the usage guide page (the old collapsible guide and its CSS are gone) */
 .settings-guide { display: grid; gap: 10px; padding-bottom: 18px; }
-.settings-guide[data-open="false"] { padding-bottom: 14px; }
-.settings-guide-body { display: grid; gap: 10px; }
-.settings-guide-body[hidden] { display: none; }
-.guide-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: start; }
-.guide-chevron { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
-.settings-guide[data-open="true"] .guide-chevron { transform: rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .guide-chevron { transition: none; } }
-.guide-steps { margin: 0; padding-inline-start: 22px; display: grid; gap: 12px; max-width: 72ch; }
-.guide-steps > li { padding-inline-start: 4px; }
-.guide-steps > li > b { display: block; margin-bottom: 2px; }
-.guide-steps p { color: var(--dc-text-2); overflow-wrap: anywhere; }
-.guide-steps ul { margin: 6px 0 4px; padding-inline-start: 18px; display: grid; gap: 4px; color: var(--dc-text-2); }
-.guide-steps .help { margin-top: 4px; }
 
 /* ---- TD-3: tactical detail levels (simple / standard / detailed) ---- */
 .lv-corner-wrap { margin: 4px 0 8px; font-size: var(--dc-text-sm); }
@@ -1481,3 +1468,132 @@ h2.sec-title.strengths-title::before { background: var(--dc-strength); }
 .legal-table tr:last-child td { border-bottom: 0; }
 .legal-pre { font-family: var(--dc-font-mono); font-size: var(--dc-text-xs); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; padding: 12px 14px; border-radius: var(--dc-radius-xs); background: var(--dc-bg-sunken); color: var(--dc-text-2); max-height: none; }
 .legal-full .legal-pre { max-height: 70vh; overflow: auto; }
+
+/* POL-1 (prototype): the selected player's key moments on the replay timeline. The ◆ is the key round's mark; on the
+   timeline it takes the colour of the selected player's ring on the map (--dc-accent), so it never reads as a kill /
+   utility tick (thin team-coloured lines) nor as the side-by-side review's yellow correction ticks. */
+.replay-ticks .key-dot,
+.rr-ticks .key-dot {
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--dc-accent);
+  text-shadow: 0 0 2px var(--dc-surface), 0 0 2px var(--dc-surface), 0 0 3px var(--dc-surface);
+  border: 0;
+  height: auto;
+}
+/* POL-1b: the clutch band is a solid bar in the free strip just above the slider's track, not on it: on the track the
+   native fill (accent-color, the same cream / navy) hid it. Solid accent on the dialog surface reads in both themes
+   (contrast in DESIGN.md "关键时刻标记"); a 1 px surface edge keeps it apart from the ◆ and the track. */
+.replay-ticks .key-band,
+.rr-ticks .key-band {
+  position: absolute;
+  top: 3px;
+  height: 6px;
+  background: var(--dc-accent);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--dc-surface);
+}
+/* the review's strip above its ticks holds the yellow window labels (em, "模拟开始"): its ◆ and band go in a strip just
+   under the slider instead (POL-1b fix 1: the ◆ above covered a label's character), the ◆ centred on the band's start */
+.rr-scrub:has(.key-dot) { padding-bottom: 16px; }
+.rr-ticks .key-band { top: 36px; height: 5px; }
+.rr-ticks .key-dot { top: 32px; }
+.replay-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 12px 20px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--dc-line-strong);
+  border-left: 3px solid var(--dc-accent);
+  border-radius: var(--dc-radius-sm);
+  background: var(--dc-surface-2);
+  font-size: var(--dc-text-sm);
+}
+.replay-key[data-active] { background: var(--dc-accent-soft); }
+.replay-key-mark { color: var(--dc-weak); }
+.replay-key-text {
+  display: inline;
+  flex: 1 1 280px;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--dc-text);
+  font: inherit;
+  cursor: pointer;
+}
+.replay-key-text:disabled { cursor: default; }
+.replay-key-text:not(:disabled):hover span:not(.faint) { text-decoration: underline; }
+.replay-key-nav { display: inline-flex; gap: 4px; }
+.replay-key-nav .btn { padding: 2px 8px; min-height: 0; font-size: var(--dc-text-xs); }
+.replay-key .chk { display: inline-flex; align-items: center; gap: 4px; color: var(--dc-text-2); cursor: pointer; }
+.replay-events .key-tag { color: var(--dc-weak); }
+.rr-keyline { margin: 6px 0 0; font-size: var(--dc-text-sm); color: var(--dc-text-2); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.rr-keyline button { border: 0; background: none; padding: 0; font: inherit; color: var(--dc-text); cursor: pointer; text-align: left; }
+.rr-keyline button:hover { text-decoration: underline; }
+.rr-keyline .key-mark { color: var(--dc-accent); }
+
+/* POL-1 (prototype): the usage guide page (/guide) and its live pictures. A picture is a logical-size piece of the
+   App drawn with its own classes, scaled down to fit; the dim layer, red outlines and numbered badges are an SVG on top. */
+.guide-page { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; }
+.guide-page > .page-head h1 { margin: 0; }
+.guide-toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-toc a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; border: 1px solid var(--dc-line-strong); border-radius: var(--dc-radius-sm); color: var(--dc-text); text-decoration: none; font-size: var(--dc-text-sm); }
+.guide-toc a:hover { border-color: var(--dc-accent); background: var(--dc-accent-soft); }
+.guide-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--dc-surface-3); color: var(--dc-text); font-family: var(--dc-font-display); font-size: 12px; font-weight: 600; }
+.guide-pic-note { font-size: var(--dc-text-sm); margin: 0; }
+.guide-step { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+.guide-step h2 { display: flex; align-items: center; gap: 10px; font-size: var(--dc-text-lg); margin: 0; }
+.guide-step h2 .guide-n { background: var(--dc-accent-strong); color: var(--dc-on-accent); min-width: 24px; height: 24px; border-radius: 12px; font-size: 13px; }
+.guide-step h3 { font-size: var(--dc-text-base); margin: 10px 0 0; }
+.guide-step p, .guide-step ul { margin: 0; max-width: 78ch; color: var(--dc-text-2); }
+.guide-step ul { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.guide-first { font-size: var(--dc-text-sm); }
+
+.gshot { margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; max-width: 100%; }
+.gshot-fit { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--dc-line-strong); border-radius: var(--dc-radius-md); background: var(--dc-bg); box-shadow: var(--dc-shadow-panel); }
+.gshot-win { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: var(--dc-bg); color: var(--dc-text); pointer-events: none; user-select: none; }
+.gshot-over { position: absolute; inset: 0; overflow: visible; }
+.gshot-dim { fill: rgb(4 8 12 / 0.42); }
+:root[data-theme="light"] .gshot-dim { fill: rgb(15 25 35 / 0.28); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .gshot-dim { fill: rgb(15 25 35 / 0.28); } }
+.gshot-ring { fill: none; stroke: var(--dc-accent-strong); stroke-width: 3; }
+.gshot-badge { fill: var(--dc-accent-strong); stroke: var(--dc-bg); stroke-width: 2; }
+.gshot-badge-n { fill: var(--dc-on-accent); font-family: var(--dc-font-display); font-size: 14px; font-weight: 700; }
+.gshot-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.gshot-notes li { display: flex; gap: 8px; align-items: flex-start; font-size: var(--dc-text-sm); color: var(--dc-text); }
+.gshot-num { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 10px; background: var(--dc-accent-strong); color: var(--dc-on-accent); font-family: var(--dc-font-display); font-size: 12px; font-weight: 700; }
+/* the App's own pieces inside a picture: a fixed window instead of the full-height app frame */
+.gshot-app { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 100%; }
+.gshot-app .side { height: 100%; overflow: hidden; }
+.gshot-app .mlist { max-height: none; overflow: visible; flex: none; }
+.gshot-app .side-foot { margin-top: 8px; }
+.gshot-app .main { padding: 20px 24px; overflow: hidden; }
+.gshot-app .drop:not(.compact) { margin-block: 0; height: 100%; padding: 24px; gap: 12px; }
+.gshot-app .drop .reticle { width: 52px; height: 52px; }
+.gshot-side-only { grid-template-columns: 1fr; }
+.gshot-pad { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.gshot-col { gap: 18px; }
+.gshot-win .report-head { margin: 0; }
+.gshot-win .page { max-width: none; margin: 0; }
+.gshot-dialog { padding: 6px 0 0; background: var(--dc-surface); height: 100%; }
+.gshot-dialog .replay-key { margin-top: 10px; }
+.gshot-export { position: absolute; right: 24px; bottom: 18px; width: 300px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--dc-shadow-overlay); }
+.gshot-export h2 { font-size: var(--dc-text-base); margin: 0; }
+.gshot-export-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* POL-1b: Settings → Support & feedback. Each channel is a read-only, selectable field with a Copy button (the App
+   cannot open a browser or a mail program); the notes say how to paste and what not to attach. */
+.set-sec > .support-intro { margin: 0 0 4px; }
+.set-sec > .support-note { margin: 0 0 10px; max-width: 78ch; }
+.set-sec > .support-note:last-child { margin-bottom: 16px; }
+.set-row .support-ctl { flex-wrap: nowrap; width: 100%; align-items: center; }
+.support-value { flex: 0 1 auto; min-width: 0; user-select: all; color: var(--dc-text); }
+.support-ctl > .btn { flex: none; white-space: nowrap; }

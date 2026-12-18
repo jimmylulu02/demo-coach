@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { open } from "@tauri-apps/plugin-dialog";
 import { useApp } from "./state";
 import {
@@ -28,6 +28,7 @@ import { LEVELS, levelOf, type Level } from "./levels-text";
 import { appVersion, buildVersion } from "./app-version";
 import { UpdateCheck } from "./update-check";
 import { LEGAL_DOCS } from "./legal-text";
+import { FEEDBACK_FORM, SUPPORT_EMAIL } from "./support";
 const ConnectionSettings = lazy(() =>
   import("./connection-settings").then((m) => ({
     default: m.ConnectionSettings,
@@ -200,71 +201,85 @@ function TacticsDetailSetting() {
     </div>
   );
 }
-/** TA-6 proto rev 1 (4): a one-minute usage guide for a new player. Every sentence states what the App does today
- *  (the UI itself, docs/public, app/README); the wording gets the Neon copy review with TA-6w. */
+/** POL-1: the usage guide moved to its own page (/guide, guide.tsx); Settings keeps a link to it. An old
+ *  `#/settings#guide` link lands on the page. */
 function Guide() {
   const { t } = useApp();
   const location = useLocation();
-  const self = useRef<HTMLElement>(null);
-  // TA-6 phase 2 (user review 2026-12-05): closed by default; the title row is the toggle; a `#guide` link opens it
-  const [open, setOpen] = useState(location.hash === "#guide");
+  const navigate = useNavigate();
   useLayoutEffect(() => {
-    if (location.hash !== "#guide") return;
-    setOpen(true);
-    const frame = requestAnimationFrame(() => self.current?.scrollIntoView({ block: "start", behavior: "instant" }));
-    return () => cancelAnimationFrame(frame);
+    if (location.hash === "#guide") navigate("/guide", { replace: true });
   }, [location.key, location.hash]);
-  const step = (key: string, extra?: ReactNode) => (
-    <li data-guide={key}>
-      <b>{t(`settings.guide.${key}_head`)}</b>
-      <p>{t(`settings.guide.${key}`)}</p>
-      {extra}
-    </li>
+  return (
+    <section className="card set-sec settings-guide" id="guide" aria-labelledby="settings-guide-title">
+      <h2 id="settings-guide-title">{t("settings.guide.title")}</h2>
+      <div className="set-row">
+        <p className="help">{t("guide.settings_help")}</p>
+        <div className="ctl">
+          <Link className="btn" to="/guide" data-guide-link>
+            {t("guide.open")} →
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+/** POL-1b: Support & feedback: the feedback mailbox and the public GitHub feedback form, one line each with a copy
+ *  button (the App has no opener plugin: it cannot open a browser or a mail program, so the player copies and pastes).
+ *  The address lives only in support.json (through support.ts). The value is plain selectable text; when the clipboard
+ *  refuses, it is selected for Ctrl+C / ⌘C. POL-1c: with no mailbox (`email: null`, user 2026-12-18) only the form's
+ *  line shows, and the intro and notes name only the form and the browser (the `*_form` strings). `contact` defaults to
+ *  support.json; tests pass a mailbox to check the other state. */
+export function SupportCard({ contact = { email: SUPPORT_EMAIL, form: FEEDBACK_FORM } }: { contact?: { email: string | null; form: string } }) {
+  const { t } = useApp();
+  const [copied, setCopied] = useState<{ what: string; ok: boolean } | null>(null);
+  const fields = useRef<Record<string, HTMLElement | null>>({});
+  const mailbox = contact.email !== null;
+  /** The mailbox's text, or the form-only one. */
+  const say = (key: "intro" | "paste" | "privacy") => t(`settings.support.${key}${mailbox ? "" : "_form"}`);
+  async function copy(what: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied({ what, ok: true });
+    } catch {
+      const el = fields.current[what];
+      if (el) window.getSelection()?.selectAllChildren(el);
+      setCopied({ what, ok: false });
+    }
+  }
+  const line = (what: "email" | "form", value: string) => (
+    <div className="set-row" data-support={what}>
+      <div>
+        <b>{t(`settings.support.${what}`)}</b>
+      </div>
+      <div className="col">
+        <div className="ctl support-ctl">
+          <code
+            ref={(el) => {
+              fields.current[what] = el;
+            }}
+            className="path support-value"
+          >
+            {value}
+          </code>
+          <Button onClick={() => void copy(what, value)}>{t("settings.support.copy")}</Button>
+        </div>
+        {copied?.what === what && (
+          <small className="faint" role="status">
+            {t(copied.ok ? "settings.support.copied" : "settings.support.copy_failed")}
+          </small>
+        )}
+      </div>
+    </div>
   );
   return (
-    <section
-      ref={self}
-      className="card set-sec settings-guide"
-      id="guide"
-      aria-labelledby="settings-guide-title"
-      data-open={open}
-    >
-      <h2 id="settings-guide-title">
-        <button
-          type="button"
-          className="guide-toggle"
-          aria-expanded={open}
-          aria-controls="settings-guide-body"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="guide-chevron" aria-hidden="true" />
-          {t("settings.guide.title")}
-        </button>
-      </h2>
-      <div id="settings-guide-body" className="settings-guide-body" hidden={!open}>
-        <p className="help">{t("settings.guide.intro")}</p>
-        <ol className="guide-steps">
-          {step("replays")}
-          {step("import")}
-          {step("me")}
-          {step(
-            "report",
-            <>
-              <ul>
-                {["report_overview", "report_rounds", "report_review", "report_ai"].map((key) => (
-                  <li key={key}>{t(`settings.guide.${key}`)}</li>
-                ))}
-                <li data-guide="levels">{t("levels.settings.guide")}</li>
-              </ul>
-              <p className="help">{t("settings.guide.marks")}</p>
-            </>,
-          )}
-          {step("combined")}
-          {step("ai")}
-          {step("export")}
-          {step("privacy")}
-        </ol>
-      </div>
+    <section className="card set-sec" id="support" aria-labelledby="settings-support-title">
+      <h2 id="settings-support-title">{t("settings.support.title")}</h2>
+      <p className="help support-intro">{say("intro")}</p>
+      {contact.email !== null && line("email", contact.email)}
+      {line("form", contact.form)}
+      <p className="help support-note">{say("paste")}</p>
+      <p className="help support-note">{say("privacy")}</p>
     </section>
   );
 }
@@ -297,11 +312,11 @@ export function Settings() {
     const fresh = lastKey.current !== location.key;
     lastKey.current = location.key;
     if (fresh) placed.current = null;
-    if (!["#ai", "#tactics-detail", "#about"].includes(location.hash)) return;
+    if (!["#ai", "#tactics-detail", "#support", "#about"].includes(location.hash)) return;
     // History traversal restores scroll after the router commits. Position the
     // anchor on the next frame so that restoration cannot overwrite it.
     const target = () =>
-      location.hash === "#tactics-detail" || location.hash === "#about"
+      location.hash === "#tactics-detail" || location.hash === "#support" || location.hash === "#about"
         ? document.getElementById(location.hash.slice(1))
         : aiSection.current;
     const frame = requestAnimationFrame(() => {
@@ -514,6 +529,7 @@ export function Settings() {
           <Mounted onMount={() => setAiLoaded(true)} />
         </Suspense>
       </section>
+      <SupportCard />
       <section className="card set-sec" id="about">
         <h2>{t("settings.about")}</h2>
         {row(

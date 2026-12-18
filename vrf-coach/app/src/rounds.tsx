@@ -4,10 +4,11 @@ import { useApp } from "./state";
 import { renderPatterns, renderRounds, segmentText, Texts } from "./tactics";
 import { Segments, TeamName } from "./components";
 import type { MatchFixture, Player, RoundSide } from "./types";
-import { keyRounds, MeSection, whose } from "./me-part";
+import { keyRounds, keySentence, MeSection, whose } from "./me-part";
+import { text, type Lang } from "./i18n";
 import { displayRound } from "./replay-model";
 import { encodeLink } from "./round-link";
-import { useReplay } from "./replay";
+import { useReplay, type ReplayKeys } from "./replay";
 import { Teamwork } from "./teamwork";
 import {
   AssessmentSection,
@@ -46,7 +47,6 @@ export function Rounds({
   player?: Player;
 }) {
   const { settings, t, mePlayer } = useApp();
-  const replay = useReplay(m, ally, focus);
   const replayDisabled =
     m.match.replay_supported === false ||
     (unsupported && m.match.replay_supported !== true);
@@ -64,6 +64,21 @@ export function Rounds({
   // The App's own assessment of this match (both teams and part B), computed once per match.
   const loaded = useMatchAssessment(m, staticMode || !!assessment);
   const data = assessment ?? (loaded.state === "ready" ? loaded.data : undefined);
+  // POL-1: the selected player's key moments go with every replay this page opens (◆ chips, grid cells, key cards)
+  const meData = staticMode || !player ? undefined : data?.me[player.key];
+  const keys = useMemo<ReplayKeys | undefined>(() => {
+    if (!meData || !player) return undefined;
+    const lang = settings.lang as Lang;
+    const who = lang === "en" ? player.agent_en : player.agent_zh;
+    const names = data?.sections.Red.names[lang] ?? {};
+    return {
+      label: player.key,
+      of: (round) => meData.key.filter((k) => k.r === displayRound(round)),
+      caption: (k) => keySentence(lang, k, who, names),
+      kind: (k) => text(lang, `assessment_ui.me.kind.${k.kind}`, { n: k.n_opp ?? 0 }),
+    };
+  }, [meData, player?.key, settings.lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const replay = useReplay(m, ally, focus, undefined, undefined, keys);
   const sectionOf = (team: string): Section | undefined => data?.sections[team as "Red" | "Blue"];
   // The round review has two parts (TA-4 proto r1): A the team assessment (as before), B "我自己" — the selected
   // player's coordination with the team and key rounds. ?part=me opens part B.
@@ -218,7 +233,7 @@ export function Rounds({
             setPart("team");
             mark(team, r);
           }}
-          onReplay={(r, time) => replay.launch(r - 1, time)}
+          onReplay={(k) => replay.launch(k.r - 1, k.t ?? undefined, k)}
         />
       )}
       {!staticMode && !showMe && (

@@ -3,6 +3,8 @@
 // the cards' "你的部分" (only the player marked ★ me), entries / utility for a teammate's entry / 3 s trades from the coach request
 // round blocks, and key rounds from the team_round_replay moments (clutch, first kill / first death, last round).
 import { text, type Lang } from "./i18n";
+import { keyNote, type KeySpan } from "./key-moments";
+import type { ReplayIndex } from "./replay-model";
 import { encodeLink, type Team } from "./round-link";
 import { useApp } from "./state";
 import {
@@ -46,6 +48,15 @@ export function keySentence(lang: Lang, k: KeyRound, who: string, names: Record<
     : T("last_alive", { who, k: k.kills ?? 0 });
 }
 
+/** POL-1b fix 1: the note after a key moment's sentence on the replay (key-moments.ts `keyNote`) in the UI language,
+ *  with part B's clock wording (`m:ss`, "+N.N s" after the plant); "" when there is none. */
+export function keyNoteText(lang: Lang, s: KeySpan, index: ReplayIndex) {
+  const n = keyNote(s, index);
+  if (!n) return "";
+  const down = n.vars.down?.split(", ").map((c) => clock(lang, c)).join(lang === "en" ? ", " : "、");
+  return text(lang, n.key, { clock: clock(lang, n.vars.clock), ...(down ? { down } : {}) });
+}
+
 /** The cards of the player's team that hold a "你的部分" slot (only the player marked ★ me has one). */
 export function partItems(section: Section | undefined): Item[] {
   if (!section || section.status !== "ok") return [];
@@ -67,7 +78,8 @@ export function MeSection({
   failed?: boolean;
   /** Show round r of `team` in the team grid (part A), as an assessment card's round chip does. */
   onMark: (team: string, r: number) => void;
-  onReplay: (r: number, t?: number) => void;
+  /** Open the replay of a key round at that key moment (POL-1b fix 1: the moment itself, not only its time). */
+  onReplay: (k: KeyRound) => void;
 }) {
   const { settings, mePlayer } = useApp();
   const lang = settings.lang as Lang;
@@ -193,7 +205,7 @@ export function MeSection({
                 <p>{keySentence(lang, k, agent, names)}</p>
                 <div className="ta-actions">
                   {k.t != null && (
-                    <button type="button" className="btn ta-btn" data-action="replay" onClick={() => onReplay(k.r, k.t!)}>
+                    <button type="button" className="btn ta-btn" data-action="replay" onClick={() => onReplay(k)}>
                       ▶ {T("assessment_ui.replay", { round: roundRef(lang, k.r) })}
                     </button>
                   )}

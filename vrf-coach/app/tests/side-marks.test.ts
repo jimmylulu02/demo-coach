@@ -1,5 +1,5 @@
 // TA-6 phase 2 (user review 2026-12-05): the sidebar row's icon-only marks explain themselves with the App's own
-// tooltip (on hover and keyboard focus, gone on leave / Escape), and the settings usage guide is closed by default.
+// tooltip (on hover and keyboard focus, gone on leave / Escape), and the usage guide is its own page (POL-1).
 // The real App (sidebar + settings page) runs on the development preview with the 13 fixture matches seeded, as
 // `npm run dev` does; expected texts come from the i18n files, never written out here.
 import { test } from "node:test";
@@ -38,6 +38,9 @@ Object.assign(globalThis, {
   innerWidth: 1280,
   innerHeight: 900,
   addEventListener: window.addEventListener.bind(window),
+  // the settings page's anchor scroll (#support, #ai …) looks for its scroller after a frame; without this global the
+  // frame could throw in whichever test runs then (POL-1c: seen once in a full run)
+  getComputedStyle: window.getComputedStyle.bind(window),
   removeEventListener: window.removeEventListener.bind(window),
   IS_REACT_ACT_ENVIRONMENT: true,
   requestAnimationFrame: (f: (t: number) => void) => setTimeout(() => f(Date.now()), 16),
@@ -64,7 +67,7 @@ async function mount(lang: string, hash: string) {
   window.localStorage.setItem("demo-coach-settings", JSON.stringify({ lang, theme: "light", imported: IMPORTED, selected: {} }));
   window.location.hash = hash;
   await act(async () => root.render(createElement(App, { key: `${lang}${hash}` })));
-  await until("the 13 sidebar rows", () => host.querySelectorAll(".mlist li").length === 13);
+  await until("the 13 sidebar rows", () => host.querySelectorAll(".app > .side .mlist li").length === 13);
 }
 const tip = () => window.document.querySelector('[role="tooltip"]') as unknown as HTMLElement | null;
 const fire = async (el: Element, type: string, init: Record<string, unknown> = {}) =>
@@ -147,25 +150,92 @@ for (const lang of ["zh-CN", "en"]) {
   });
 }
 
-test("TA-6 phase 2: the settings usage guide is closed by default, opens on click and via a #guide link", async () => {
+// POL-1b; POL-1c (user 2026-12-18): with no mailbox (support.json "email": null) the card shows only the form's line
+// and the form-only intro and notes; with a mailbox both lines and the mailbox texts. POL-1c fix 1 (Sol S2): the mounted
+// Settings page is checked in whatever state support.json is committed in, and both states as fixtures (SupportCard's
+// `contact`), so adding a mailbox later needs no test edit.
+const supportTexts = (t: any, mailbox: boolean) =>
+  ["intro", "paste", "privacy"].map((k) => t.settings.support[`${k}${mailbox ? "" : "_form"}`] as string);
+/** Checks the card for `contact`: its rows, labels, values, Copy buttons and texts; then Copy on each row. */
+async function checkSupportCard(card: Element, t: any, contact: { email: string | null; form: string }, tag: string) {
+  const mailbox = contact.email !== null;
+  assert.equal(card.querySelector("h2")!.textContent, t.settings.support.title, tag);
+  assert.deepEqual([...card.querySelectorAll("[data-support]")].map((r) => r.getAttribute("data-support")), mailbox ? ["email", "form"] : ["form"], tag);
+  assert.equal(card.querySelector('[data-support="form"] b')!.textContent, t.settings.support.form, tag);
+  assert.equal(card.querySelector('[data-support="form"] .support-value')!.textContent, contact.form, tag);
+  if (mailbox) {
+    assert.equal(card.querySelector('[data-support="email"] b')!.textContent, t.settings.support.email, tag);
+    assert.equal(card.querySelector('[data-support="email"] .support-value')!.textContent, contact.email, tag);
+  } else {
+    assert.equal(card.querySelector('[data-support="email"]'), null, `${tag}: no mailbox row`);
+    assert.ok(!card.textContent!.includes(t.settings.support.email), `${tag}: no mailbox label`);
+    assert.ok(!card.textContent!.includes("@"), `${tag}: no address`);
+  }
+  assert.equal(card.querySelectorAll("button").length, mailbox ? 2 : 1, `${tag}: one Copy button per channel`);
+  assert.ok([...card.querySelectorAll("button")].every((b) => b.textContent === t.settings.support.copy), tag);
+  assert.deepEqual([...card.querySelectorAll("p")].map((p) => p.textContent), supportTexts(t, mailbox), `${tag}: the ${mailbox ? "mailbox" : "form-only"} intro and notes`);
+  for (const k of ["intro", "paste", "privacy"]) {
+    const other = t.settings.support[`${k}${mailbox ? "_form" : ""}`];
+    assert.ok(!card.textContent!.includes(other), `${tag}: not the ${mailbox ? "form-only" : "mailbox"} ${k}`);
+  }
+  // Copy writes each row's value to the clipboard and says so; a refused clipboard selects the value instead
+  for (const [what, value] of [...(mailbox ? [["email", contact.email!]] : []), ["form", contact.form]] as const) {
+    const written: string[] = [];
+    Object.defineProperty(globalThis.navigator, "clipboard", { configurable: true, value: { writeText: async (v: string) => void written.push(v) } });
+    await act(async () => (card.querySelector(`[data-support="${what}"] button`) as any).click());
+    assert.deepEqual(written, [value], `${tag}: Copy ${what}`);
+    assert.equal(card.querySelector(`[data-support="${what}"] [role="status"]`)!.textContent, t.settings.support.copied, tag);
+    Object.defineProperty(globalThis.navigator, "clipboard", { configurable: true, value: { writeText: async () => Promise.reject(Error("denied")) } });
+    await act(async () => (card.querySelector(`[data-support="${what}"] button`) as any).click());
+    assert.equal(card.querySelector(`[data-support="${what}"] [role="status"]`)!.textContent, t.settings.support.copy_failed, tag);
+    assert.equal(String(window.getSelection()), value, `${tag}: ${what} selected`);
+  }
+}
+
+test("POL-1c: Settings → Support & feedback shows what support.json holds (as committed), right before About; the guide links to it", async () => {
+  const { SUPPORT_EMAIL, FEEDBACK_FORM } = await import("../src/support");
+  for (const lang of ["zh-CN", "en"]) {
+    const t = ui(lang);
+    await mount(lang, "#/settings#support");
+    await until("the support card", () => !!host.querySelector("#support"));
+    const card = host.querySelector("#support")!;
+    await checkSupportCard(card, t, { email: SUPPORT_EMAIL, form: FEEDBACK_FORM }, `${lang} as committed`);
+    // it sits right before About
+    assert.equal(card.nextElementSibling?.id, "about");
+  }
+  // the guide's last step points to the card
+  await mount("en", "#/guide");
+  await until("the guide page", () => !!host.querySelector(".guide-page"));
+  assert.equal(host.querySelector("#guide-privacy a[data-support-link]")!.getAttribute("href"), "#/settings#support");
+});
+
+test("POL-1c: Support & feedback in both states: no mailbox shows only the form; a mailbox shows both lines and the mailbox texts", async () => {
+  const { SupportCard } = await import("../src/settings");
+  const { Provider } = await import("../src/state");
+  const { FEEDBACK_FORM } = await import("../src/support");
+  const mail = ["help", "democoach.test"].join("@");
+  for (const lang of ["zh-CN", "en"]) {
+    const t = ui(lang);
+    for (const email of [null, mail]) {
+      const tag = `${lang} ${email === null ? "no mailbox" : "with a mailbox"}`;
+      await act(async () => root.render(createElement("div")));
+      window.localStorage.setItem("demo-coach-settings", JSON.stringify({ lang, theme: "light", imported: IMPORTED, selected: {} }));
+      await act(async () => root.render(createElement(Provider, { key: `${tag}`, children: createElement(SupportCard, { contact: { email, form: FEEDBACK_FORM } }) })));
+      await until("the support card", () => host.querySelector("#support h2")?.textContent === t.settings.support.title);
+      await checkSupportCard(host.querySelector("#support")!, t, { email, form: FEEDBACK_FORM }, tag);
+    }
+  }
+});
+
+test("POL-1: the usage guide is its own page: Settings and the nav link to it, an old #guide link lands on it", async () => {
   await mount("en", "#/settings");
-  const guide = () => host.querySelector("#guide")!;
-  const toggle = () => guide().querySelector<HTMLElement>("button[aria-expanded]")!;
-  const body = () => guide().querySelector("#settings-guide-body")!;
-  await until("the guide", () => !!host.querySelector("#guide button[aria-expanded]"));
-  assert.equal(toggle().getAttribute("aria-expanded"), "false");
-  assert.equal(toggle().getAttribute("aria-controls"), body().id);
-  assert.ok(body().hasAttribute("hidden"), "closed by default");
-  await act(async () => toggle().click());
-  assert.equal(toggle().getAttribute("aria-expanded"), "true");
-  assert.ok(!body().hasAttribute("hidden"), "opens on click");
-  assert.ok(body().querySelectorAll("[data-guide]").length >= 8);
-  await act(async () => toggle().click());
-  assert.ok(body().hasAttribute("hidden"), "closes again");
-  // a link to #/settings#guide lands on it open
+  await until("the guide link", () => !!host.querySelector("#guide a[data-guide-link]"));
+  assert.equal(host.querySelector("#guide a[data-guide-link]")!.getAttribute("href"), "#/guide");
+  assert.ok(host.querySelector('.side-foot a[href="#/guide"]'), "the nav links to the guide");
+  // an old link to #/settings#guide lands on the guide page, with every step and its pictures
   await mount("zh-CN", "#/settings#guide");
-  await until("the guide", () => !!host.querySelector("#guide button[aria-expanded]"));
-  assert.equal(toggle().getAttribute("aria-expanded"), "true");
-  assert.ok(!body().hasAttribute("hidden"), "#guide opens it");
+  await until("the guide page", () => !!host.querySelector(".guide-page"));
+  assert.ok(host.querySelectorAll(".guide-page [data-guide]").length >= 8);
+  assert.ok(host.querySelectorAll(".guide-page figure.gshot").length >= 7);
   await act(async () => root.unmount());
 });

@@ -1,7 +1,9 @@
 // Release gate (P6-1a; P6-1c: merged config, --structure; P6-1c-fix: no release --config file, strict SemVer, strict
 // arguments). The release workflow runs it (through release-assets.mjs gate) before building a release:
 //   node vrf-coach/app/scripts/check-release-config.mjs --tag v1.0.0
-// It fails while the updater public key is still the placeholder, when the version files disagree (or differ from
+// It fails while the updater public key is still the placeholder (and, with --tag, while the support e-mail address in
+// app/src/support.json is a placeholder or unusable: POL-1b; null, no mailbox, passes: POL-1c; and while its "form" is
+// not exactly the public repository's feedback form: POL-1c fix 1), when the version files disagree (or differ from
 // the tag), and when the updater or bundle settings drift from the release decisions (manual check of a signed
 // version from GitHub Releases, passive Windows install, NSIS only, no updater artifacts from the bundler).
 // The rules are checked on the configuration the Tauri CLI builds the Windows release from (release-config.mjs): the
@@ -11,9 +13,11 @@
 // Local development and test builds never run it and need no signing key.
 // `--structure` checks everything except the updater key (CI runs it on every push: the key exists only from P6-1d).
 // `--root <dir>` checks another copy of vrf-coach/ (tests use a temporary one).
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isReleaseTag, isSemver, windowsConfig } from "./release-config.mjs";
+import { formProblem, parseSupport, SUPPORT_FILE, supportProblem } from "./support-address.mjs";
 import { readVersions } from "./version-files.mjs";
 
 const usage = (message) => {
@@ -101,6 +105,35 @@ const distinct = [...new Set(Object.values(versions))];
 expect(distinct.length === 1 && isSemver(distinct[0]),
   `version files disagree, are missing or are not strict SemVer: ${JSON.stringify(versions)}`);
 if (tag) expect(tag === `v${merged.version}`, `tag ${tag} does not match version ${merged.version}`);
+
+// POL-1b: a tagged release (or rc) must not ship a placeholder support address in app/src/support.json (Settings →
+// Support & feedback, the README and PRIVACY show it). A placeholder on a reserved or special-use domain, or an address
+// that is not usable, must never ship (support-address.mjs, the same rules the public sync uses). POL-1c: "email": null
+// means no mailbox (only the GitHub feedback form is offered) and passes; a missing file, bad JSON or other keys still
+// fail. POL-1c fix 1 (Sol B1): the form is now the only channel, so "form" must be exactly the public repository's issue
+// chooser (FEEDBACK_FORM_URL); a file that cannot be read (a folder, no permission) is a problem, not a crash (Sol S3).
+// CI's --structure run and the untagged signing rehearsal skip it.
+if (tag) {
+  const file = path.join(root, SUPPORT_FILE);
+  let support;
+  if (!existsSync(file)) support = { error: `${SUPPORT_FILE} is missing` };
+  else {
+    try {
+      support = parseSupport(readFileSync(file, "utf8"));
+    } catch (e) {
+      support = { error: `${SUPPORT_FILE} cannot be read (${e?.code ?? e?.message ?? e})` };
+    }
+  }
+  if (support.error) problems.push(support.error);
+  else {
+    if (support.email !== null) {
+      const why = supportProblem(support.email);
+      expect(!why, `the support e-mail address in ${SUPPORT_FILE} is ${why} (${support.email}): set "email" to the real feedback mailbox (and name it in the README / PRIVACY texts), or to null to offer only the GitHub feedback form`);
+    }
+    const formWhy = formProblem(support.form);
+    expect(!formWhy, `the feedback form in ${SUPPORT_FILE} is ${formWhy}: got ${JSON.stringify(support.form)}`);
+  }
+}
 
 if (problems.length) {
   console.error(`Release config check failed (${problems.length}):`);

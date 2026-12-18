@@ -686,22 +686,18 @@ async (page) => {
         await last.hover();
         check(await inside(), `last mark's tooltip inside the window: ${tag}`);
         await page.mouse.move(width - 5, height - 5);
-        // the guide: closed by default, opens on its title row
+        // POL-1: the guide is its own page; Settings keeps a card with a link to it
         const guide = page.locator("#guide");
-        check((await guide.locator("button[aria-expanded]").getAttribute("aria-expanded")) === "false", `guide closed: ${tag}`);
-        check(!(await guide.locator("#settings-guide-body").isVisible()), `guide body hidden: ${tag}`);
+        check((await guide.locator("a[data-guide-link]").getAttribute("href")) === "#/guide", `guide link: ${tag}`);
         if (width === 1280) await shot(`ta6-guide-closed-${tag}`, guide);
-        await guide.locator("button[aria-expanded]").focus();
-        await page.keyboard.press("Enter");
-        check(await guide.locator("#settings-guide-body").isVisible(), `guide opens from the keyboard: ${tag}`);
         check(await noScroll(), `settings scroll: ${tag}`);
       }
-  // a #guide link lands on it open; at 375 the sidebar (and its marks) is hidden with the rest of the app's
+  // POL-1: an old #/settings#guide link lands on the guide page; at 375 the sidebar (and its marks) is hidden with the
+  // rest of the app's
   await seeded({ lang: "zh-CN", theme: "dark", width: 375, height: 812, hash: "/settings#guide" });
-  await page.locator("#guide").waitFor();
-  check((await page.locator("#guide button[aria-expanded]").getAttribute("aria-expanded")) === "true", "#guide opens it");
-  check(await page.locator("#guide").evaluate((el) => el.getBoundingClientRect().top < innerHeight), "#guide scrolled into view");
-  check(await noScroll(), "settings 375 scroll");
+  await page.locator(".guide-page").waitFor();
+  check(new URL(page.url()).hash === "#/guide", "#guide opens the guide page");
+  check(await noScroll(), "guide 375 scroll");
   await shot("ta6-guide-link-375-dark", undefined, false);
 
   // TA-6w: every changed string in place (zh/en × light/dark × 1280/375), nothing wider than its box or the window,
@@ -748,14 +744,14 @@ async (page) => {
         await page.locator('[data-coach="duplicate"]').waitFor();
         check(await noScroll(), `TA-6w fix 1 duplicate scroll: ${tag}`);
         await shot(`ta6w-duplicate-${tag}`, page.locator('[data-coach="duplicate"]'));
-        // Settings: the default detail row, and the guide's report and AI steps
-        await seeded({ lang, theme, width, height, hash: "/settings#guide" });
+        // Settings: the default detail row (POL-1: the guide's report and AI steps are on their own page, checked below)
+        await seeded({ lang, theme, width, height, hash: "/settings" });
         const setting = page.locator('[data-coach="detail-setting"]');
         await setting.waitFor();
         check(await noScroll(), `TA-6w settings scroll: ${tag}`);
         // below 600 px every settings row's two-column grid is already too narrow for its buttons (language, theme,
         // provider, detail; reported in TA-6w, not a copy change; the native window is at least 1024 px wide)
-        check(await fits(`${width === 1280 ? '[data-coach="detail-setting"] .seg button, ' : ""}#guide [data-guide] p, #guide [data-guide] li`), `TA-6w settings fits: ${tag}`);
+        if (width === 1280) check(await fits('[data-coach="detail-setting"] .seg button'), `TA-6w settings fits: ${tag}`);
         await shot(`ta6w-setting-${tag}`, setting);
         // fix 1: one name for the AI section ("AI 教练"), the language help and the privacy line
         await shot(`ta6w-ai-section-${tag}`, page.locator("#ai > h2"));
@@ -763,7 +759,12 @@ async (page) => {
         const privacy = page.locator(".set-sec p", { hasText: lang === "en" ? /^Replays are read only/ : /^回放只在这台电脑上解析/ });
         check((await privacy.count()) === 1, `TA-6w fix 1 privacy line: ${tag}`);
         await shot(`ta6w-privacy-${tag}`, privacy);
-        for (const key of ["report", "ai"]) await shot(`ta6w-guide-${key}-${tag}`, page.locator(`#guide [data-guide="${key}"]`));
+        // the guide page (POL-1): its report and AI steps fit and the page does not scroll sideways
+        await seeded({ lang, theme, width, height, hash: "/guide" });
+        await page.locator('.guide-page [data-guide="ai"]').waitFor();
+        check(await noScroll(), `TA-6w guide scroll: ${tag}`);
+        check(await fits(".guide-page [data-guide] > p, .guide-page [data-guide] li"), `TA-6w guide fits: ${tag}`);
+        for (const key of ["report", "ai"]) await shot(`ta6w-guide-${key}-${tag}`, page.locator(`.guide-page [data-guide="${key}"]`));
         // the report's basis line (it follows the report's language)
         await openReport(lang === "en" ? "02-single-en" : "01-lotus-zh", { lang, theme, width, height });
         const basis = page.locator(".coach-section p.muted", { hasText: lang === "en" ? /^Matches: / : /^依据：/ });

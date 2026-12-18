@@ -90,6 +90,12 @@ export function ImportPage() {
         <Button primary={!jobs.length} onClick={() => void pick()}>
           {t("drop.pick")}
         </Button>
+        {/* POL-1: first-time users find the illustrated guide from the empty import page */}
+        {!jobs.length && (
+          <Link className="link guide-first" to="/guide">
+            {t("guide.import_link")}
+          </Link>
+        )}
       </div>
       {jobs.length > 0 && (
         <section className="card">

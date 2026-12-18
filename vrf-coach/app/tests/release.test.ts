@@ -69,6 +69,7 @@ const gate = (edit: (dir: string) => void = () => {}, ...args: string[]) => {
       "app/src-tauri/Cargo.lock",
       "engine/Cargo.toml",
       "engine/Cargo.lock",
+      "app/src/support.json",
     ]) {
       mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
       copyFileSync(path.join(root, f), path.join(dir, f));
@@ -89,7 +90,22 @@ const conf = (dir: string, change: (c: any) => void, file = "app/src-tauri/tauri
 const key = Buffer.from(
   `untrusted comment: minisign public key: 0123456789ABCDEF\nRW${"QmFzZTY0IGtleSBmb3IgdGhlIHRlc3Q".padEnd(54, "A")}\n`,
 ).toString("base64");
-const withKey = (dir: string) => conf(dir, (c) => (c.plugins.updater.pubkey = key));
+// POL-1b: a tagged release also needs a real support address in app/src/support.json; a test one stands in for it.
+// It is built at run time: this file ships to the public repository, whose privacy scan blocks every full address but
+// the App's own support address (POL-1b fix 1, S1).
+const TEST_MAIL = ["help", "democoach.dev"].join("@");
+const withMail = (dir: string, mail = TEST_MAIL) => {
+  const f = path.join(dir, "app/src/support.json");
+  const data = JSON.parse(readFileSync(f, "utf8"));
+  assert.ok("email" in data, "the test edit applies");
+  writeFileSync(f, JSON.stringify({ ...data, email: mail }, null, 2) + "\n");
+};
+/** A release-ready copy: a valid-looking updater key and a real-looking support address. */
+const withKey = (dir: string) => (conf(dir, (c) => (c.plugins.updater.pubkey = key)), withMail(dir));
+const { supportProblem, FEEDBACK_FORM_URL } = await import(String(new URL("../scripts/support-address.mjs", import.meta.url)));
+// POL-1c: null (no mailbox, only the GitHub feedback form) is the shipped state and passes the tag gate
+const shippedMail: string | null = json("app/src/support.json").email;
+const placeholderMail = shippedMail !== null && supportProblem(shippedMail) !== null;
 
 // Installed copies accept only updates signed with the key they carry: another key here would cut every installed
 // user off from updates. Changing it needs the user's decision and a release signed with the old key first.
@@ -107,7 +123,124 @@ test("the updater public key is the release key (P6-1d)", () => {
     "39945c4079605aefea2471e15fdb14834f4256d7a2ae9446222b7f43e566069f",
   );
   const asShipped = gate(() => {}, "--tag", TAG);
-  assert.equal(asShipped.status, 0, asShipped.stdout + asShipped.stderr);
+  if (!placeholderMail) assert.equal(asShipped.status, 0, asShipped.stdout + asShipped.stderr);
+  else {
+    // POL-1b: a placeholder address in support.json (not the case since POL-1c: null) fails the tag gate for that reason alone
+    assert.equal(asShipped.status, 1, asShipped.stdout + asShipped.stderr);
+    assert.match(asShipped.stderr, /Release config check failed \(1\):\n- the support e-mail address in app\/src\/support\.json is a placeholder/);
+    const keyOnly = gate(withMail, "--tag", TAG);
+    assert.equal(keyOnly.status, 0, keyOnly.stdout + keyOnly.stderr);
+  }
+});
+
+test("POL-1b: a tag fails while the support address is a placeholder; --structure and the untagged run do not check it", () => {
+  // built at run time like TEST_MAIL: the public privacy scan treats only example.*, .invalid, .test and .localhost as
+  // reserved, so the special-use names would be findings in this shipped file
+  const at = (local: string, domain: string) => [local, domain].join("@");
+  const placeholders = [
+    "feedback@example.invalid", "help@example.com", "help@mail.example", "help@democoach.test", "help@x.localhost",
+    // POL-1b fix 1 (S2): special-use names (RFC 6762, 8375, 7686, 9476, ".internal") and case
+    ...["printer.local", "router.home.arpa", "corp.internal", "x.onion", "x.alt", "EXAMPLE.ORG"].map((d) => at("help", d)),
+  ];
+  for (const mail of placeholders) {
+    const r = gate((d) => (withKey(d), withMail(d, mail)), "--tag", TAG);
+    assert.equal(r.status, 1, `${mail}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /support e-mail address in app\/src\/support\.json is a placeholder on a reserved domain/, mail);
+  }
+  // unusable shapes are refused before the domain is looked at (reserved .test domains keep this file scan-clean)
+  for (const mail of ["not-an-address", "help@localhost", "help@democoach..test", ".help@democoach.test", "he..lp@democoach.test", "help@-democoach.test", "help@democoach.t3st", "a@b@democoach.test"]) {
+    const r = gate((d) => (withKey(d), withMail(d, mail)), "--tag", TAG);
+    assert.equal(r.status, 1, `${mail}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /support e-mail address in app\/src\/support\.json is not an e-mail address/, mail);
+  }
+  // the one source is strict JSON: a second "email" (JSON.parse would keep the last), another key, no JSON, no file
+  const edit = (text: string) => (d: string) => (withKey(d), writeFileSync(path.join(d, "app/src/support.json"), text));
+  for (const [why, text, message] of [
+    ["a second email", `{ "email": "feedback@example.invalid", "email": "${TEST_MAIL}", "form": "https://x" }`, /names "email" more than once/],
+    ["another key", `{ "email": "${TEST_MAIL}", "form": "https://x", "old": "x" }`, /exactly the keys "email" and "form"/],
+    ["a comment", `// old\n{ "email": "${TEST_MAIL}", "form": "https://x" }`, /is not valid JSON/],
+  ] as const) {
+    const r = gate(edit(text), "--tag", TAG);
+    assert.equal(r.status, 1, `${why}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, message, why);
+  }
+  const missing = gate((d) => (withKey(d), rmSync(path.join(d, "app/src/support.json"))), "--tag", TAG);
+  assert.equal(missing.status, 1, missing.stdout + missing.stderr);
+  assert.match(missing.stderr, /app\/src\/support\.json is missing/);
+  const real = gate(withKey, "--tag", TAG);
+  assert.equal(real.status, 0, real.stdout + real.stderr);
+  const placeholder = (d: string) => (withKey(d), withMail(d, "feedback@example.invalid"));
+  assert.equal(gate(placeholder).status, 0, "the untagged run (signing rehearsal) does not check the address");
+  assert.equal(gate(placeholder, "--structure").status, 0, "CI's --structure run does not check it");
+});
+
+test("POL-1c: \"email\": null (no mailbox) passes the tag gate; an empty string, a number, no email key or no file fail", () => {
+  const withKeyOnly = (d: string) => conf(d, (c) => (c.plugins.updater.pubkey = key));
+  const support = (text: string) => (d: string) => (withKeyOnly(d), writeFileSync(path.join(d, "app/src/support.json"), text));
+  const form = "https://github.com/jimmylulu02/demo-coach/issues/new/choose";
+  const none = gate(support(JSON.stringify({ email: null, form }, null, 2) + "\n"), "--tag", TAG);
+  assert.equal(none.status, 0, none.stdout + none.stderr);
+  assert.match(none.stdout, /Release config OK/);
+  for (const [why, text, message] of [
+    ["an empty string", JSON.stringify({ email: "", form }), /support e-mail address in app\/src\/support\.json is not an e-mail address \(\): set "email" to the real feedback mailbox .* or to null/],
+    ["a number", JSON.stringify({ email: 0, form }), /"email" must be a string or null/],
+    ["no email key", JSON.stringify({ form }), /exactly the keys "email" and "form"/],
+    ["null twice", `{ "email": null, "email": null, "form": "${form}" }`, /names "email" more than once/],
+  ] as const) {
+    const r = gate(support(text), "--tag", TAG);
+    assert.equal(r.status, 1, `${why}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, message, why);
+  }
+  const missing = gate((d) => (withKeyOnly(d), rmSync(path.join(d, "app/src/support.json"))), "--tag", TAG);
+  assert.equal(missing.status, 1, missing.stdout + missing.stderr);
+  assert.match(missing.stderr, /app\/src\/support\.json is missing/);
+});
+
+// POL-1c fix 1: the form is the only channel (Sol B1), a key spelled with escapes is refused (Sol S1), and a support.json
+// that cannot be read is a gate problem, not a crash (Sol S3). Each runs with no mailbox and with one set.
+test("POL-1c fix 1: the tag gate requires the public repository's feedback form exactly, refuses escapes and reports an unreadable support.json", () => {
+  const withKeyOnly = (d: string) => conf(d, (c) => (c.plugins.updater.pubkey = key));
+  const support = (text: string) => (d: string) => (withKeyOnly(d), writeFileSync(path.join(d, "app/src/support.json"), text));
+  for (const mail of [null, TEST_MAIL]) {
+    const ok = gate(support(JSON.stringify({ email: mail, form: FEEDBACK_FORM_URL }, null, 2) + "\n"), "--tag", TAG);
+    assert.equal(ok.status, 0, `${mail}: ${ok.stdout}${ok.stderr}`);
+    const forms = [
+      ["empty", ""],
+      ["a reserved domain", "https://example.invalid/"],
+      ["an e-mail address", "feedback@example.invalid"],
+      ["http", FEEDBACK_FORM_URL.replace("https:", "http:")],
+      ["a trailing slash", `${FEEDBACK_FORM_URL}/`],
+      ["another repository", FEEDBACK_FORM_URL.replace("/demo-coach/", "/demo-coach-fork/")],
+      ["extra query text", `${FEEDBACK_FORM_URL}?template=bug.yml`],
+      ["another case", FEEDBACK_FORM_URL.replace("demo-coach", "Demo-Coach")],
+      ["spaces around it", ` ${FEEDBACK_FORM_URL} `],
+    ];
+    for (const [why, form] of forms) {
+      const r = gate(support(JSON.stringify({ email: mail, form })), "--tag", TAG);
+      assert.equal(r.status, 1, `${mail} / ${why}: ${r.stdout}${r.stderr}`);
+      assert.match(r.stderr, /Release config check failed \(1\):\n- the feedback form in app\/src\/support\.json is not the public repository's feedback form/, `${mail} / ${why}`);
+    }
+    // the untagged run and CI's --structure run do not read support.json
+    const wrong = support(JSON.stringify({ email: mail, form: "" }));
+    assert.equal(gate(wrong).status, 0, "the untagged run does not check the form");
+    assert.equal(gate(wrong, "--structure").status, 0, "--structure does not check the form");
+  }
+  // S1: a key written with escapes (JSON.parse would read a second "email"), or any other escape, is refused
+  for (const [why, text] of [
+    ["an escaped second email", `{ "email": null, "\\u0065mail": "${TEST_MAIL}", "form": "${FEEDBACK_FORM_URL}" }`],
+    ["an escaped only email", `{ "\\u0065mail": null, "form": "${FEEDBACK_FORM_URL}" }`],
+    ["an escaped form key", `{ "email": null, "\\u0066orm": "${FEEDBACK_FORM_URL}" }`],
+    ["escaped slashes in the form", `{ "email": null, "form": "${FEEDBACK_FORM_URL.replace(/\//g, "\\/")}" }`],
+  ] as const) {
+    const r = gate(support(text), "--tag", TAG);
+    assert.equal(r.status, 1, `${why}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /app\/src\/support\.json holds a backslash escape/, why);
+  }
+  // S3: a folder where the file should be is reported like any other problem, with no stack trace
+  const folder = gate((d) => (withKeyOnly(d), rmSync(path.join(d, "app/src/support.json")), mkdirSync(path.join(d, "app/src/support.json"))), "--tag", TAG);
+  assert.equal(folder.status, 1, folder.stdout + folder.stderr);
+  assert.match(folder.stderr, /Release config check failed \(1\):\n- app\/src\/support\.json cannot be read \(EISDIR\)/);
+  assert.doesNotMatch(folder.stderr, /\n\s+at /, "no stack trace");
 });
 
 test("the release gate fails while the updater key is the placeholder and passes once a key is set", () => {

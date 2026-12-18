@@ -177,7 +177,7 @@ Demo Coach 只读取你选择的回放文件。它不和游戏一起运行，不
 
 ## 反馈和问题
 
-请到 https://github.com/jimmylulu02/demo-coach/issues 提 issue，写上 App 版本（设置 → 关于）、你做了什么、你期望看到什么。**不要在公开的 issue 里附 `.vrf` 文件**——里面有其他玩家的账号 ID。截图和导出的报告可以附。
+有改进建议或遇到问题，请填写 [GitHub 反馈表（公开）](https://github.com/jimmylulu02/demo-coach/issues/new/choose)。请写上 App 版本（设置 → 关于）、你做了什么、你期望看到什么。反馈表是公开的：不要写个人信息，也**不要附 `.vrf` 文件**——里面有其他玩家的账号 ID。截图和导出的报告可以附。App 里“设置 → 支持与反馈”也能复制这个链接。
 
 ## 从源代码构建
 

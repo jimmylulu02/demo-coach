@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -30,6 +31,10 @@ import { nearestCallout } from "./replay-map";
 import { Segments } from "./components";
 import { records, Texts, type AgentToken, type SetupItem } from "./tactics";
 import type { MatchFixture } from "./types";
+import type { KeyRound } from "./teamwork-build";
+import { currentKey, keyNote, keySpans, keyStep, openPlan, type KeySpan } from "./key-moments";
+import type { Lang } from "./i18n";
+import { keyNoteText } from "./me-part";
 
 export function MapStyleControl() {
   const { settings, setSettings, t } = useApp();
@@ -94,10 +99,23 @@ export interface SnapshotTarget {
 export interface OpenReplay {
   round: number;
   time?: number;
+  /** POL-1b fix 1: the key moment a key-round card names (its ▶): the replay opens a few seconds before that moment's
+   *  own place on the timeline (a last round: the final death) and first pauses there; no place = the round start. */
+  key?: KeyRound;
+}
+/** POL-1: the selected player's key moments, shown on the timeline of the rounds that have them. */
+export interface ReplayKeys {
+  /** The player's "Team Agent" label. */
+  label: string;
+  /** The player's key moments of a round (0-based, as `launch`). */
+  of: (round: number) => KeyRound[];
+  /** The sentence and the short kind of a key moment, in the UI language. */
+  caption: (k: KeyRound) => string;
+  kind: (k: KeyRound) => string;
 }
 export function useReplay(
   m: MatchFixture, ally: string, focus?: number,
-  initial?: OpenReplay, onClose?: () => void,
+  initial?: OpenReplay, onClose?: () => void, keys?: ReplayKeys,
 ) {
   const { settings, matches, t } = useApp();
   const [open, setOpen] = useState<OpenReplay | undefined>(initial);
@@ -172,10 +190,10 @@ export function useReplay(
         focused: document.activeElement === el,
       });
   };
-  const launch = (round: number, time?: number) => {
+  const launch = (round: number, time?: number, key?: KeyRound) => {
     if (supported) {
       setSnapshot(undefined);
-      setOpen({ round, time });
+      setOpen({ round, time, key });
     }
   };
   return {
@@ -210,6 +228,7 @@ export function useReplay(
             navigate={setOpen}
             close={() => { setOpen(undefined); onClose?.(); }}
             options={options}
+            keys={keys}
           />
         )}
       </>
@@ -308,6 +327,7 @@ export function ReplayDialog({
   navigate,
   close,
   options,
+  keys,
 }: {
   cache: RoundCache;
   m: MatchFixture;
@@ -315,6 +335,7 @@ export function ReplayDialog({
   navigate: (v: OpenReplay) => void;
   close: () => void;
   options: Options;
+  keys?: ReplayKeys;
 }) {
   const { t, settings } = useApp();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -325,8 +346,19 @@ export function ReplayDialog({
     [speed, setSpeed] = useState(1);
   const [now, setNow] = useState(0);
   const time = useRef(0);
-  const current = useRef({ index, playing, speed });
-  current.current = { index, playing, speed };
+  // POL-1: the selected player's key moments in this round (points and clutch segments) and the auto-pause at them
+  const spans: KeySpan[] = useMemo(
+    () => (index && keys ? keySpans(keys.of(request.round), index, keys.label) : []),
+    [index, keys, request.round],
+  );
+  const stops = spans.flatMap((s) => (s.start != null ? [s.start] : []));
+  const [keyPause, setKeyPause] = useState(true);
+  // POL-1b fix 1: the first auto-pause of a key opening is its target (earlier moments in the lead-in play through);
+  // any seek ends that. `pin`: the caption shows the chosen moment until the clock passes it.
+  const pauseFrom = useRef(-Infinity);
+  const [pin, setPin] = useState<{ i: number; until: number }>();
+  const current = useRef({ index, playing, speed, stops, keyPause });
+  current.current = { index, playing, speed, stops, keyPause };
   const eventList = useRef<HTMLOListElement>(null);
   const tx = new Texts(settings.lang, m.tactics.map);
   const rows = records(m.tactics, "round_columns", "rounds").filter(
@@ -344,26 +376,46 @@ export function ReplayDialog({
   }, []);
   useEffect(() => {
     setPlaying(false);
+    pauseFrom.current = -Infinity;
+    setPin(undefined);
     if (index) {
+      let start = request.time ?? index.data.round.t0;
+      // POL-1: a key round opened without a time (round chip, prev / next round) or from a key-round card opens a few
+      // seconds before the moment and plays up to it (reduced motion: at the moment, paused); POL-1b fix 1: a card's
+      // moment is found by its identity, so a last round opens at the final death, not at part B's round-end time
+      const plan = request.key || request.time == null ? openPlan(spans, index.data.round.t0, request.key, reduced()) : undefined;
+      if (plan) {
+        start = plan.at;
+        pauseFrom.current = plan.pauseAt ?? -Infinity;
+        if (plan.pinned != null) setPin({ i: plan.pinned, until: plan.pinUntil! });
+      }
       time.current = Math.max(
         index.data.round.t0,
-        Math.min(index.data.round.t1, request.time ?? index.data.round.t0),
+        Math.min(index.data.round.t1, start),
       );
       setNow(time.current);
+      if (plan?.play) setPlaying(true);
     }
-  }, [index, request]);
+  }, [index, request]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     let raf = 0,
       last = 0,
       lastUi = 0;
     const tick = (stamp: number) => {
-      const { index, playing, speed } = current.current;
+      const { index, playing, speed, stops, keyPause } = current.current;
       if (index && playing && last) {
-        time.current = Math.min(
+        const next = Math.min(
           index.data.round.t1,
           time.current + (stamp - last) * speed,
         );
-        if (time.current >= index.data.round.t1) setPlaying(false);
+        // POL-1: pause at a key moment of the selected player (as the side-by-side review pauses at its moments)
+        const hit = keyPause ? stops.find((s) => s > time.current && s <= next && s >= pauseFrom.current) : undefined;
+        if (hit !== undefined) pauseFrom.current = -Infinity;
+        time.current = hit ?? next;
+        if (hit !== undefined || time.current >= index.data.round.t1) {
+          setPlaying(false);
+          setNow(time.current);
+        }
       }
       last = stamp;
       if (stamp - lastUi > 80) {
@@ -378,6 +430,8 @@ export function ReplayDialog({
   function seek(t: number) {
     if (!index) return;
     setPlaying(false);
+    pauseFrom.current = -Infinity;
+    setPin(undefined);
     time.current = Math.max(
       index.data.round.t0,
       Math.min(index.data.round.t1, t),
@@ -532,6 +586,15 @@ export function ReplayDialog({
           const dir = e.key === "ArrowRight" ? 1 : -1;
           e.shiftKey ? seek(time.current + dir * 5000) : step(dir);
         }
+        // POL-1b: [ / ] previous / next key moment of the selected player (only when this round has one). The typed
+        // character counts (layouts that need AltGr for it: Ctrl+Alt on Windows), never a shortcut with Ctrl / ⌘ / Alt
+        // alone, nor while typing in a field.
+        const altGr = e.getModifierState?.("AltGraph") ?? false;
+        if ((e.key === "[" || e.key === "]") && (altGr || (!e.ctrlKey && !e.altKey)) && !e.metaKey && !editable(e.target) && stops.length > 0) {
+          e.preventDefault();
+          const to = keyStep(spans, time.current, e.key === "]" ? 1 : -1);
+          if (to !== undefined) seek(to);
+        }
       }}
     >
       <header className="replay-header">
@@ -647,7 +710,7 @@ export function ReplayDialog({
                   <li key={e.id}>
                     <button
                       aria-current={active?.id === e.id ? "true" : undefined}
-                      className={`${e.t < now ? "past" : ""} ${e.player == null ? "" : index.players.get(e.player)?.team === options.ally ? "ally" : "enemy"}`}
+                      className={`${e.t < now ? "past" : ""} ${e.player == null ? "" : index.players.get(e.player)?.team === options.ally ? "ally" : "enemy"}${e.type === "kill" && stops.includes(e.t) ? " key" : ""}`}
                       onClick={() => seek(e.t)}
                       data-event={e.id}
                       data-time={e.t}
@@ -666,7 +729,14 @@ export function ReplayDialog({
                           }[e.type]
                         }
                       </span>
-                      <span>{eventText(e)}</span>
+                      <span>
+                        {eventText(e)}
+                        {e.type === "kill" && stops.includes(e.t) && (
+                          <span className="key-tag" title={t("replay.key_label")}>
+                            {" "}◆
+                          </span>
+                        )}
+                      </span>
                     </button>
                   </li>
                 ))}
@@ -674,6 +744,18 @@ export function ReplayDialog({
               <p className="replay-note faint">{t("replay.map_note")}</p>
             </aside>
           </div>
+          {keys && spans.length > 0 && (
+            <KeyBar
+              spans={spans}
+              now={now}
+              keys={keys}
+              index={index}
+              seek={seek}
+              keyPause={keyPause}
+              setKeyPause={setKeyPause}
+              pinned={pin && now <= pin.until ? pin.i : undefined}
+            />
+          )}
           <footer className="replay-controls">
             <div className="replay-buttons">
               <button
@@ -707,6 +789,28 @@ export function ReplayDialog({
                       }}
                     />
                   ))}
+                {spans.map((s, i) =>
+                  s.start == null ? null : (
+                    <Fragment key={`key${i}`}>
+                      {s.end != null && (
+                        <span
+                          className="key-band"
+                          style={{
+                            left: `${((s.start - r!.t0) / (r!.t1 - r!.t0)) * 100}%`,
+                            width: `${((s.end - s.start) / (r!.t1 - r!.t0)) * 100}%`,
+                          }}
+                        />
+                      )}
+                      <b
+                        className="key-dot"
+                        data-key={s.k.kind}
+                        style={{ left: `${((s.start - r!.t0) / (r!.t1 - r!.t0)) * 100}%` }}
+                      >
+                        ◆
+                      </b>
+                    </Fragment>
+                  ),
+                )}
               </div>
               <input
                 type="range"
@@ -734,10 +838,100 @@ export function ReplayDialog({
               </div>
             </div>
           </footer>
-          <p className="replay-keys faint">{t("replay.keys")}</p>
+          <p className="replay-keys faint">
+            {t("replay.keys")}
+            {stops.length > 0 && ` · ${t("replay.keys_key")}`}
+          </p>
         </>
       )}
     </dialog>,
     document.body,
+  );
+}
+
+const reduced = () =>
+  typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** A field that takes typed text (a shortcut key there is the user's typing). */
+const editable = (t: EventTarget | null) =>
+  t instanceof HTMLElement &&
+  (t.isContentEditable || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement ||
+    (t instanceof HTMLInputElement && !["checkbox", "radio", "range", "button", "submit", "reset", "color", "file"].includes(t.type)));
+/** POL-1: the caption of the selected player's key moments in this round, with prev / next when there are more. */
+function KeyBar({
+  spans,
+  now,
+  keys,
+  index,
+  seek,
+  keyPause,
+  setKeyPause,
+  pinned,
+}: {
+  spans: KeySpan[];
+  now: number;
+  keys: ReplayKeys;
+  index: ReplayIndex;
+  seek: (t: number) => void;
+  keyPause: boolean;
+  setKeyPause: (v: boolean) => void;
+  /** The moment a key-round card opened (shown until the clock passes it). */
+  pinned?: number;
+}) {
+  const { t, settings } = useApp();
+  const lang = settings.lang as Lang;
+  // the current one: the card's moment while pinned; else the last that started at or before the clock (a segment
+  // while inside it), else the first
+  const cur = pinned ?? currentKey(spans, now);
+  const s = spans[cur];
+  const timed = spans.filter((x) => x.start != null);
+  const go = (dir: 1 | -1) => {
+    const to = keyStep(spans, now, dir);
+    if (to !== undefined) seek(to);
+  };
+  const inside =
+    s.start != null && now >= s.start - 1 && now <= (s.end ?? s.start + 1500);
+  return (
+    <div className="replay-key" data-kind={s.k.kind} data-active={inside || undefined}>
+      <span className="replay-key-mark" aria-hidden="true">◆</span>
+      <span className="label">
+        {t("replay.key_label")}
+        {spans.length > 1 && ` ${cur + 1}/${spans.length}`}
+      </span>
+      <span className={`pill ${s.k.kind === "clutch" ? "warn" : "neutral"}`}>{keys.kind(s.k)}</span>
+      <button
+        type="button"
+        className="replay-key-text"
+        disabled={s.start == null}
+        onClick={() => s.start != null && seek(s.start)}
+        title={s.start != null ? t("replay.key_jump") : t("replay.key_no_time")}
+      >
+        <span>{keys.caption(s.k)}</span>
+        {/* one note (POL-1b fix 1): zh runs on without a space before its full-width bracket */}
+        {keyNote(s, index) && (
+          <span className="faint" data-note="" data-revived={s.revived?.length ? "" : undefined}>
+            {lang === "en" ? " " : ""}
+            {keyNoteText(lang, s, index)}
+          </span>
+        )}
+        {s.k.t == null && <span className="faint">{lang === "en" ? " " : ""}{t("replay.key_no_time")}</span>}
+      </button>
+      <span className={`res ${s.k.won ? "ally" : "enemy"}`}>
+        {t(s.k.won ? "assessment_ui.me.won" : "assessment_ui.me.lost")}
+      </span>
+      {timed.length > 1 && (
+        <span className="replay-key-nav">
+          <button type="button" className="btn ghost" data-key-step="prev" title="[" disabled={keyStep(spans, now, -1) === undefined} onClick={() => go(-1)}>
+            ‹ {t("replay.key_prev")}
+          </button>
+          <button type="button" className="btn ghost" data-key-step="next" title="]" disabled={keyStep(spans, now, 1) === undefined} onClick={() => go(1)}>
+            {t("replay.key_next")} ›
+          </button>
+        </span>
+      )}
+      <label className="chk">
+        <input type="checkbox" checked={keyPause} onChange={(e) => setKeyPause(e.target.checked)} />
+        {t("replay.key_pause")}
+      </label>
+    </div>
   );
 }

@@ -45,6 +45,9 @@ import { useApp } from "./state";
 import { Texts } from "./tactics";
 import type { MatchFixture, Player } from "./types";
 import { levelOf, LevelText, sharedAgents } from "./levels-text";
+import { useMatchAssessment } from "./teamwork-assessment";
+import { keyNoteText, keySentence } from "./me-part";
+import { keySpans, type KeySpan } from "./key-moments";
 import { fullNarration, matchLabels, narrationLists, useMatchLevels } from "./levels-data";
 import { dotLegend, LevelCorner, noExecReason, TimeRows } from "./levels-view";
 
@@ -226,6 +229,16 @@ export function RoundDualReplay({ m, player, ally: allyTeam }: { m: MatchFixture
   // the Detailed time point list: folded when a round opens; its open state is kept per round for the page visit
   const [tlOpen, setTlOpen] = useState<Set<string>>(new Set());
   const white = useMemo(() => (round && view ? whitelistTimes(view, round) : new Set<number>()), [round, view]);
+  // POL-1: the key moments of the player in the link (&player=), on their own team's view only (part B is per team)
+  const assessed = useMatchAssessment(m, !player);
+  const keyRounds = assessed.state === "ready" && player && team === player.team ? assessed.data.me[player.key]?.key : undefined;
+  const keyNames = assessed.state === "ready" ? (assessed.data.sections.Red.names[lang] ?? {}) : {};
+  const playerKeys: KeySpan[] = useMemo(() => {
+    const ks = (keyRounds ?? []).filter((k) => k.r === roundNo);
+    if (!ks.length) return [];
+    if (ix) return keySpans(ks, ix, player!.key);
+    return ks.map((k) => ({ k, start: k.kind === "last" ? null : k.t, end: null }));
+  }, [keyRounds, roundNo, ix]); // eslint-disable-line react-hooks/exhaustive-deps
   const ourAgents = useMemo(() => {
     if (ix) return ix.data.players.filter((p) => p.team === team).map((p) => p.agent_en);
     const labs = new Set<string>();
@@ -855,6 +868,21 @@ export function RoundDualReplay({ m, player, ally: allyTeam }: { m: MatchFixture
               <i key={`r${i}`} className="fix" style={{ left: pos(mo.t) }} />
             ))}
             {band && <span className="band" style={{ left: pos(band[0]), width: `${((band[1] - band[0]) / span) * 100}%` }} />}
+            {playerKeys.map((s, i) =>
+              s.start == null || s.start < view.t0 || s.start > view.t1 ? null : (
+                <Fragment key={`key${i}`}>
+                  {s.end != null && (
+                    <span
+                      className="key-band"
+                      style={{ left: pos(s.start), width: `${((Math.min(s.end, view.t1) - s.start) / span) * 100}%` }}
+                    />
+                  )}
+                  <b className="key-dot" data-key={s.k.kind} style={{ left: pos(s.start) }}>
+                    ◆
+                  </b>
+                </Fragment>
+              ),
+            )}
             {view.st === "sim" && view.sim && (
               <>
                 <i className="div" style={{ left: pos(view.sim.diverge) }} />
@@ -873,6 +901,32 @@ export function RoundDualReplay({ m, player, ally: allyTeam }: { m: MatchFixture
             onChange={(e) => seek(Number(e.target.value))}
           />
         </div>
+        {playerKeys.length > 0 && player && (
+          <p className="rr-keyline" data-keys={playerKeys.length}>
+            <span className="key-mark" aria-hidden="true">◆</span>
+            <span className="faint">
+              {text(lang, "replay.key_of", { who: lang === "en" ? player.agent_en : player.agent_zh })}
+            </span>
+            {playerKeys.map((s, i) => (
+              <button
+                key={i}
+                type="button"
+                disabled={s.start == null || !leftPlays}
+                onClick={() => s.start != null && seek(s.start)}
+                title={text(lang, s.start != null ? "replay.key_jump" : "replay.key_no_time")}
+              >
+                {keySentence(lang, s.k, lang === "en" ? player.agent_en : player.agent_zh, keyNames)}
+                {/* the same note as the replay window's caption (revive, clutch end), POL-1b fix 1 */}
+                {ix && keyNoteText(lang, s, ix) && (
+                  <span className="faint" data-note="">
+                    {lang === "en" ? " " : ""}
+                    {keyNoteText(lang, s, ix)}
+                  </span>
+                )}
+              </button>
+            ))}
+          </p>
+        )}
       </div>
       {!full && (
         <div className="rr-texts lv-brief-texts" data-brief="true">

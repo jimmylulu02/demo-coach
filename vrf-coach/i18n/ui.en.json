@@ -252,6 +252,7 @@
     "next_event": "Next event",
     "speed": "Speed",
     "keys": "Space play/pause · ← → previous/next event · Shift + ← → 5 s back/forward",
+    "keys_key": "[ ] previous/next key moment",
     "layers": "Show",
     "layer_view": "Facing",
     "layer_shots": "Shots",
@@ -287,7 +288,20 @@
     "preview_unavailable": "Replay is available after importing a file in the desktop app.",
     "unsupported_map": "2D replay is unavailable: this map has no minimap transform yet.",
     "unknown_player": "Unknown player",
-    "unknown_place": "Unknown area"
+    "unknown_place": "Unknown area",
+    "key_label": "Key moment",
+    "key_jump": "Jump to this moment",
+    "key_no_time": "(no timestamp to jump to; not marked on the timeline)",
+    "key_end_death": "(until death at {{clock}})",
+    "key_end_round": "(until round end at {{clock}})",
+    "key_end_death_revived": "(revived after going down at {{down}}; until death at {{clock}})",
+    "key_end_round_revived": "(revived after going down at {{down}}; until round end at {{clock}})",
+    "key_last_revived_died": "(revived; final death at {{clock}})",
+    "key_last_revived_alive": "(revived; alive at the round end)",
+    "key_prev": "Previous key moment",
+    "key_next": "Next key moment",
+    "key_pause": "Pause at key moments",
+    "key_of": "{{who}}'s key moments (click one to jump there):"
   },
   "ai": {
     "no_key": "Add an API key to get team tactics coaching for your selected matches.",
@@ -323,6 +337,20 @@
     "pick_open": "Choose matches"
   },
   "settings": {
+    "support": {
+      "title": "Support & feedback",
+      "intro": "Ideas for improvements, a bug, or something unclear? Tell the developer by e-mail or with the feedback form on GitHub.",
+      "intro_form": "Ideas for improvements, a bug, or something unclear? Use the feedback form on GitHub to let the developer know.",
+      "email": "Feedback e-mail",
+      "form": "GitHub feedback form (public)",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "copy_failed": "Could not copy. It is selected: press Ctrl+C (⌘C on a Mac).",
+      "paste": "The app does not open your mail program or browser itself: copy, then paste into the e-mail's To field or the browser's address bar.",
+      "paste_form": "The app won't open your browser automatically: copy the link and paste it into your browser's address bar.",
+      "privacy": "Please include the app version (under About below), what you did and what you expected. Don't attach .vrf replay files: they contain other players' account IDs. Screenshots and exported reports are fine.",
+      "privacy_form": "Please include the app version (under About below), what you did and what you expected. The form is public — anyone can read it. Don't post personal details or attach .vrf replay files (they contain other players' account IDs). Screenshots and exported reports are fine."
+    },
     "title": "Settings",
     "general": "General",
     "language": "Language",
@@ -368,18 +396,17 @@
       "import_head": "Import",
       "import": "Press Import replays on the left and drop one or more .vrf files, or press Choose files. Competitive, Unrated and Swiftplay are supported; Deathmatch and other modes without the Spike are not. Replays are analyzed only on this computer and never uploaded.",
       "me_head": "Mark yourself",
-      "me": "Replays don't contain player names. Open a match's scoreboard, find yourself by agent, team and stats, and press ★ to mark yourself; replays you import later select you automatically.",
+      "me": "Replays don't contain player names. After import, press Scoreboard on the match, find yourself by agent, team and stats, tick who you want reports for, press ★ to mark yourself, then press View report; replays you import later select you automatically.",
       "report_head": "Read a match report",
       "report": "Click a match in the list on the left. The report has three tabs:",
       "report_overview": "Overview: compares you with the other players in the same match and lists what to fix first and your strengths.",
-      "report_rounds": "Round review: how both teams played each round, and the team assessment (what went well, what to fix). Click a cell to watch that moment on the 2D minimap replay.",
+      "report_rounds": "Round review: how both teams played each round, and the team assessment (what went well, what to fix). Click a round number or a cell in the teamwork grid to watch that moment on the 2D minimap replay.",
       "report_review": "Open in round review on an assessment card shows the round side by side: the actual replay on the left, the ideal on the right; when no checkable correction can be drawn, the right side is text only.",
       "report_ai": "AI coach: AI reports that include this match, plus a button to generate a new one.",
       "marks": "In the list on the left, a yellow triangle means the match has a data warning and a blue spark means a saved AI report includes it; hover over a mark for details.",
       "combined_head": "Combined report",
       "combined": "Once 2 or more replays include you, open Combined report on the left to see all eligible matches combined automatically (matches where someone got 2.5+ kills per round are left out); inside it, tick 2–5 matches for a merged team assessment.",
       "ai_head": "AI coach (optional)",
-      "ai": "AI Coach uses your own API key (Claude, OpenAI or DeepSeek); add it under AI coach below. Open AI Coach on the left, or a match report's AI coach tab, press the red New AI report button at the top right (New AI report for this match in a match report), pick your matches, and adjust the model, thinking effort or detail level if needed. You'll see the full request and cost estimate before anything goes out, and nothing is sent until you confirm; billing goes to your provider account. Reports stay on this computer, so reopening one is free, and you'll get a heads-up if those matches already have one. Without a key, all the local analysis above still works.",
       "export_head": "Export",
       "export": "Export at the top right of a report saves it as HTML or PDF. Exported files contain no account IDs or file paths.",
       "privacy_head": "Everything stays on this computer",
@@ -814,8 +841,7 @@
         "simple": "One sentence per round about utility timing; the side-by-side replay marks only the first kill, the plant and the end, with auto-pause off.",
         "default": "The round table adds entry order, where utility landed, defenders caught too far out and more; the side-by-side replay explains 3 to 8 rounds in full (both pistol rounds included) and gives one sentence for the rest.",
         "detailed": "Everything in Standard plus a coach view you can open on every round; the side-by-side replay explains every round and can list every time point."
-      },
-      "guide": "How much the round review says is set by Tactics detail level under General on this page: Simple gives one sentence per round; Standard adds entry order and more to the round table and explains 3 to 8 rounds in full in the side-by-side replay (both pistol rounds included); Detailed adds a coach view and every time point for each round. The numbers and verdicts are the same at every level."
+      }
     },
     "col": {
       "line": "This round",
@@ -1152,5 +1178,38 @@
     "full_texts_show": "Show the full license texts",
     "full_texts_loading": "Loading…",
     "full_texts_error": "The license texts couldn’t be opened. They are also in the app’s installation folder (licenses)."
+  },
+  "guide": {
+    "nav": "How to use",
+    "back": "Back",
+    "toc": "Steps",
+    "open": "Open the guide",
+    "settings_help": "The guide is its own page: most steps have a picture of the screen with the key spots outlined.",
+    "import_link": "New here? Read the illustrated guide",
+    "support": "Ideas, a bug, or something unclear?",
+    "pic_note": "The pictures are drawn by the App from its real screens with a made-up match; red outlines show where to click or look, and the numbers match the notes below each picture.",
+    "rounds_head": "Open a round replay and the side-by-side review",
+    "key_moments_head": "Key moments in key rounds",
+    "key_moments": "Rounds marked ◆ are key rounds for you (the player you are viewing): clutches, first kills, dying first, and the last round of the match. Opening the 2D replay of one starts 3 seconds before the key moment and pauses at it. The ◆ on the timeline marks the key moment; a clutch is a stretch (from being the last one alive until you die or the round ends), and the line above the timeline says what happened. When a round has more than one key moment, use Previous / Next key moment.",
+    "ai": "AI Coach uses your own API key (Claude, OpenAI or DeepSeek); add it under AI coach in Settings first. Then open AI Coach on the left (or a match report's AI coach tab), press the red button at the top right, pick your matches, and adjust the model, thinking effort or detail level if needed. You'll see the full request and a cost estimate (for priced models) before confirming; nothing is sent until you do, and billing goes to your provider account. Reports stay on this computer, so reopening one is free. Without a key, all the local analysis above still works.",
+    "levels": "How much the round review says is set by Tactics detail level under General in Settings: Simple gives one sentence per round; Standard adds entry order and more to the round table and explains 3 to 8 rounds in full in the side-by-side replay (both pistol rounds included); Detailed adds a coach view and every time point for each round. The numbers and verdicts are the same at every level.",
+    "c": {
+      "import_nav": "Press Import replays on the left.",
+      "import_drop": "Drop one or more .vrf files here.",
+      "import_pick": "Or press Choose files.",
+      "me_tick": "Tick the players you want reports for.",
+      "me_star": "Press ★ on your own row to mark yourself.",
+      "report_match": "Click a match in the list on the left.",
+      "report_tabs": "Three tabs: Overview, Round review, AI coach.",
+      "rounds_chip": "Click a round number to open its 2D minimap replay; a ◆ in the corner marks your key rounds.",
+      "rounds_review": "Click a number in the Side by side row to open that round side by side.",
+      "replay_key": "The ◆ on the timeline is a key moment; a clutch is a stretch.",
+      "replay_caption": "This line says what the moment is and whether the round was won; click the description to jump back to the moment.",
+      "combined_nav": "Once 2 or more replays include you, press Combined report.",
+      "ai_key": "In Settings, under AI coach, pick a provider and enter your API key.",
+      "ai_new": "On the AI coach page, press the red New AI report button.",
+      "export_btn": "Export at the top right of a report.",
+      "export_format": "Pick HTML or PDF, then press Export…"
+    }
   }
 }

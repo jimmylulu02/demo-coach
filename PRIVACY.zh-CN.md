@@ -1,6 +1,6 @@
 # 隐私说明 — Demo Coach for Valorant
 
-适用于 Demo Coach for Valorant 1.0 及以后的版本，直到本说明更新为止。最后更新：2026 年 12 月 13 日。
+适用于 Demo Coach for Valorant 1.0 及以后的版本，直到本说明更新为止。最后更新：2026 年 12 月 18 日。
 
 ## 简单说
 
@@ -95,4 +95,4 @@ Demo Coach 以 Apache-2.0 许可证开源。本说明里的每一条都可以在
 
 ## 问题和变更
 
-有关隐私的问题，请在 https://github.com/jimmylulu02/demo-coach/issues 提出（请不要在那里附上回放文件，里面有其他玩家的账号 ID）。如果 App 发送或保存的内容有变化，会在那个版本发布之前更新本说明，并写进发布说明。
+有关隐私的问题，请填写 [GitHub 反馈表（公开）](https://github.com/jimmylulu02/demo-coach/issues/new/choose)。反馈表是公开的，谁都能看到：请不要在那里写个人信息，也不要附上回放文件（里面有其他玩家的账号 ID）。如果 App 发送或保存的内容有变化，会在那个版本发布之前更新本说明，并写进发布说明。

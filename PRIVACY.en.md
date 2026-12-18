@@ -1,6 +1,6 @@
 # Privacy notice — Demo Coach for Valorant
 
-Applies to Demo Coach for Valorant version 1.0 and later until this notice changes. Last updated: December 13, 2026.
+Applies to Demo Coach for Valorant version 1.0 and later until this notice changes. Last updated: December 18, 2026.
 
 ## In short
 
@@ -95,4 +95,4 @@ Demo Coach is open source under the Apache-2.0 license. You can check everything
 
 ## Questions and changes
 
-Questions about privacy: open an issue at https://github.com/jimmylulu02/demo-coach/issues (please don't attach replay files there — they contain other players' account IDs). If what the app sends or stores changes, this notice and the release notes will say so before that version is released.
+Questions about privacy: use the [GitHub feedback form (public)](https://github.com/jimmylulu02/demo-coach/issues/new/choose). The form is public — anyone can read it. Please don't post personal details there or attach replay files (they contain other players' account IDs). If what the app sends or stores changes, this notice and the release notes will say so before that version is released.

@@ -12,41 +12,16 @@ import {
 import { useApp, Provider } from "./state";
 import { ImportPage, Report, Scoreboard, Combined } from "./pages";
 import { Settings } from "./settings";
+import { GuidePage } from "./guide";
 import { CoachPage, useSavedReportCounts } from "./coach";
 import { marksWidth, MatchMarks, ROW_FLAGS } from "./side-marks";
 import { native } from "./backend";
 import { date } from "./format";
 import { Agent, Flags } from "./components";
 import brand from "../../design/icon.svg?raw";
+import { NavIcon } from "./nav-icon";
 // P6-1b: the legal pages and their texts load only when opened (own chunk, offline).
 const LegalPage = lazy(() => import("./legal").then((m) => ({ default: m.LegalPage })));
-function NavIcon({
-  name,
-}: {
-  name: "import" | "combined" | "coach" | "settings";
-}) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      {name === "import" && <path d="M8 3v10M3 8h10" />}
-      {name === "combined" && <path d="M3.5 13V8.5M8 13V3M12.5 13V6" />}
-      {name === "coach" && <path d="M2 2.5h12v8H8l-4 3v-3H2zM5 6.5h6" />}
-      {name === "settings" && (
-        <>
-          <path d="M2.5 5h11M2.5 11h11" />
-          <circle cx="6" cy="5" r="1.6" fill="currentColor" />
-          <circle cx="10.5" cy="11" r="1.6" fill="currentColor" />
-        </>
-      )}
-    </svg>
-  );
-}
 function MatchRoute({ report = false }: { report?: boolean }) {
   const { id, tab } = useParams();
   const { matches, t, jobs } = useApp();
@@ -267,6 +242,15 @@ function Frame() {
             })}
         </ul>
         <div className="side-foot">
+          {/* POL-1: the usage guide is its own page, linked from the nav next to Settings */}
+          <Link
+            className="nav"
+            aria-current={location.pathname === "/guide" ? "true" : undefined}
+            to="/guide"
+          >
+            <NavIcon name="guide" />
+            {t("guide.nav")}
+          </Link>
           <Link
             className="nav"
             aria-current={
@@ -312,6 +296,7 @@ function Frame() {
             <Route path="/combined/:tab?" element={<CombinedRoute />} />
             <Route path="/coach" element={<CoachPage />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/guide" element={<GuidePage />} />
             <Route
               path="/legal/:doc"
               element={
